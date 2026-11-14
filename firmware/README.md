@@ -59,7 +59,7 @@ MX4: 4    MX5: 5    MX6: tap 6 / hold for connection layer
 
 While holding MX6: MX1–MX3 select Bluetooth profiles 0–2, MX4 has no action, and MX5 clears the selected Bluetooth pairing. The initial keymap is a bring-up aid and can be changed in `config/vibekbd.keymap`.
 
-After a successful build, test USB enumeration and all six key positions first, then simultaneous keypresses, Bluetooth pairing/reconnection and power behavior on hardware. Confirm the Plus bootloader and module revision before manually copying a UF2 to its bootloader drive. Do not erase or replace the bootloader as part of normal bring-up.
+After a successful build, test USB enumeration and all six key positions first, then simultaneous keypresses, Bluetooth pairing/reconnection and power behavior on hardware. Confirm the Plus bootloader and module revision before flashing; follow the steps below. Do not erase or replace the bootloader as part of normal bring-up.
 
 ## Upstream references
 
@@ -88,3 +88,20 @@ If another firmware previously saved a Bluetooth-preferred output setting, remov
 The physical switch disconnects the battery path. With the switch OFF, USB can still power the module and keyboard. Without USB and with the switch OFF, the keyboard has no power. Battery charging requires the switch ON.
 
 Unused ZMK Studio messages, Nanopb, LittleFS, Segger and TinyCrypt entries were removed after inspecting the resolved configuration and compiled sources. Display/Studio features, a filesystem and RTT logging are not enabled; this build uses Mbed TLS rather than TinyCrypt. Re-add dependencies deliberately if future features require them. Previously downloaded repositories may remain in the ignored build cache, but are not part of the manifest.
+
+## Flashing the XIAO
+
+The standard UF2 workflow uses the existing bootloader; no programmer or Arduino installation is needed. The flash helper uses the host's Python 3 standard library.
+
+1. Connect the XIAO nRF52840 Plus using a **USB data cable**. The carrier's battery switch can be OFF while USB powers the module.
+2. Quickly press the XIAO's small reset button **twice**. A bootloader drive should appear in Finder, commonly `NRF52BOOT`; the exact volume name can vary.
+3. Run `task flash` (alias `task firmware:flash`) from the repository root. It builds the current firmware, checks its UF2 family/application addresses and finds exactly one mounted drive whose `INFO_UF2.TXT` identifies a XIAO nRF52840. It then copies the UF2 to that drive.
+4. The bootloader should reboot into ZMK and the drive should disappear. Verify USB keyboard enumeration and key operation. The switchboard must be connected to test the six switches; a bare XIAO can only test boot/enumeration and Bluetooth.
+
+If no drive is found, check the cable and double-reset again. If multiple XIAO bootloader drives are found, disconnect the others. Unsupported or missing bootloader identities are rejected rather than guessed from a volume name. The bootloader ID identifies the XIAO nRF52840 family; it does not independently verify that the physical module is the Plus variant. A successfully copied file does not prove that the application booted.
+
+`python3 firmware/flash.py --dry-run` validates the existing firmware and connected target without writing it. Alternatively, after `task build`, drag `firmware/.build/artifacts/vibekbd-v1.uf2` onto the bootloader drive in Finder. This replaces the application firmware and does not intentionally erase the bootloader or saved pairings/settings.
+
+The helper's target selection and UF2 rejection checks pass with temporary fake volumes (`python3 -m unittest discover -s firmware/tests -v`). A dry run against this machine found no XIAO bootloader drive and stopped without writing; actual flashing and application operation remain untested.
+
+Sources: [ZMK UF2 flashing](https://zmk.dev/docs/user-setup), [Seeed's Plus bootloader/UF2 workflow](https://wiki.seeedstudio.com/getting_started_1.47_inch_touch_display_nrf52840/).

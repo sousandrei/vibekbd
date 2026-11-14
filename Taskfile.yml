@@ -13,6 +13,13 @@ tasks:
       - docker compose -f firmware/compose.yaml build
       - docker compose -f firmware/compose.yaml run --rm builder /opt/vibekbd/build.sh
 
+  flash:
+    aliases: [firmware:flash]
+    desc: Build and flash one mounted XIAO nRF52840 UF2 bootloader
+    cmds:
+      - task: build
+      - python3 firmware/flash.py
+
   firmware:shell:
     desc: Open a temporary build shell for diagnosis
     cmds:

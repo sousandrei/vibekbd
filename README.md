@@ -49,3 +49,5 @@ task build
 ```
 
 The firmware is written to `firmware/.build/artifacts/vibekbd-v1.uf2`. Downloads and build outputs are ignored by Git. See [firmware instructions](firmware/README.md) for the test keymap, pin mapping and hardware validation still needed.
+
+To flash, connect the XIAO with a USB data cable, double-press its reset button to open the UF2 bootloader drive, then run `task flash`. See the [flashing instructions](firmware/README.md#flashing-the-xiao) for target checks and first-use validation.
