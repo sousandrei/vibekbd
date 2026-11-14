@@ -27,3 +27,6 @@ __pycache__/
 
 # Regenerable fabrication review exports; archive releases deliberately
 /hardware/fabrication-review/
+
+# ZMK source dependencies, toolchain workspace and generated firmware
+/firmware/.build/

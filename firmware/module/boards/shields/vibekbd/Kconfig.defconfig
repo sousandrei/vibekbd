@@ -1,0 +1,9 @@
+if SHIELD_VIBEKBD
+
+config ZMK_KEYBOARD_NAME
+    default "vibekbd v1"
+
+config SPI
+    default y
+
+endif

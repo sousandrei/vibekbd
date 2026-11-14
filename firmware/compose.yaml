@@ -1,0 +1,13 @@
+services:
+  builder:
+    image: vibekbd-zmk-builder:local
+    build:
+      context: docker
+    working_dir: /workspace
+    volumes:
+      - ./.build:/workspace
+      - ./config:/workspace/config:ro
+      - ./module:/vibekbd:ro
+    environment:
+      ZEPHYR_TOOLCHAIN_VARIANT: zephyr
+      ZEPHYR_BASE: /workspace/zephyr

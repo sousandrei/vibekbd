@@ -8,6 +8,7 @@ Status as of 2026-11-14: both controller and switch PCBs are placed and routed. 
 
 - [Design decisions, BOM, progress and next steps](docs/DESIGN.md)
 - [KiCad and MCP workflow](docs/WORKFLOW.md)
+- [ZMK firmware and Docker/Task build instructions](firmware/README.md)
 - [Agent working instructions](AGENTS.md)
 - [Fabrication and assembly notes](hardware/FABRICATION_NOTES.txt)
 - [KiCad project](hardware/controller.kicad_pro), [schematic](hardware/controller.kicad_sch), [controller PCB](hardware/controller.kicad_pcb)
@@ -29,6 +30,8 @@ The provisional usable floor is about 58 × 35 mm. Battery fit and runtime remai
 ```text
 hardware/          Controller and switchboard KiCad projects, local footprints/models
 docs/              Design decisions, workflow, datasheets and validation evidence
+firmware/          ZMK configuration and isolated Docker build scripts
+Taskfile.yml       Firmware setup/build commands
 ```
 
 Open `hardware/controller.kicad_pro` or `hardware/switchboard.kicad_pro` in the KiCad project manager. Keep each project's schematic, PCB and project file together. The shared footprint table uses `${KIPRJMOD}`, so it continues to work after moving this repository.
@@ -36,3 +39,14 @@ Open `hardware/controller.kicad_pro` or `hardware/switchboard.kicad_pro` in the 
 Generated fabrication review exports are not tracked; regenerate them from the current PCB before manufacturing review. Local snapshots in `hardware/backups/`, KiCad editor preferences/lock files, and the separate `KiCAD-MCP-Server/` checkout are ignored by Git. The old backup and `.history` snapshots were deleted after Git initialization; future safety snapshots remain ignored. KiCad 10 standard libraries and the controller's personal 3D models are external dependencies documented in [the workflow](docs/WORKFLOW.md); a fresh clone needs those dependencies for the same library checks and 3D views.
 
 The repository is local; no remote, upload or manufacturing release is implied. Commit hardware source and documentation together when a design decision changes.
+
+## Firmware build
+
+The six-key ZMK prototype builds successfully with the pinned Docker toolchain:
+
+```sh
+task firmware:init
+task firmware:build
+```
+
+The firmware is written to `firmware/.build/artifacts/vibekbd-v1.uf2`. Downloads and build outputs are ignored by Git. See [firmware instructions](firmware/README.md) for the test keymap, pin mapping and hardware validation still needed.

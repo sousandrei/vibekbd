@@ -13,7 +13,7 @@ The first prototype uses three columns and two rows. Full-size 120-plus-key supp
 | Area | Current decision |
 | --- | --- |
 | Controller | Seeed Studio XIAO nRF52840 Plus, non-Sense |
-| Firmware | ZMK on Zephyr; exact Plus pin mapping and shift-register configuration still need a build and hardware test |
+| Firmware | ZMK on Zephyr; six-key configuration and Docker/Task build environment in `../firmware/`; build result and hardware test tracked separately |
 | MCU alternatives | nRF54L15 and nRF54LM20A were considered; continue with the chosen nRF52840 Plus rather than reopening the controller selection |
 | Software | KiCad; JLCPCB is the intended fabricator |
 | Switch layout | Six MX-compatible mechanical switches, 3 wide × 2 tall, nominal 19.05 mm pitch |
@@ -230,7 +230,8 @@ These are scenarios, not measured predictions. No LED lighting/display is curren
 - [x] Design and route switch PCB, diode matrix and decoupling; add outline/plane and pass configured DRC/ERC.
 - [ ] Verify actual mating cable numbering and assembled connector/case clearances.
 - [ ] Complete switchboard RF/mechanical and fabrication-output release reviews.
-- [ ] Build and flash ZMK for the Plus; validate GPIO mapping, shift register and wake behavior.
+- [x] Prepare and compile the six-key ZMK configuration using Docker/Task.
+- [ ] Flash/test the Plus; validate GPIO mapping, shift register, USB/BLE and wake behavior.
 - [ ] Prototype iron-only battery-contact assembly and inspect joint quality.
 - [ ] Measure operating/sleep current, runtime, charging behavior and BLE range.
 - [ ] Review fabrication outputs, then order a prototype; production release follows successful testing.
@@ -247,3 +248,9 @@ These are scenarios, not measured predictions. No LED lighting/display is curren
 - [JLCPCB expanded castellation requirements](https://jlcpcb.com/blog/castellated-pcbs-introduction-and-design-requirements)
 - [Internal XIAO cutout discussion, including OSH Park experience](https://www.reddit.com/r/PCB/comments/1ct5heg/castellated_interior_hole/)
 - [Keyboard author reporting JLCPCB cutout review](https://github.com/mikeholscher/zmk-config-mikecinq#about-the-pcb)
+
+## ZMK prototype firmware — 2026-11-14
+
+The [firmware configuration and instructions](../firmware/README.md) preserve the saved PCB interface: D7 latch, D8 clock, D10 serial data, D0/D1 rows and QA/QB/QC columns. The matrix uses `col2row`, active-high 595 outputs and active-high row inputs with pull-downs, matching the row-connected diode cathodes. The 595 uses ZMK's built-in SPI GPIO driver at 200 kHz. Matrix initialization is delayed until priority 80, after the shift register driver. Spare rows and outputs are unused.
+
+The first keymap types 1–6; holding key 6 exposes Bluetooth profile selection, output switching and pairing clear. USB and BLE are enabled. Battery reporting and deep sleep are disabled for initial bring-up, with no change to hardware charging. The selected upstream target is `xiao_ble//zmk`; Plus hardware/bootloader compatibility still needs physical testing. An isolated official Docker toolchain and Taskfile prepare/build the firmware without host compiler or Python-package installation. The Docker build passed (204,492 bytes flash, 52,596 bytes RAM) and produced a validated nRF52840 UF2 container; details and the upstream KSCAN deprecation warning are recorded in the firmware documentation; no firmware has been flashed or validated on hardware.
