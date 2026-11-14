@@ -1,9 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd /workspace
-if [[ ! -d .west || ! -d zephyr || ! -d zmk ]]; then
-    echo 'Run task firmware:init first.' >&2
-    exit 1
+if [[ ! -d .west ]]; then
+    west init -l config
+fi
+
+# Refresh dependencies only on first build, a manifest change, or missing repos.
+manifest_hash=$(sha256sum config/west.yml | cut -d ' ' -f 1)
+if [[ ! -f .manifest.sha256 ]] || \
+   [[ "$(cat .manifest.sha256)" != "$manifest_hash" ]] || \
+   ! west manifest --freeze > /dev/null 2>&1; then
+    west update --narrow --fetch-opt=--filter=tree:0
+    west manifest --freeze > manifest-frozen.yml
+    printf '%s\n' "$manifest_hash" > .manifest.sha256
 fi
 # Each task uses a fresh container, so register Zephyr in this container too.
 west zephyr-export

@@ -6,7 +6,7 @@ Prototype ZMK configuration for the six-key (two rows, three columns) PCB. Build
 
 Use an existing Docker engine with Docker Compose and [Task](https://taskfile.dev/). Both are already installed on this development machine. Start Docker/Colima before running tasks.
 
-The Dockerfile uses the official `zmkfirmware/zmk-dev-arm:4.1-branch` image, pinned by digest. It provides the ARM Zephyr SDK, Python/west, CMake, Ninja and build dependencies; nothing is installed globally on macOS. Our wrapper only copies two build scripts. ZMK and Zephyr are downloaded from their upstream Git repositories using `config/west.yml`. That manifest pins eleven repositories by commit: ZMK, Zephyr, CMSIS, Nordic HAL, Segger, TinyCrypt, Mbed TLS, LittleFS, LVGL, Nanopb and ZMK Studio messages. It is an explicit subset of the resolved upstream manifest for this target, rather than downloading every platform supported by Zephyr. Revisit the subset when adding features or changing ZMK versions.
+The Dockerfile uses the official `zmkfirmware/zmk-dev-arm:4.1-branch` image, pinned by digest. It provides the ARM Zephyr SDK, Python/west, CMake, Ninja and build dependencies; nothing is installed globally on macOS. Our wrapper only copies the build script. ZMK and Zephyr are downloaded from their upstream Git repositories using `config/west.yml`. That manifest pins eleven repositories by commit: ZMK, Zephyr, CMSIS, Nordic HAL, Segger, TinyCrypt, Mbed TLS, LittleFS, LVGL, Nanopb and ZMK Studio messages. It is an explicit subset of the resolved upstream manifest for this target, rather than downloading every platform supported by Zephyr. Revisit the subset when adding features or changing ZMK versions.
 
 Only `firmware/.build/` is mounted writable into the build container. `firmware/config/` and `firmware/module/` are mounted read-only at `/workspace/config` and `/vibekbd`; the rest of the repository is not mounted. The shield lives in a Zephyr module (`module/boards/shields/vibekbd/`), not the deprecated `config/boards/` layout. Source dependencies, intermediate files, the resolved manifest and firmware artifacts live under `.build/` and are ignored by Git. Docker keeps the toolchain image in its own cache. The first setup needs network access and several GB; subsequent builds reuse the downloads.
 
@@ -15,11 +15,13 @@ Only `firmware/.build/` is mounted writable into the build container. `firmware/
 Run from the repository root:
 
 ```sh
-task firmware:init    # Build the wrapper, then fetch ZMK/Zephyr/modules; first setup
-task firmware:build  # Compile a fresh firmware build using the cached dependencies
+task build           # Set up automatically, then compile
+# task firmware:build is an alias for the same command
 ```
 
-`task firmware:image` rebuilds the wrapper without fetching source dependencies. `task firmware:shell` opens the container for diagnosis. Rerun `firmware:init` after intentionally changing `config/west.yml`. Tasks never prune Docker images, delete unrelated containers or flash connected hardware.
+`task build` builds the Docker wrapper, initializes the workspace if needed, downloads dependencies when the manifest changes or repositories are missing, and compiles the firmware. Otherwise it reuses cached sources. `task` with no arguments also builds. `task firmware:shell` opens a temporary container for diagnosis. Tasks never prune Docker images, delete unrelated containers or flash connected hardware.
+
+The build container is one-off: it exits and is removed after completion (`docker compose run --rm`). Artifacts are written directly to the host through the shared `.build/` directory, so no copy-out step or continuously running container is needed. The Docker engine/Colima must run during a build and can be stopped afterward. Cached images and dependencies remain available.
 
 Outputs:
 
@@ -69,8 +71,10 @@ After a successful build, test USB enumeration and all six key positions first, 
 
 ## Verified build — 2026-11-14
 
-`task firmware:init` completed with the pinned eleven-project manifest. `task firmware:build` succeeded using the module layout in a fresh native ARM64 Docker container (Zephyr 4.1.0, SDK 0.16.9, GCC 12.2.0, west 1.5.0). Flash usage is **204,492 bytes of 788 KiB**; RAM usage is **52,596 bytes of 256 KiB**. The generated UF2 is **409,088 bytes**, with nRF52840 family ID `0xADA52840` and application start address `0x27000`. Its 799 UF2 block headers and trailers were checked.
+The pinned eleven-project manifest was downloaded and the firmware build succeeded using the module layout in a fresh native ARM64 Docker container (Zephyr 4.1.0, SDK 0.16.9, GCC 12.2.0, west 1.5.0). Flash usage is **204,492 bytes of 788 KiB**; RAM usage is **52,596 bytes of 256 KiB**. The generated UF2 is **409,088 bytes**, with nRF52840 family ID `0xADA52840` and application start address `0x27000`. Its 799 UF2 block headers and trailers were checked.
 
 The resolved build enables USB, BLE, the 595 GPIO driver and interrupt-based matrix scanning. Driver initialization order is SPI 50 → 595 75 → matrix 80. The resolved devicetree retains the two rows, three shift-register columns and six-position transform described above. Build scripts pass Bash syntax checks and the Compose configuration validates.
 
 One upstream warning remains: Zephyr marks `KSCAN` deprecated, while the selected ZMK matrix driver still uses it. This was not suppressed. The custom shield uses the current module layout and produces no deprecated `config/boards` warning. The firmware has not been flashed; successful compilation does not validate physical Plus compatibility, bootloader behavior, scanning, radio, charging or current consumption.
+
+The single-command `task build` path was verified with automatic setup, and its `task firmware:build` alias was checked for dependency-cache reuse.

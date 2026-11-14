@@ -45,8 +45,7 @@ The repository is local; no remote, upload or manufacturing release is implied. 
 The six-key ZMK prototype builds successfully with the pinned Docker toolchain:
 
 ```sh
-task firmware:init
-task firmware:build
+task build
 ```
 
 The firmware is written to `firmware/.build/artifacts/vibekbd-v1.uf2`. Downloads and build outputs are ignored by Git. See [firmware instructions](firmware/README.md) for the test keymap, pin mapping and hardware validation still needed.

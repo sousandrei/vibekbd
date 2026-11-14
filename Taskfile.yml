@@ -3,27 +3,19 @@ version: '3'
 tasks:
   default:
     cmds:
-      - task --list
+      - task: build
 
-  firmware:image:
-    desc: Build the local builder from the official ZMK toolchain image
-    cmds:
-      - docker compose -f firmware/compose.yaml build
-
-  firmware:init:
-    desc: Download pinned ZMK, Zephyr and modules into the ignored build workspace
-    deps: [firmware:image]
+  build:
+    aliases: [firmware:build]
+    desc: Build firmware in Docker, setting up and caching dependencies automatically
     cmds:
       - mkdir -p firmware/.build
-      - docker compose -f firmware/compose.yaml run --rm builder /opt/vibekbd/init.sh
-
-  firmware:build:
-    desc: Compile the six-key USB/BLE firmware (run firmware:init once first)
-    deps: [firmware:image]
-    cmds:
+      - docker compose -f firmware/compose.yaml build
       - docker compose -f firmware/compose.yaml run --rm builder /opt/vibekbd/build.sh
 
   firmware:shell:
-    desc: Open a shell inside the isolated build environment
+    desc: Open a temporary build shell for diagnosis
     cmds:
+      - mkdir -p firmware/.build
+      - docker compose -f firmware/compose.yaml build
       - docker compose -f firmware/compose.yaml run --rm builder
