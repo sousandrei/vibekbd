@@ -1,0 +1,9 @@
+HS_CPG151101S11_MX.step
+Source: installed Marbastlib PCM package, ebastler/marbastlib.
+https://github.com/ebastler/marbastlib/tree/main/3dmodels
+Upstream license: CERN-OHL-P-2.0. Original STEP copied without modification.
+Footprint offset, scale and rotation preserved.
+This is a socket model, not a model of the selected mechanical switch.
+
+Other switchboard models use KiCad's installed KICAD10_3DMODEL_DIR.
+A 3D rendering is a placement review, not a dimensional fit guarantee.

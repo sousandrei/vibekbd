@@ -1,0 +1,38 @@
+# vibekbd v1
+
+A six-key Bluetooth and USB macropad, three keys wide and two tall, built around a Seeed Studio XIAO nRF52840 Plus and ZMK. Separate controller and switch PCBs keep the design reusable for larger keyboards. The KiCad projects are named `controller` and `switchboard` (outlined and electrically checked; assembly validation pending).
+
+Status as of 2026-11-14: both controller and switch PCBs are placed and routed. Both have zero configured DRC violations, unconnected items and schematic parity issues. The switchboard also passes ERC and a local review against JLCPCB’s published two-layer / 1 oz capabilities. Both remain prototypes and have not been released for manufacture.
+
+## Project files
+
+- [Design decisions, BOM, progress and next steps](docs/DESIGN.md)
+- [KiCad and MCP workflow](docs/WORKFLOW.md)
+- [Agent working instructions](AGENTS.md)
+- [Fabrication and assembly notes](hardware/FABRICATION_NOTES.txt)
+- [KiCad project](hardware/controller.kicad_pro), [schematic](hardware/controller.kicad_sch), [controller PCB](hardware/controller.kicad_pcb)
+- [Switch-board project](hardware/switchboard.kicad_pro), [schematic](hardware/switchboard.kicad_sch), [PCB](hardware/switchboard.kicad_pcb) — outlined and electrically checked; assembly validation pending
+- `KiCAD-MCP-Server/`: local tooling checkout, separate from the keyboard design.
+
+## Current priorities
+
+1. Establish the case interior and place an exact battery model beside the controller PCB.
+2. Validate the antenna against the aluminum case, battery and upper switch PCB.
+3. Resolve JLCPCB support for the internal castellated battery window before ordering.
+4. Validate the switchboard’s case/cable/antenna fit and test ZMK on the Plus with the selected shift register.
+5. Prototype assembly and measure current consumption and Bluetooth range.
+
+The provisional usable floor is about 58 × 35 mm. Battery fit and runtime remain estimates until mechanical layout and firmware measurements are complete.
+
+## Repository layout
+
+```text
+hardware/          Controller and switchboard KiCad projects, local footprints/models
+docs/              Design decisions, workflow, datasheets and validation evidence
+```
+
+Open `hardware/controller.kicad_pro` or `hardware/switchboard.kicad_pro` in the KiCad project manager. Keep each project's schematic, PCB and project file together. The shared footprint table uses `${KIPRJMOD}`, so it continues to work after moving this repository.
+
+Generated fabrication review exports are not tracked; regenerate them from the current PCB before manufacturing review. Local snapshots in `hardware/backups/`, KiCad editor preferences/lock files, and the separate `KiCAD-MCP-Server/` checkout are ignored by Git. The old backup and `.history` snapshots were deleted after Git initialization; future safety snapshots remain ignored. KiCad 10 standard libraries and the controller's personal 3D models are external dependencies documented in [the workflow](docs/WORKFLOW.md); a fresh clone needs those dependencies for the same library checks and 3D views.
+
+The repository is local; no remote, upload or manufacturing release is implied. Commit hardware source and documentation together when a design decision changes.

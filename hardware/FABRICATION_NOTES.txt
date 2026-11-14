@@ -1,0 +1,195 @@
+CASTELLATED BATTERY CONNECTION - PROTOTYPE REVISION
+Updated 2026-11-14. Full design and plans: ../docs/DESIGN.md
+
+STATUS: Electrically checked; NOT yet released for manufacture.
+JLCPCB acceptance of INTERNAL-window castellations is not confirmed.
+The direct solder joints require a physical assembly trial before production.
+
+Geometry (all coordinates in mm, board top view):
+ U1 pad 28: BAT_SWITCHED, centre (139.172512, 83.272823).
+ U1 pad 29: GND, centre (141.172512, 83.272823).
+ Two 0.8 mm plated drills, 1.4 mm copper pads, 2.0 mm centre pitch.
+ 1.2 mm hole-edge spacing; 0.6 mm copper-pad gap.
+ Each pad is marked Castellated in KiCad; top/bottom mask exposed, no paste.
+ Window: x=137.67..142.67, y=83.272823..86.272823 (5 x 3 mm).
+ The top edge of the window passes through both drill centres.
+ The access window is included in U1's project-local footprint.
+ Preserve U1 registration with the window and the separate antenna envelope;
+ recheck both whenever moving the module.
+ Board thickness remains as supplied in the existing project (nominal 1.6 mm).
+ Confirm routed internal corner radius and milling/plating tolerances with fab.
+
+Assembly:
+ Align XIAO Plus using the side castellations and tack two opposite side pads.
+ Check the battery-pad registration through the underside window under magnification.
+ Apply flux; solder each module battery pad to its own exposed half-hole barrel
+ from the motherboard underside. No jumper wires or pins are intended.
+ Use a fine tip; confirm access and solder wetting on a prototype. Do not rely
+ on a large free-standing solder blob across a mounting gap.
+ Complete side castellations, then inspect and test polarity, isolation and
+ continuity with the battery disconnected. Clean/inspect the two battery joints.
+ Battery connector J2: pin 1 positive, pin 2 ground; check actual cable polarity.
+ SW1 pin 2 BAT_POS; pin 1 BAT_SWITCHED; pin 3 unused.
+ Battery charging requires switch ON; USB can still power the XIAO when OFF.
+
+Power:
+ Battery routing width 0.5 mm; J1 ground escape traces 0.3 mm.
+ BAT_POS current route length: 47.05 mm (latest pass shortened 57.42 mm
+ to 47.05 mm). BAT_SWITCHED: 27.35 mm. 3V3: 19.54 mm.
+ B.Cu GND plane; J1 pins 1 and 10 both ground. Battery GND contact 29
+ uses a solid zone connection because the milled edge prevents normal thermal
+ spokes. This may need more heat when hand soldering; validate the joint.
+ 3V3: 0.4 mm on B.Cu, 0.3 mm escapes. Signal traces: 0.2 mm.
+ Power/ground vias: 0.7 mm diameter / 0.3 mm drill; ten total.
+ Signal routing has no vias. Controller outline: about 43.85 x 29.55 mm.
+ Three 2.2 mm M2 mounting holes H1-H3; check screw-head and case clearance.
+
+Antenna:
+ Provisional no-track/no-via/no-pad/no-pour rule area on F.Cu and B.Cu:
+ x=132.8..149.5, y=86.8..89.5. This covers the antenna end opposite USB.
+ This is a conservative local copper exclusion, not a vendor-certified RF design.
+ Final aluminium case, battery and upper-board clearances and BLE range remain
+ to be validated. Do not place metal or a battery in this envelope by assumption.
+
+Footprint storage:
+ Modified pads, window and geometry are embedded in U1 in this PCB.
+ No custom footprint library is required. The schematic points to the original
+ Seeed footprint for identity. Do not update U1 from that library: doing so
+ would replace the intentional board-only edits. The former custom library
+ was superseded; its old backup snapshots were deleted after Git initialization.
+ The older Sense STEP remains a visual placeholder, not proof of Plus RF fit.
+
+Validation:
+ KiCad 10.0.8 CLI DRC with zone refill and schematic parity:
+ 0 violations, 0 unrouted connections, 0 schematic parity issues.
+ The project's original five disabled checks remain unchanged.
+
+References:
+ https://jlcpcb.com/help/article/what-is-castellated-holes
+ https://wiki.seeedstudio.com/XIAO_BLE/
+ https://files.seeedstudio.com/wiki/XIAO-BLE/XIAO_nRF52840_Plus_back_pinout.png
+
+Public fabrication evidence (reviewed 2026-11-14):
+ Exact XIAO underside-pad / internal-castellated-window discussion:
+ https://www.reddit.com/r/PCB/comments/1ct5heg/castellated_interior_hole/
+ Includes a firsthand successful OSH Park example, not a JLCPCB confirmation.
+ Keyboard project author reports JLCPCB reviewed castellated-cutout files:
+ https://github.com/mikeholscher/zmk-config-mikecinq#about-the-pcb
+ Related evidence, not acceptance of our exact 1.6 mm internal window.
+ JLCPCB minimums and special-process instructions:
+ https://jlcpcb.com/help/article/what-is-castellated-holes
+ Public evidence supports feasibility but exact JLC acceptance remains unconfirmed.
+
+Power-decoupling decision:
+ The XIAO module includes its regulator and local decoupling capacitors.
+ No additional filter or regulator is currently required for the carrier-only PCB.
+ The switch PCB must have 100 nF ceramic across VCC/GND at each 74HC595.
+ A small 1-4.7 uF bulk capacitor at the switch-board cable input is optional,
+ to be selected after the cable length and loads are known.
+
+Additional JLCPCB DFM question:
+ https://jlcpcb.com/blog/castellated-pcbs-introduction-and-design-requirements
+ The expanded guide lists >=3 mm from a castellated hole to a board corner.
+ Current hole centres are about 1.5 mm from the adjacent internal window corners.
+ Clarify whether this outer-corner requirement also applies to internal windows;
+ do not assume compliance from the drill/spacing minimums alone. If it applies,
+ revise window width/corner geometry before ordering. Do not release for manufacture.
+
+Battery and enclosure planning:
+ The selected concept puts a protected single-cell LiPo beside this controller
+ PCB, with the separate six-key switch PCB above both. Suggested usable floor
+ is about 58 x 35 mm inside walls, taper, corner radii and screw bosses. This
+ is a packaging target, not confirmed CAD. Height and antenna placement remain
+ to be validated. Example 100 mAh pack: 11.5 x 31 x 3.8 mm. Its supplied
+ JST PH plug does not fit current JST SH J2; select a compatible lead/pack or
+ deliberately revise J2 before purchase. Check polarity and permitted charging
+ current against the actual Plus charger configuration.
+ Runtime scenarios use 80 mAh usable capacity: 160 h at 0.5 mA, 80 h at 1 mA,
+ 40 h at 2 mA average. These are calculations, not measured battery life.
+
+Current DRC scope:
+ The configured report has zero violations, zero unconnected items and zero
+ schematic parity issues. U1 library mismatch is intentionally excluded.
+ Existing disabled checks: missing_courtyard, track_not_centered_on_via,
+ tuning_profile_track_geometries, footprint_filters_mismatch,
+ footprint_type_mismatch. Do not treat these settings as manufacture approval.
+
+SWITCHBOARD - FINISHED ELECTRICAL / LOCAL DFM REVIEW, NOT RELEASED
+Updated 2026-11-14. See ../docs/DESIGN.md for full results and sources.
+
+Both PCB titles: vibekbd v1 (front silkscreen, 1.0 mm height / 0.15 mm stroke).
+Board: 63.685 x 38.1 mm, 1 mm corner radii, nominal 1.6 mm FR-4, 2 layers.
+Local JLCPCB capability review is for 1 oz copper only. Green mask and ENIG
+are proposed prototype options, not an approved order. 2 oz copper needs a
+new annular-ring review. No internal windows, slots or castellations here.
+
+MX hot-swap sockets: Kailh CPG151101S11, mounted on the bottom; mechanical
+switches insert from the top. Six centers at 19.05 mm pitch, 3 x 2 layout.
+Preserve the project-local kbd_switchboard footprint assignments. Twelve
+3.00 mm socket PTH holes have 3.40 mm copper pads (0.20 mm annular rings).
+Original library 3.30 mm pads had 0.15 mm rings, below JLC's two-layer limit.
+Hole sizes/positions and socket numbering did not change. Other drills:
+23 x 0.30 mm plated vias; 12 x 1.75 and 6 x 3.9878 mm NPTH. Total: 53 hits.
+Via copper diameter is 0.70 mm. Closest drill edges are 0.464806 mm apart.
+
+U1, C1, diodes and J1 are on the bottom, clear of socket bodies/courtyards.
+J1 is bottom/right, outward-facing, at (157.3, 80.0) mm; mating-cable/latch
+access and alignment with the controller still need assembly validation.
+The right strip makes this PCB about 6.5 mm wider than the three-key area.
+No hard mounting holes were added to the planned floating switch assembly.
+
+Routing: 131 segments and 23 vias. Signals/power traces 0.20 mm except two
+local 3V3-to-C1 segments at 0.30 mm. Filled bottom GND plane: clearance and
+minimum thickness 0.20 mm, thermal gap 0.25 mm, spokes 0.30 mm; islands
+removed. This upper plane is provisional until antenna registration to the
+controller is validated. Do not treat it as permission to cover the antenna.
+
+Final configured DRC (zone refill + schematic parity): 0 violations,
+0 unconnected items, 0 parity issues. ERC: 0 violations. No new exclusions
+or disabled checks. Tightened switchboard limits: 0.20 mm annular width,
+0.45 mm hole spacing, 0.15 mm silk clearance/stroke, 1.0 mm text height.
+C1's prior library mismatch was 1 nm drawing rounding and is resolved.
+
+Models: local socket STEP in 3dmodels/, original transforms preserved.
+Other components use installed KiCad 10 models. Top/bottom 3D reviewed,
+but full plate/case/battery/controller/antenna fit is not verified.
+
+Prior local exports were removed during repository cleanup. Regenerate
+from the current PCB before final manufacturing review. The previous export
+contained seven RS-274X Gerbers with Protel extensions, metric 4.6 absolute origin;
+separate metric decimal Excellon PTH/NPTH files. Profile/drill counts were
+reviewed. Full independent Gerber-viewer/CAM and JLCPCB acceptance pending.
+No files uploaded, no order placed. This is NOT a manufacturing release.
+Controller internal-window castellation acceptance remains unconfirmed.
+
+ASSEMBLY AVAILABILITY AUDIT - 2026-11-14
+See ../docs/validation/2026-11-14-jlcpcb-assembly-availability.json.
+Factory-selected stocked SMT parts: XUNPU FFC C5343257 (two), C&K slide
+switch C221660, JST battery header C160402, Nexperia register C5947,
+six SOD-123 diodes C81598, and 0805 100 nF C49678. Inventory not reserved.
+FFC is SELECTED ONLY: saved J1 footprints are still JST GH. Both boards
+need footprint/routing/cable-orientation validation before an FFC order.
+Hand solder: XIAO and six genuine Kailh sockets; C2803348 and genuine
+-16 alternative C5156480 both show zero stock and Standard Only assembly.
+
+Economic PCBA does not support castellated holes. Current controller needs
+Standard PCBA plus internal-window fabrication acceptance. Its small size
+also needs Standard-assembly panel/rails review (70 x 70 mm published min).
+
+Accepted fallback, NOT YET IMPLEMENTED: ordinary non-plated access cutout
+and two nearby BAT_SWITCHED/GND solder lands, with short insulated wires
+to the XIAO underside battery pads. Do not use BAT_POS for that positive
+wire, because it would bypass the switch. Revalidate access/strain relief,
+charging/current paths, DRC, parity and fabrication outputs after changing.
+
+Mechanical switches/keycaps/cable/battery/case/plate/gaskets/fasteners and
+actuator are personal final assembly. Battery/lead/cable selections pending.
+No order, reservation, external upload or support message was sent.
+
+USER DECISION - 2026-11-14
+Keep the controller castellations pending JLCPCB confirmation. The wire-pad
+fallback remains conditional; do not implement it without a new decision.
+Personal soldering purchases: one XIAO nRF52840 Plus non-Sense and six
+genuine Kailh MX hot-swap sockets (a pack of ten provides spares).
+Do not mark PCB order-ready until the FFC conversion, final output review
+and internal-window acceptance are resolved. Battery/FFC buying specs pending.

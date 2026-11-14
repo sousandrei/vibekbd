@@ -1,0 +1,29 @@
+# Separate local tooling checkout (not part of the hardware repository)
+/KiCAD-MCP-Server/
+
+# Local snapshots and KiCad automatic backups
+/hardware/backups/
+/hardware/.history/
+*-backups/
+
+# KiCad local/editor state and recovery files
+*.kicad_prl
+*.lck
+~*
+_autosave-*
+*.bak
+*.bck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+
+# Local scratch report; curated results live in docs/validation/
+/hardware/drc-report.json
+
+# OS and Python/editor caches
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+
+# Regenerable fabrication review exports; archive releases deliberately
+/hardware/fabrication-review/

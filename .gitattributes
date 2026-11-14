@@ -1,0 +1,11 @@
+# Keep source text consistent; CAD models and images remain binary.
+* text=auto
+*.kicad_pcb text eol=lf
+*.kicad_sch text eol=lf
+*.kicad_pro text eol=lf
+*.kicad_mod text eol=lf
+*.md text eol=lf
+*.step binary
+*.stp binary
+*.pdf binary
+*.png binary

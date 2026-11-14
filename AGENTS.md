@@ -1,0 +1,46 @@
+# Project instructions
+
+## Purpose and project map
+
+This is a hardware project for a six-key wireless mechanical macropad: XIAO nRF52840 Plus, ZMK, two PCBs, aluminum case. Read `README.md`, `docs/DESIGN.md`, and `hardware/FABRICATION_NOTES.txt` before design changes. `docs/WORKFLOW.md` records the local tools and validation procedure.
+
+The active hardware projects are `hardware/controller.kicad_pro` and `hardware/switchboard.kicad_pro`, each with matching `.kicad_sch` and `.kicad_pcb` files. Switchboard footprints are project-local in `hardware/switchboard.pretty/` (`kbd_switchboard`); preserve their enlarged socket annular rings and matching schematic assignments. `KiCAD-MCP-Server/` is a tooling checkout, not the hardware source. Do not modify its implementation merely to accomplish routine board edits. Do not edit archived snapshots under `hardware/backups/`.
+
+## Working with the user
+
+- The user is learning KiCad. Explain what you are changing and why in short progress updates.
+- Prefer the installed KiCad MCP tools. For UI operations, guide the user so they learn; do not click through the UI on their behalf unless explicitly asked.
+- If MCP lacks an operation, explain the limitation and prefer KiCad's live IPC API. Use offline editing only when it can be reconciled safely with the live board.
+- Continue authorized, reversible work without repeatedly asking for confirmation. Ask when an unresolved choice changes scope or needs information the project does not contain.
+- Do not install software or dependencies without user approval. Use `uv` and an isolated environment for approved Python dependencies; the existing MCP environment is `KiCAD-MCP-Server/.venv`.
+- Do not send support tickets/messages, upload design files externally, place orders, or release for manufacture without explicit authorization. The user plans to handle JLCPCB support if needed.
+
+## Preserve the live design
+
+- Inspect the current live board before editing. The user may have moved parts or made unsaved changes; previous coordinates and screenshots are not authoritative.
+- Before substantial changes, snapshot the live board and relevant schematic/project files into a timestamped `hardware/backups/` directory. A disk copy alone can miss unsaved changes.
+- Prefer reversible IPC/MCP edits and grouped undo commits where supported. Recheck live state before promoting an offline candidate. Never reload/revert over unsaved work silently.
+- Make targeted changes. Preserve unrelated routing, placements, mechanical features, schematic pin assignments, zone settings, and model references.
+- Custom XIAO pads and the access window are embedded in U1. Do not update U1 from its original Seeed footprint library or save project-specific changes into a global footprint library.
+- Keep the battery window and pads registered to the actual Plus module. The antenna keepout is a separate board item: recheck its position whenever U1 moves.
+- Keep the bottom GND plane connected and preserve the antenna exclusion on both copper layers. Do not fill the antenna area to eliminate an apparent gap.
+- Current pin numbers, nets, footprints, and charging behavior are documented in `docs/DESIGN.md`. Never silently change J1's interface; update both boards and firmware together when intentionally changing it.
+
+## Validation and release
+
+- After electrical or geometry edits, refill zones and run PCB DRC, unconnected-item checks, and schematic parity. Use the project's actual settings. Review relevant top/bottom or 3D views for mechanical/model changes.
+- Report actual check results and exceptions. Do not disable rules or add exclusions just to obtain a clean report.
+- The existing U1 library mismatch exclusion is intentional. Five inherited checks are disabled and listed in `docs/DESIGN.md`; preserve them unless explicitly reviewing those settings.
+- Keep the distinction between electrically checked and fabrication-ready. Internal castellations, solder access, antenna/case clearance, battery fit, charging compatibility and ZMK behavior remain prototype validation items.
+- JLCPCB acceptance of the internal window is unconfirmed. Public examples and outer-edge castellation rules do not approve this exact geometry.
+- A placeholder 3D model is not a dimensional or RF guarantee. The switch STEP is a converted faceted model, not original analytic supplier CAD.
+- Battery life examples are calculations from assumed average current, not measured runtime. Check the exact battery's charging limit and connector polarity before committing to a pack.
+- Before a fabrication release, review Gerbers, drills, stackup, castellations and assembly notes against the validated board revision. Do not order automatically.
+
+## Documentation and version control
+
+- Update `docs/DESIGN.md` when decisions or interfaces change and `hardware/FABRICATION_NOTES.txt` when manufacturing/assembly details change. Keep completed, selected, provisional and unverified items distinct.
+- Use project-relative links inside documentation and full local paths in user-facing chat links. Record external model dependencies and sources.
+- Use descriptive Git branch names; optional `feat/`, `fix/`, `chore/`, or `andrei/` prefixes are fine. Never use `codex/` or name a branch `codex`.
+- For this project, working and committing directly on `main` is authorized by the user. This overrides the general branch preference. Push only when explicitly authorized, except that updates and commit restructuring on a PR-associated branch remain authorized, including `--force-with-lease`.
+- Do not run destructive cloud/infrastructure commands or delete cloud resources.
