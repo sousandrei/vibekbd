@@ -12,21 +12,6 @@ manifest:
     revision: 10ba6d0cb38bc3d258775d27982f707599320085
     clone-depth: 1
     west-commands: scripts/west-commands.yml
-  - name: lvgl
-    url: https://github.com/zmkfirmware/lvgl
-    revision: f1db87ee98f1810328a8419572fa42a3b5f352ae
-    path: modules/lib/gui/lvgl
-    clone-depth: 1
-  - name: zmk-studio-messages
-    url: https://github.com/zmkfirmware/zmk-studio-messages
-    revision: 6cb4c283e76209d59c45fbcb218800cd19e9339d
-    path: modules/msgs/zmk-studio-messages
-    clone-depth: 1
-  - name: nanopb
-    url: https://github.com/zephyrproject-rtos/nanopb
-    revision: 7307ce399b81ddcb3c3a5dc862c52d4754328d38
-    path: modules/lib/nanopb
-    clone-depth: 1
   - name: cmsis
     url: https://github.com/zephyrproject-rtos/cmsis
     revision: d1b8b20b6278615b00e136374540eb1c00dcabe7
@@ -37,25 +22,16 @@ manifest:
     revision: 37ca068d7b013fb65a2acc9306bffa48a3e72839
     path: modules/hal/nordic
     clone-depth: 1
-  - name: littlefs
-    url: https://github.com/zephyrproject-rtos/littlefs
-    revision: ed0531d59ee37f5fb2762bcf2fc8ba4efaf82656
-    path: modules/fs/littlefs
-    clone-depth: 1
   - name: mbedtls
     url: https://github.com/zephyrproject-rtos/mbedtls
     revision: 4952e1328529ee549d412b498ea71c54f30aa3b1
     path: modules/crypto/mbedtls
     clone-depth: 1
-  - name: segger
-    url: https://github.com/zephyrproject-rtos/segger
-    revision: cf56b1d9c80f81a26e2ac5727c9cf177116a4692
-    path: modules/debug/segger
-    clone-depth: 1
-  - name: tinycrypt
-    url: https://github.com/zephyrproject-rtos/tinycrypt
-    revision: 1012a3ebee18c15ede5efc8332ee2fc37817670f
-    path: modules/crypto/tinycrypt
+  # Required by upstream ZMK Kconfig even with display support disabled.
+  - name: lvgl
+    url: https://github.com/zmkfirmware/lvgl
+    revision: f1db87ee98f1810328a8419572fa42a3b5f352ae
+    path: modules/lib/gui/lvgl
     clone-depth: 1
   self:
     path: config
