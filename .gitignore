@@ -30,3 +30,6 @@ __pycache__/
 
 # ZMK source dependencies, toolchain workspace and generated firmware
 /firmware/.build/
+
+# Regenerable PCB reference exports for enclosure CAD
+/case/reference/
