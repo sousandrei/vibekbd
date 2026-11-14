@@ -57,7 +57,7 @@ MX1: 1    MX2: 2    MX3: 3
 MX4: 4    MX5: 5    MX6: tap 6 / hold for connection layer
 ```
 
-While holding MX6: MX1–MX3 select Bluetooth profiles 0–2, MX4 toggles USB/Bluetooth output, and MX5 clears the selected Bluetooth pairing. The initial keymap is a bring-up aid and can be changed in `config/vibekbd.keymap`.
+While holding MX6: MX1–MX3 select Bluetooth profiles 0–2, MX4 has no action, and MX5 clears the selected Bluetooth pairing. The initial keymap is a bring-up aid and can be changed in `config/vibekbd.keymap`.
 
 After a successful build, test USB enumeration and all six key positions first, then simultaneous keypresses, Bluetooth pairing/reconnection and power behavior on hardware. Confirm the Plus bootloader and module revision before manually copying a UF2 to its bootloader drive. Do not erase or replace the bootloader as part of normal bring-up.
 
@@ -71,10 +71,18 @@ After a successful build, test USB enumeration and all six key positions first, 
 
 ## Verified build — 2026-11-14
 
-The pinned eleven-project manifest was downloaded and the firmware build succeeded using the module layout in a fresh native ARM64 Docker container (Zephyr 4.1.0, SDK 0.16.9, GCC 12.2.0, west 1.5.0). Flash usage is **204,492 bytes of 788 KiB**; RAM usage is **52,596 bytes of 256 KiB**. The generated UF2 is **409,088 bytes**, with nRF52840 family ID `0xADA52840` and application start address `0x27000`. Its 799 UF2 block headers and trailers were checked.
+The pinned eleven-project manifest was downloaded and the firmware build succeeded using the module layout in a fresh native ARM64 Docker container (Zephyr 4.1.0, SDK 0.16.9, GCC 12.2.0, west 1.5.0). Flash usage is **204,412 bytes of 788 KiB**; RAM usage is **52,596 bytes of 256 KiB**. The generated UF2 is **409,088 bytes**, with nRF52840 family ID `0xADA52840` and application start address `0x27000`. Its 799 UF2 block headers and trailers were checked.
 
 The resolved build enables USB, BLE, the 595 GPIO driver and interrupt-based matrix scanning. Driver initialization order is SPI 50 → 595 75 → matrix 80. The resolved devicetree retains the two rows, three shift-register columns and six-position transform described above. Build scripts pass Bash syntax checks and the Compose configuration validates.
 
 One upstream warning remains: Zephyr marks `KSCAN` deprecated, while the selected ZMK matrix driver still uses it. This was not suppressed. The custom shield uses the current module layout and produces no deprecated `config/boards` warning. The firmware has not been flashed; successful compilation does not validate physical Plus compatibility, bootloader behavior, scanning, radio, charging or current consumption.
 
 The single-command `task build` path was verified with automatic setup, and its `task firmware:build` alias was checked for dependency-cache reuse.
+
+## Automatic output and power switch
+
+USB is the default preferred output: when a USB HID connection is ready, keystrokes use USB; otherwise they use the selected connected Bluetooth profile. The keymap has no manual output override. Bluetooth remains enabled while USB is used, allowing reconnection/fallback without intentionally restarting the radio. A Bluetooth connection can remain visible while keyboard reports go exclusively to USB. Automatic radio shutdown on USB is not implemented. Bluetooth profile selection changes the wireless host, not the USB preference.
+
+If another firmware previously saved a Bluetooth-preferred output setting, removing its toggle does not erase that setting; restore USB preference before migration. No firmware from this project has been flashed yet. Charge-only USB sources and suspended hosts need physical fallback testing; USB power alone is not proof of a working HID connection.
+
+The physical switch disconnects the battery path. With the switch OFF, USB can still power the module and keyboard. Without USB and with the switch OFF, the keyboard has no power. Battery charging requires the switch ON.
