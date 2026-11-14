@@ -41,11 +41,11 @@ USB and the power actuator are intended to share a rear plastic panel/cutout, al
 
 ### Space allowance
 
-- Controller PCB: approximately **43.85 × 29.55 mm**, nominal **1.6 mm** thick.
+- Controller PCB: **43.80 × 29.50 mm** (nominal Edge.Cuts geometry), nominal **1.6 mm** thick.
 - Three controller mounting holes: **H1–H3, 2.2 mm holes for M2 screws**. Screw length, head clearance and standoffs are not selected.
 - Nominal six-key allocation: **57.15 × 38.1 mm**, excluding the surrounding lip.
 - Provisional usable bottom interior: **about 58 × 35 mm**. This is a proposed requirement, not an existing case measurement. The surrounding lip must make enough room for walls and taper.
-- Battery example: protected 100 mAh LiPo, **11.5 × 31 × 3.8 mm**. Beside the PCB, the bounding rectangle is approximately **55.35 × 31 mm before gaps and wiring**.
+- Battery example: protected 100 mAh LiPo, **11.5 × 31 × 3.8 mm**. Beside the PCB, the bounding rectangle is approximately **55.30 × 31 mm before gaps and wiring**.
 
 The clear floor must accommodate those rectangles inside the tapered walls and corner radii, including screw bosses, connectors, cable exits and antenna clearance. Height must account for the XIAO, connectors, solder joints, upper switch pins/hot-swap sockets, gasket movement and battery clearance. Side-by-side fit is plausible but not yet checked in CAD. Do not compress the battery or put it in the antenna exclusion area.
 
@@ -256,3 +256,105 @@ The [firmware configuration and instructions](../firmware/README.md) preserve th
 The first keymap types 1–6; holding key 6 exposes Bluetooth profile selection and pairing clear. USB and BLE are enabled. Battery reporting and deep sleep are disabled for initial bring-up, with no change to hardware charging. The selected upstream target is `xiao_ble//zmk`; Plus hardware/bootloader compatibility still needs physical testing. An isolated official Docker toolchain and Taskfile prepare/build the firmware without host compiler or Python-package installation. The Docker build passed (204,412 bytes flash, 52,596 bytes RAM) and produced a validated nRF52840 UF2 container; details and the upstream KSCAN deprecation warning are recorded in the firmware documentation; no firmware has been flashed or validated on hardware.
 
 Output selection uses ZMK's default USB preference with Bluetooth fallback; the manual output-toggle binding was removed. Bluetooth stays enabled during USB operation for automatic fallback. The physical OFF switch disconnects the battery, so USB-powered operation remains possible and battery charging requires ON.
+
+## CAD handoff: PCB geometry and assembly references
+
+Measured from the saved `hardware/controller.kicad_pcb` and `hardware/switchboard.kicad_pcb` on 2026-11-14. These are nominal design dimensions, not measured manufactured parts. The MCP session reported an old path and a non-live SWIG board; the current saved files were read directly without modifying them. Recheck live/saved state before exporting if an editor contains newer changes. This section supersedes older stroke-inclusive bounding-box dimensions.
+
+### Coordinate convention
+
+All dimensions below are **mm**, viewed from the front/top of each PCB. Each board has its own local origin at the top-left of its outer rectangular bounding box; X increases right and Y increases down, matching KiCad. These are separate coordinate systems, **not a chosen stacking alignment**. Bottom-side component coordinates are still given in this top view; do not mirror their XY positions again.
+
+| Board | Local origin in KiCad XY | Outer size, along Edge.Cuts centerlines | Thickness | Outer corners |
+| --- | --- | --- | --- | --- |
+| Controller | (123.600, 67.000) | **43.800 × 29.500** | **1.600 nominal** | Square in current PCB |
+| Switchboard | (96.915, 54.700) | **63.685 × 38.100** | **1.600 nominal** | **R1.000**, all four |
+
+Controller outer limits in KiCad: X=123.600..167.400, Y=67.000..96.500. Switchboard limits: X=96.915..160.600, Y=54.700..92.800. Each outline uses 0.05 mm drawing strokes; **do not add that stroke to the mechanical board size**. Earlier controller 43.85 × 29.55 and switchboard 63.735 × 38.15 measurements included the stroke. Actual routed profile/corner tolerances need fabrication confirmation.
+
+For a CAD coordinate system with Y upward, map a local point to `(x, -y)` before applying the assembly placement. Define the assembly's Z reference explicitly: the two PCB surfaces are 1.6 mm apart, front-side components extend above the front surface and bottom-side parts below the bottom surface. Check the exporter’s actual Z datum instead of assuming it matches a sketch datum.
+
+### Controller mounting and components
+
+The three mounting holes are **2.200 mm round NPTH**, intended for M2 clearance. The coordinates are hole centers relative to the controller origin above.
+
+| Hole | Local X | Local Y | KiCad X | KiCad Y |
+| --- | --- | --- | --- | --- |
+| H1 | 3.200 | 3.400 | 126.800 | 70.400 |
+| H2 | 40.400 | 3.400 | 164.000 | 70.400 |
+| H3 | 25.000 | 26.200 | 148.600 | 93.200 |
+
+H1–H2 center spacing is 37.200 mm. Screw heads, washers, boss diameters, standoff height, thread engagement and clearance to copper/components are not yet selected. Do not infer a boss or screw-head envelope from the drill diameter.
+
+| Item | Local anchor X | Local anchor Y | KiCad rotation | Side / role |
+| --- | --- | --- | --- | --- |
+| U1 XIAO Plus | 16.5665 | 10.755 | 90° | Front; footprint anchor, **not guaranteed body center** |
+| SW1 C&K JS102011SAQN | 32.600 | 2.650 | 180° | Front; rear-panel actuator access |
+| J1 current JST GH 10-pin | 39.200 | 19.600 | 90° | Front; mating direction toward the right board edge |
+| J2 JST SH battery header | 4.000 | 24.925 | 0° | Front; allow plug, wire and removal clearance |
+
+Rotations are KiCad footprint values, not ready-to-use FreeCAD Euler rotations. Import the populated STEP to preserve model offsets, rotations and bottom-side transforms. USB is on the XIAO module, not a separate PCB connector footprint; locate the USB shell and opening from a verified Plus model/actual module. USB and SW1 are intended to face a common rear plastic panel. Port aperture sizes, module seating/solder height and USB plug overmold clearance are not established by these anchors.
+
+The XIAO battery access window is **5.000 × 3.000 mm**, local X=14.070..19.070, Y=16.272823..19.272823. Its current drawing has square corners; actual milling radius and internal-castellation acceptance remain unconfirmed. Two 0.800 mm plated drills lie on the window's upper edge: local (15.572512,16.272823) BAT_SWITCHED and (17.572512,16.272823) GND, 2.000 mm center pitch, 1.400 mm copper diameter. Keep underside soldering/inspection access; a boss, case floor or battery must not obstruct it. Window/pads are embedded in U1 and must remain registered to the actual Plus underside pads.
+
+The provisional antenna copper exclusion is local **X=9.200..25.900, Y=19.800..22.500**, on both copper layers (KiCad X=132.800..149.500, Y=86.800..89.500). This is a 2D electrical keepout, **not a validated 3D RF envelope**. Do not place the battery, metal case, fasteners or upper PCB over it by assumption; establish the full assembly antenna clearance and radio performance before finalizing the enclosure.
+
+### Switchboard and plate references
+
+Switch centers are on a **19.050 mm pitch** in both axes. The following local coordinates are also the intended centers for the switch-plate layout; the exact switch cutout geometry, plate thickness and switch-to-PCB seating distance must come from the selected MX switch and plate design, not from the PCB socket drill diameters.
+
+| Switch | Local X | Local Y | KiCad X | KiCad Y |
+| --- | --- | --- | --- | --- |
+| MX1 | 9.525 | 9.525 | 106.440 | 64.225 |
+| MX2 | 28.575 | 9.525 | 125.490 | 64.225 |
+| MX3 | 47.625 | 9.525 | 144.540 | 64.225 |
+| MX4 | 9.525 | 28.575 | 106.440 | 83.275 |
+| MX5 | 28.575 | 28.575 | 125.490 | 83.275 |
+| MX6 | 47.625 | 28.575 | 144.540 | 83.275 |
+
+The first row's saved Y is 64.224999 mm; the table rounds a 1 nm serialization difference to the intended pitch. The nominal three-key allocation is 57.150 × 38.100 mm. The actual board adds **6.535 mm on its right** for the connector, so a case sized only to the key allocation will be too narrow. The previously proposed 58 × 35 mm lower floor is not a final case interior size and does not accommodate the upper PCB outline as a whole.
+
+All six hot-swap socket footprints are **B.Cu, KiCad rotation 180°**. Switches insert from the front; socket bodies and solder joints protrude underneath. Each switch has a central 3.9878 mm NPTH, two 1.750 mm NPTH locator holes and two 3.000 mm plated socket holes. These are PCB holes, not plate cutouts or mounting holes. There are **no case mounting holes** on the switchboard: it belongs to the floating plate/gasket assembly.
+
+| Bottom-side item | Local anchor X | Local anchor Y | KiCad rotation |
+| --- | --- | --- | --- |
+| U1 74HC595 SOIC-16 | 28.085 | 16.800 | 90° |
+| C1 0805 | 35.685 | 15.300 | 0° |
+| J1 current JST GH 10-pin | 60.385 | 25.300 | -90° (270°) |
+| D1 / D4 | 17.525 | 11.525 / 30.575 | 90° |
+| D2 / D5 | 36.575 | 11.525 / 30.575 | 90° |
+| D3 / D6 | 55.625 | 11.525 / 30.575 | 90° |
+
+Both current J1 mating directions face their respective right board edges, but the boards' XY alignment, Z separation, cable route and gasket travel have **not** been selected. Both J1 footprints remain JST GH. The selected FFC replacement is **pending PCB conversion**: treat the current connector strip and populated STEP as a provisional reference, not a final cable/case interface. Reserve plug/latch access and cable movement; do not hard-code the final FFC bend or case aperture yet.
+
+### Importing the electronics into FreeCAD
+
+Use **STEP** for the electronics reference solids. In each KiCad PCB editor choose **File → Export → STEP / GLB / BREP / …**, select STEP, and include board body and components. Substitute matching STEP models for standard WRL references where available. Tracks, copper pours and silkscreen are unnecessary for a first mechanical reference and add complexity. Use a deliberate origin and verify the result against the outline and mounting-hole coordinates above.
+
+For a reproducible export using the board-local XY origins (run from the repository root on this Mac):
+
+```sh
+/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli pcb export step \
+  --subst-models --user-origin 123.6x67mm \
+  --output /private/tmp/vibekbd-controller.step hardware/controller.kicad_pcb
+/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli pcb export step \
+  --subst-models --user-origin 96.915x54.7mm \
+  --output /private/tmp/vibekbd-switchboard.step hardware/switchboard.kicad_pcb
+```
+
+These commands are instructions, not exports already generated by this handoff. Save any current editor changes before exporting. Inspect the export log for missing/invalid component models and measure the resulting STEP; a successful command alone does not establish complete components or correct clearances.
+
+Open the existing `case/case.FCStd` in FreeCAD and use **File → Import** to add each STEP to that document. Preserve the existing case work. Group each PCB and its components together so the complete board can be moved as one reference assembly; keep the case/plate as separate editable CAD geometry. Import the two boards separately and set their assembly placements explicitly; their arbitrary KiCad sheet coordinates do not define their stacked positions. Derive plate centers and mounting bosses from the documented datums or imported geometry, then check component collision, cable service space and floating travel. Re-export/reimport when PCB geometry changes; plain STEP import is a snapshot, not an automatic KiCad link. A dedicated KiCad StepUp integration is optional and is not required for this workflow.
+
+Model limits: the current XIAO STEP is an older Sense/XIAO placeholder, **not a dimensionally verified Plus model**. The C&K switch STEP was converted from a faceted model. The local socket STEP describes the hot-swap socket, **not the mechanical switch, plate or keycap**. Include accurate selected switch/keycap models before defining vertical clearances. The supplier FFC drawing is in `docs/datasheets/`, but its footprint is not yet on the boards. Standard component models depend on the installed KiCad 10 3D library; controller models additionally reference personal files documented in [WORKFLOW.md](WORKFLOW.md#models). Check every missing or substituted model.
+
+### CAD decisions still open
+
+Establish controller placement relative to the switch grid; vertical board separation; selected battery and lead routing; exact switch/keycap heights; plate and gasket thickness/travel; USB/power actuator apertures; connector conversion and cable orientation; antenna clearance to aluminum/battery/upper PCB; case wall/boss dimensions and electrical insulation. The 11.5 × 31 × 3.8 mm battery remains an example, not a purchased/validated pack. Preserve the floating plate arrangement and three separate controller mounting points. Do not treat this handoff or a placeholder STEP as a fabrication release.
+
+Reference documentation: [KiCad 10 3D export](https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html), [FreeCAD importing geometry](https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Std_Import.md).
+
+Saved-board SHA-256 at measurement:
+
+- Controller: `fea7e9d901314a4b56f05ec046ade00efc17dbabcccd5dc136eef049ae4977cf`
+- Switchboard: `04e591baa301745fe6c3cca222b94faee02a1fd3b49e85f99d9c19e246ad6593`

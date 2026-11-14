@@ -41,7 +41,7 @@ Power:
  spokes. This may need more heat when hand soldering; validate the joint.
  3V3: 0.4 mm on B.Cu, 0.3 mm escapes. Signal traces: 0.2 mm.
  Power/ground vias: 0.7 mm diameter / 0.3 mm drill; ten total.
- Signal routing has no vias. Controller outline: about 43.85 x 29.55 mm.
+ Signal routing has no vias. Controller outline: 43.80 x 29.50 mm along Edge.Cuts centerlines.
  Three 2.2 mm M2 mounting holes H1-H3; check screw-head and case clearance.
 
 Antenna:
@@ -193,3 +193,11 @@ Personal soldering purchases: one XIAO nRF52840 Plus non-Sense and six
 genuine Kailh MX hot-swap sockets (a pack of ten provides spares).
 Do not mark PCB order-ready until the FFC conversion, final output review
 and internal-window acceptance are resolved. Battery/FFC buying specs pending.
+
+CAD HANDOFF - 2026-11-14
+See ../docs/DESIGN.md, CAD handoff section, for measured nominal outlines,
+mounting-hole centers, switch grid, local datums, window/antenna coordinates
+and STEP-to-FreeCAD instructions. Controller: 43.80 x 29.50 x 1.60 mm.
+Switchboard: 63.685 x 38.10 x 1.60 mm, R1.0 corners. Outline strokes are
+not part of mechanical size. No PCB geometry was changed for this handoff.
+Connector conversion, stack alignment/heights and actual Plus fit remain open.

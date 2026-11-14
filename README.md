@@ -7,6 +7,7 @@ Status as of 2026-11-14: both controller and switch PCBs are placed and routed. 
 ## Project files
 
 - [Design decisions, BOM, progress and next steps](docs/DESIGN.md)
+- [CAD handoff: PCB dimensions, mounting coordinates and STEP import](docs/DESIGN.md#cad-handoff-pcb-geometry-and-assembly-references)
 - [KiCad and MCP workflow](docs/WORKFLOW.md)
 - [ZMK firmware and Docker/Task build instructions](firmware/README.md)
 - [Agent working instructions](AGENTS.md)
