@@ -1635,16 +1635,7 @@
 		)
 		(uuid "6921e26f-0bbc-42db-9779-092c760fe119")
 	)
-	(wire
-		(pts
-			(xy 158.75 148.59) (xy 161.29 148.59)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "761967c1-bdea-4a5e-8fdc-61d1ca96f2df")
-	)
+
 	(wire
 		(pts
 			(xy 144.78 76.2) (xy 147.32 76.2)
@@ -2232,7 +2223,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal"
+		(property "Footprint" "kbd_switchboard:Molex_PicoBlade_53261-0271_1x02-1MP_P1.25mm_Horizontal_JLC"
 			(at 73.66 91.44 0)
 			(hide yes)
 			(show_name no)

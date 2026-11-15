@@ -1,5 +1,6 @@
 # Separate local tooling checkout (not part of the hardware repository)
 /KiCAD-MCP-Server/
+/freecad-mcp/
 
 # Local snapshots and KiCad automatic backups
 /hardware/backups/
@@ -15,9 +16,12 @@ _autosave-*
 *.bck
 *.kicad_pcb-bak
 *.kicad_sch-bak
+*.FCBak
+*.FCStd1
 
-# Local scratch report; curated results live in docs/validation/
+# Generated checks, measurements and validation images
 /hardware/drc-report.json
+/docs/validation/
 
 # OS and Python/editor caches
 .DS_Store
@@ -31,5 +35,6 @@ __pycache__/
 # ZMK source dependencies, toolchain workspace and generated firmware
 /firmware/.build/
 
-# Regenerable PCB reference exports for enclosure CAD
+# Local CAD imports/downloads and regenerated PCB STEP exports.
+# Used reference geometry is embedded in case.FCStd.
 /case/reference/

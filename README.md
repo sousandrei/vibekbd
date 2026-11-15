@@ -2,7 +2,7 @@
 
 A six-key Bluetooth and USB macropad, three keys wide and two tall, built around a Seeed Studio XIAO nRF52840 Plus and ZMK. Separate controller and switch PCBs keep the design reusable for larger keyboards. The KiCad projects are named `controller` and `switchboard` (outlined and electrically checked; assembly validation pending).
 
-Status as of 2026-11-15: both controller and switch PCBs are placed and routed. Both have zero configured DRC violations, unconnected items and schematic parity issues. The switchboard also passes ERC and a local review against JLCPCB’s published two-layer / 1 oz capabilities. The switchboard now matches the 57.15 × 38.10 mm six-key allocation, and both boards use the selected 10-contact 0.5 mm FFC connector. Both remain prototypes and have not been released for manufacture.
+Status as of 2026-11-15: the controller has a **58 × 35 mm battery-support outline**, the selected battery reference and a matching Molex header. The final user placement is routed and checked (0 configured DRC violations, 0 unconnected items, 0 schematic parity issues; ERC passes). The routed switchboard is 57.15 × 38.10 mm with zero configured DRC violations, unconnected items and parity issues. Both use the selected 10-contact 0.5 mm FFC connector. Both remain prototypes and have not been released for manufacture.
 
 ## Project files
 
@@ -18,13 +18,13 @@ Status as of 2026-11-15: both controller and switch PCBs are placed and routed. 
 
 ## Current priorities
 
-1. Establish the case interior and place an exact battery model beside the controller PCB.
+1. Validate the selected EEMB LP401730 150 mAh battery on its PCB support area (32 × 17.5 × 4.3 mm body; provisional 20 × 35 × 6.5 mm bay plus lead access).
 2. Validate the antenna against the aluminum case, battery and upper switch PCB.
 3. Resolve JLCPCB support for the internal castellated battery window before ordering.
 4. Validate the switchboard’s case/cable/antenna fit and test ZMK on the Plus with the selected shift register.
 5. Prototype assembly and measure current consumption and Bluetooth range.
 
-The provisional usable floor is about 58 × 35 mm. Battery fit and runtime remain estimates until mechanical layout and firmware measurements are complete.
+The controller PCB now occupies 58 × 35 mm; the case must provide clearance around it, with walls/bosses outside the required envelopes. Battery fit and runtime remain estimates until mechanical layout and firmware measurements are complete.
 
 ## Repository layout
 

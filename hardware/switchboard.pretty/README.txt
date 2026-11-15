@@ -32,3 +32,11 @@ that gives pin N to pin N, verified by continuity before applying power.
 The low-detail model is a closed-envelope placeholder, not supplier CAD.
 Copper under the body is allowed; latch opening and cable service space are
 mechanical assembly clearances, not a verified PCB electrical keepout.
+
+Controller Molex entry, added 2026-11-15:
+Molex_PicoBlade_53261-0271_1x02-1MP_P1.25mm_Horizontal_JLC
+Derived from the installed KiCad 10 Connector_Molex footprint. All pad
+positions/sizes/rounding retained; silk strokes increased 0.12 to 0.15 mm.
+Original standard KiCad Molex STEP at unit scale. 2 x 0.8 x 1.6 mm signal
+lands at +/-0.625,-2.4; 2 x 2.1 x 3 mm MP lands at +/-3.175,0.5 mm.
+Use original KiCad library license above. JLC stock/assembly not yet verified.

@@ -1,7 +1,9 @@
 CASTELLATED BATTERY CONNECTION - PROTOTYPE REVISION
 Updated 2026-11-15. Full design and plans: ../docs/DESIGN.md
 
-STATUS: Electrically checked; NOT yet released for manufacture.
+STATUS: Final controller placement routed; DRC/ERC/unconnected/parity zero.
+NOT released for manufacture.
+Latest controller placement summary is below; earlier routing/size records are historical.
 JLCPCB acceptance of INTERNAL-window castellations is not confirmed.
 The direct solder joints require a physical assembly trial before production.
 
@@ -226,3 +228,100 @@ Both PCBs pass configured DRC/parity/unconnected checks and ERC with zero
 issues on 2026-11-15; original exclusions and rule severities were retained.
 New Gerbers/drills/BOM/CPL and assembly-preview review are required before
 any manufacturing release. No external files were uploaded or ordered.
+
+BATTERY SELECTION / LIVE CONTROLLER DRAFT - 2026-11-15
+Selected for BOM/CAD: one protected EEMB LP401730, 3.7 V nominal, 150 mAh.
+Amazon.se B08HH2VLZ7 is a four-pack; one battery per keyboard.
+https://www.amazon.se/dp/B08HH2VLZ7/
+Use 32 x 17.5 x 4.3 mm body envelope, excluding loose leads and plug.
+Initial CAD reservation: 20 x 35 x 6.5 mm plus separate wire/connector access.
+Supplier specifies max charge 150 mA and 4.200 +/- 0.020 V; see DESIGN.md
+for primary sources and the Plus 50/100 mA modes. Actual charging test pending.
+Supplied Molex 51021-02 1.25 mm does not fit J2 JST SH 1.00 mm.
+Matching SH pigtail/adaptation required; exact lead procurement pending.
+Verify pin 1 BAT_POS / pin 2 GND by meter; preserve pack protection.
+Do not solder directly to cell tabs or clamp/compress the pouch.
+User has unrouted controller: live IPC shows zero tracks/vias and a
+44.8 x 29.5 mm outline; J1 moved left. SW1 and H2 still occupy upper-right.
+Prior clean DRC/routing/model measurements above are historical and do not
+validate this live draft. Proposed 30-32 mm-wide controller plus 2 mm gap
+and 20 mm-wide bay needs component/hole relocation and full validation.
+No controller geometry was edited or saved during this battery assessment.
+No battery bought, no fabrication release. Case/antenna/charging fit pending.
+
+SUPERSEDING BATTERY SUPPORT / CONNECTOR DECISION - 2026-11-15
+Plan a component-free battery support area on the bottom controller PCB.
+Attach the protected pack with appropriate removable battery-safe adhesive;
+size case bottom from the complete PCB/battery assembly. No PCB edits yet.
+Supersedes the narrow controller plus case-supported side battery proposal.
+Plan J2 replacement: 2-pin 1.25 mm Molex PicoBlade, matching battery's 51021
+plug. Proposed SMT right-angle header 532610271; factory sourcing pending.
+This supersedes the SH pigtail/adaptation plan. Check actual polarity before
+pin assignment. J1 FFC interface is unchanged. Preserve antenna clearance.
+
+BATTERY MECHANICAL REFERENCE - 2026-11-15
+BT_REF1 is a padless, board-only battery-envelope footprint, excluded from
+factory BOM/placement files. Actual manual-install battery stays in purchase BOM.
+Local STEP body: 17.5 x 32 x 4.3 mm, no plug/leads/adhesive; not supplier CAD.
+Parked outside PCB at (181,83.5), not a final assembly position. Body F.Fab;
+20 x 35 planning reservation on Dwgs.User; no battery silkscreen/copper.
+Existing placements/outline preserved. Saved draft: 0 configured violations,
+15 unconnected items, 0 schematic parity issues; controller remains unrouted.
+
+EXACT BATTERY DIMENSIONS CONFIRMED FROM SELECTED LISTING - 2026-11-15
+Amazon.se B08HH2VLZ7 second gallery image: W=17.5, T=4.3, L=32.0 mm.
+Plug explicitly labelled Molex51021-0200, 1.25 mm pitch, width 4.25 mm.
+EEMB bare-cell drawing is 31 mm long; use 32 mm finished-pack length.
+Existing BT_REF1 STEP/body footprint already matches; no PCB/model edits.
+20 x 35 x 6.5 mm reservation is separate design clearance, not pack size.
+
+APPLIED CONTROLLER BATTERY SUPPORT - 2026-11-15 (LATEST CONTROLLER GEOMETRY)
+PCB 58 x 35 x 1.6 mm nominal, R1 corners; X123.6..181.6, Y67..102.
+U1/USB and SW1 preserved exactly. Three 2.2 mm holes retained:
+H1 (126.8,70.4), H2 (158.4,77.5), H3 (149,98.8). No holes under battery.
+J1 (137.935,97.05), 0 deg front; original numbered FFC nets preserved.
+J2 changed in PCB AND schematic to Molex 53261-0271, 1.25 mm PicoBlade,
+(153.75,85.5), 90 deg front, mating toward battery/right. Local KiCad-derived
+footprint retains all stock pad geometry with >=0.15 mm silkscreen strokes.
+Pin 1 BAT_POS / pin 2 GND preserved; verify actual pack polarity before use.
+Factory assembly availability of this replacement header remains pending.
+Battery (171.6,84.5), 0 deg front: body X162.85..180.35,Y68.5..100.5.
+Body margin 1.25 mm right, 1.5 mm top/bottom. Reference omits wire/plug and
+adhesive. Copper rule area X161.6..181.6,Y67..102 excludes pads/vias/tracks
+on both copper layers; masked GND pour allowed. Preserve a smooth support.
+Antenna keepout and U1 window/castellations unchanged. Extended/refilled
+bottom GND plane remains one connected outline; original fill rules retained.
+0 configured DRC violations, 15 unconnected items, 0 parity issues; ERC 0.
+Top/angled 3D reviewed; no full upper-PCB/case/harness/head clearance claim.
+Controller STEP/STL refreshed including battery/Molex; FreeCAD case untouched.
+
+FFC INSET / H3 REFINEMENT - 2026-11-15 (LATEST PLACEMENTS)
+J1 now (152.6,94.55), 0 deg F.Cu, centered and 2.5 mm farther inward.
+Closed mouth 3.668 mm inside lower edge; MP copper clearance 4.065 mm.
+Cable entry stays parallel to switchboard J1, facing the same +Y edge.
+H3 now (126.8,98.8), lower-left; H1 and H2 unchanged.
+All other placements, board shape, numbered nets and pad dimensions unchanged.
+Live snapshot/undo step; refill/save. DRC 0 violations, 15 unconnected,
+0 schematic parity issues. No routing. STEP/STL refreshed for CAD reference.
+
+ROUTED USER-FINALIZED CONTROLLER - 2026-11-15 (CURRENT REVISION)
+Final user J1=(142.2,94.1), 0 deg front; J2=(155.2,88.575), 90 deg front.
+All other final placements preserved, including H2 and the lower-left H3.
+J1 closed mouth inset 4.118 mm; MP copper-to-edge clearance 4.515 mm.
+135 track segments, 20 vias (0.7 copper / 0.3 drill). Battery nets 0.5 mm:
+BAT_POS 18.92 mm; BAT_SWITCHED 29.31 mm. Logic/3V3 tracks 0.2 mm.
+GND local stitches/bridge 0.3 mm, fine-pitch FFC escapes 0.2 mm.
+Bottom GND: two fill regions joined electrically by routed GND/via bridge,
+including U1 battery GND pad 29. Original zone settings/antenna keepout retained.
+Configured DRC 0; unconnected 0; parity 0; ERC 0. No new rule exclusions.
+Source/check details: docs/validation/2026-11-15-controller-battery-routed-*.
+Top/bottom reviewed. Controller STEP/STL refreshed at final user placement.
+Internal-window acceptance, replacement-Molex assembly availability, exact
+battery/cable/stack fit, polarity, charging and RF remain validation gates.
+
+Battery artwork is actual F.SilkS: body outline plus centered BATTERY only.
+Outline stroke 0.15 mm; text height 1.2 mm, stroke 0.18 mm.
+Local footprint synced; DRC/unconnected/parity all zero. Copper unchanged.
+
+CAD references refreshed for both boards; STEP is the retained format.
+Redundant PCB STLs removed; case document and supplier switch model preserved.

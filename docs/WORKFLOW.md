@@ -66,6 +66,14 @@ Run from the project root using an output path outside the fabrication inputs:
 
 Inspect `violations`, `unconnected_items`, and `schematic_parity` in the JSON. Avoid `--save-board` for a read-only CLI check. Preserve project rule settings and inspect exclusions; a clean configured report does not establish mechanical or fabrication acceptance.
 
+Generated DRC/ERC JSON, measurements and validation images are local outputs;
+`docs/validation/` is ignored by Git. Keep reviewed results and design decisions
+in DESIGN.md and FABRICATION_NOTES.txt rather than versioning generated reports.
+Version the editable KiCad/FreeCAD files and models actually referenced by them.
+Downloaded CAD originals and regenerated PCB STEP exports stay local under
+the ignored `case/reference/` directory; imported reference shapes are embedded
+in `case/case.FCStd`.
+
 CLI SVG exports and 3D renders can check the layout without UI control. Export/render temporary candidates separately. Keep the user's `.kicad_pcb` as the final saved board, not a plot or model preview file.
 
 ## Reading KiCad views
@@ -103,4 +111,4 @@ The root repository tracks `hardware/` and `docs/`. The former inner `kbd/` dire
 
 The old `hardware/.history/` repository and `hardware/backups/` snapshots were deleted at the user's request after Git initialization. Git tracks the current design and future commits; earlier uncommitted design stages are no longer retained. Future safety snapshots and the separate `KiCAD-MCP-Server/` checkout remain ignored. Do not add them as embedded repositories or submodules. Generated fabrication review exports are ignored and were removed from the working tree; regenerate them for final review and deliberately archive approved manufacturing releases.
 
-After the directory move, both boards passed CLI DRC with zone refill and schematic parity: zero configured violations, unconnected items and parity issues. Reports: [controller](validation/2026-11-14-controller-repo-move-drc.json) and [switchboard](validation/2026-11-14-switchboard-repo-move-drc.json). All 213 files in the hardware directory were verified byte-for-byte unchanged by the move; the fabrication output hashes matched their manifest at that check, before the generated exports were removed during cleanup.
+After the directory move, both boards passed CLI DRC with zone refill and schematic parity: zero configured violations, unconnected items and parity issues. Reports: controller (local report) and switchboard (local report). All 213 files in the hardware directory were verified byte-for-byte unchanged by the move; the fabrication output hashes matched their manifest at that check, before the generated exports were removed during cleanup.
