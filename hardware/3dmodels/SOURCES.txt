@@ -7,3 +7,12 @@ This is a socket model, not a model of the selected mechanical switch.
 
 Other switchboard models use KiCad's installed KICAD10_3DMODEL_DIR.
 A 3D rendering is a placement review, not a dimensional fit guarantee.
+
+FFC_XUNPU_10P_PLACEHOLDER.step (created 2026-11-15)
+Project-generated closed-envelope reference based on the manufacturer drawing:
+../docs/datasheets/XUNPU-FPC-0.5FX-10PWBH10-C5343257.pdf (relative to hardware/)
+https://datasheet.lcsc.com/datasheet/pdf/d87ff32885bbd10c77f42eb8f9a3b206.pdf?productCode=C5343257
+Nominal 6.77 mm body width, 3.347 mm depth, 1.0 mm closed height.
+Origin: signal-row center; STEP Y is opposite the footprint's local Y.
+Simple housing/cover/contact blocks, not supplier CAD or an opening-latch model.
+No guarantee of cable insertion, open-latch or case clearance.

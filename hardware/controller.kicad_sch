@@ -2625,7 +2625,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_GH_SM10B-GHS-TB_1x10-1MP_P1.25mm_Horizontal"
+		(property "Footprint" "kbd_switchboard:FFC_XUNPU_FPC-0.5FX-10PWBH10_1x10_P0.5mm_BottomContact"
 			(at 184.15 82.55 0)
 			(hide yes)
 			(show_name no)

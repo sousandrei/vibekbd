@@ -18,3 +18,17 @@ KiCad library license: CC-BY-SA-4.0 with KiCad libraries exception.
 https://www.kicad.org/libraries/license/
 
 Only this project-local library was modified. Global libraries were unchanged.
+
+Shared FFC entry (controller and switchboard), created 2026-11-15:
+FFC_XUNPU_FPC-0.5FX-10PWBH10_1x10_P0.5mm_BottomContact
+Constructed from the XUNPU recommended PCB land pattern in the project PDF.
+10 signal lands: 0.30 x 0.65 mm, 0.50 mm pitch, span 4.50 mm.
+Two MP lands: 0.30 x 1.15 mm; centers x=+/-3.135, y=2.810 mm.
+Origin is signal-row center. On the unflipped F.Cu footprint, pin 1 is
+x=-2.25, pin 10 x=+2.25, and cable entry faces +Y. This documents our
+numbering convention; the supplier drawing does not label contact numbers.
+Both boards retain their existing numbered pin/net assignment. Select a cable
+that gives pin N to pin N, verified by continuity before applying power.
+The low-detail model is a closed-envelope placeholder, not supplier CAD.
+Copper under the body is allowed; latch opening and cable service space are
+mechanical assembly clearances, not a verified PCB electrical keepout.

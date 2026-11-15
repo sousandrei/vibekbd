@@ -2,7 +2,7 @@
 
 A six-key Bluetooth and USB macropad, three keys wide and two tall, built around a Seeed Studio XIAO nRF52840 Plus and ZMK. Separate controller and switch PCBs keep the design reusable for larger keyboards. The KiCad projects are named `controller` and `switchboard` (outlined and electrically checked; assembly validation pending).
 
-Status as of 2026-11-14: both controller and switch PCBs are placed and routed. Both have zero configured DRC violations, unconnected items and schematic parity issues. The switchboard also passes ERC and a local review against JLCPCB’s published two-layer / 1 oz capabilities. Both remain prototypes and have not been released for manufacture.
+Status as of 2026-11-15: both controller and switch PCBs are placed and routed. Both have zero configured DRC violations, unconnected items and schematic parity issues. The switchboard also passes ERC and a local review against JLCPCB’s published two-layer / 1 oz capabilities. The switchboard now matches the 57.15 × 38.10 mm six-key allocation, and both boards use the selected 10-contact 0.5 mm FFC connector. Both remain prototypes and have not been released for manufacture.
 
 ## Project files
 

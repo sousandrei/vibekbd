@@ -1,6 +1,6 @@
 # Macropad design and progress
 
-Updated 2026-11-14. This is the current design baseline; earlier four-key and nine-key layouts have been superseded by six keys.
+Updated 2026-11-15. This is the current design baseline; earlier four-key and nine-key layouts have been superseded by six keys.
 
 ## Goal and scope
 
@@ -66,7 +66,9 @@ Net labels connect matching names within the schematic. The following is the cur
 | 9 | 3V3 | 3V3_OUT, footprint pad 12 |
 | 10 | GND | Module ground |
 
-The saved J1 footprints are still 10-pin JST GH, 1.25 mm pitch, horizontal SMD headers. The selected replacement is XUNPU FPC-0.5FX-10PWBH10 / C5343257, a 10-contact 0.5 mm FFC connector, nominal 1 mm high with bottom contacts for 0.3 mm cable ends. Both schematics/PCBs must be changed and revalidated before ordering this replacement; preserve the signal table above. Cable end orientation and length remain pending. Verify the mating cable's end-to-end numbering and viewing direction; physical pin numbers govern, not the way the schematic connector is drawn.
+Both J1 connectors now use **XUNPU FPC-0.5FX-10PWBH10 / C5343257**, 10 contacts at 0.5 mm pitch, bottom contacts, nominal 1 mm closed height and 0.3 mm cable ends. Both schematics and PCBs were converted on 2026-11-15, with the numbered signal table above preserved. The project-local footprint uses the manufacturer-recommended land pattern: 0.30 × 0.65 mm signal lands and 0.30 × 1.15 mm mounting lands. The connector numbering convention and model limitations are recorded in [the local library notes](../hardware/switchboard.pretty/README.txt).
+
+Both cable exits face the lower edge in each board's top view. Controller J1 is at **(158.000, 91.550) mm, 0°, F.Cu**; switchboard J1 is at **(125.490, 87.850) mm, 180°, B.Cu**. Both closed body fronts are nominally **1.168 mm inside** their PCB edges; their mounting-pad copper has **1.565 mm edge clearance**. Latch opening, cable insertion and floating travel still need mechanical validation. Vertical offsets can be accommodated with a loose cable loop; do not tension the cable or use it to locate the boards. Cable length and same/opposite-face contact orientation remain pending the final stack arrangement. Verify controller pin N to switchboard pin N by continuity before applying power; an end-to-end reversal could put power on a signal pin.
 
 J2 is the battery connector: **pin 1 BAT_POS, pin 2 GND**, JST SH, 1.00 mm pitch. Check the actual battery lead polarity. The example Adafruit battery ships with JST PH, which does **not** mate with this SH header; the final pack/lead or connector choice must resolve that.
 
@@ -88,21 +90,21 @@ Each key needs a diode for multi-key operation without ghosting. Confirm diode d
 
 Add **100 nF ceramic VCC-to-GND decoupling at each 74HC595**. A **1–4.7 µF** input bulk capacitor is optional depending on cable length and loads. The XIAO already includes its own regulator and local decoupling; no additional carrier regulator/filter is currently planned.
 
-### Switchboard implementation and verification — 2026-11-14
+### Switchboard implementation and verification — 2026-11-15
 
 The switchboard is placed, routed, outlined and electrically checked as a prototype. It uses six Kailh CPG151101S11 MX hot-swap sockets on the bottom, with switches inserting from the top. Switch centers are on a 19.05 mm grid. D1–D6, U1, C1 and J1 are also on the bottom. U1 sits between rows, C1 is close to its supply pin, and each diode is beside its corresponding socket. Top and bottom 3D views were reviewed; the actual switches, plate and lower electronics still need a combined mechanical model.
 
-The rounded outline is **63.685 × 38.1 mm**, with **1 mm corner radii**, x=96.915..160.6 and y=54.7..92.8 mm. The extra right strip accommodates J1 at (157.3, 80.0) mm, facing outward to the right like the controller connector. This is about 6.5 mm wider than the nominal three-key allocation. Plug/latch access, cable bend, relative board alignment, floating travel and the case remain to be validated. No hard-mount holes were added to the floating switch assembly.
+The rounded outline is now **57.150 × 38.100 mm**, with **1 mm corner radii**, x=96.915..154.065 and y=54.7..92.8 mm. The old 6.535 mm right-hand connector strip was removed. The 19.05 mm switch grid is unchanged. J1 sits below the middle key on B.Cu; D5 moved 2 mm right to (135.49,85.275) mm. No hard-mount holes were added to the floating switch assembly. Plug/latch access, cable bend, relative board alignment, floating travel and the case still require CAD/physical validation.
 
-Electrical routing comprises **131 straight segments and 23 through vias** (0.7 mm diameter / 0.3 mm drill). Traces are 0.2 mm, except the initial 0.3 mm U1-to-C1 supply link. All rows, columns, register control signals and power connections are routed. A filled bottom GND plane uses 0.2 mm clearance/minimum thickness and 0.25 mm thermal gaps with 0.3 mm spokes. Copper island removal is enabled. The plane is provisional until the upper board is registered to the controller antenna; its presence is not RF clearance approval.
+Electrical routing comprises **164 segments and 19 through vias** (0.7 mm diameter / 0.3 mm drill). Signals and FFC supply/ground escapes are 0.2 mm; the local U1-to-C1 supply link retains 0.3 mm segments. All rows, columns, register control signals and power connections are routed. The trimmed and filled bottom GND plane uses 0.2 mm clearance/minimum thickness, 0.25 mm thermal gaps and 0.3 mm spokes. The two small FFC ground pads use solid zone connections to avoid starved thermals. Ground bridges keep the fill in one connected outline, with isolated copper removal enabled. The plane remains provisional until the upper board is registered to the controller antenna; no upper-board RF keepout position has been invented without that alignment.
 
-All 15 footprint assignments now use the **project-local `kbd_switchboard` library** in `../hardware/switchboard.pretty/`. These variants preserve hole positions, numbering and model transforms. The twelve socket PTH pads increased from 3.3 to **3.4 mm copper diameter** around unchanged **3.0 mm drills**, giving **0.20 mm annular rings**. The original 0.15 mm rings were below JLCPCB's published two-layer absolute minimum. Silkscreen graphic widths are at least 0.15 mm. C1's former library mismatch was traced to 1 nm rounding drift in drawing coordinates and corrected; no pad change was needed for C1. One column route moved by 0.1 mm to preserve clearance to the enlarged ring. Global libraries and the controller electrical design were unchanged. Both PCBs carry the front-silkscreen title `vibekbd v1` (1.0 mm text, 0.15 mm stroke); project filenames remain `controller` and `switchboard`.
+All 15 footprint assignments now use the **project-local `kbd_switchboard` library** in `../hardware/switchboard.pretty/`. These variants preserve hole positions, numbering and model transforms. The twelve socket PTH pads increased from 3.3 to **3.4 mm copper diameter** around unchanged **3.0 mm drills**, giving **0.20 mm annular rings**. The original 0.15 mm rings were below JLCPCB's published two-layer absolute minimum. Silkscreen graphic widths are at least 0.15 mm. C1's former library mismatch was traced to 1 nm rounding drift in drawing coordinates and corrected; no pad change was needed for C1. One column route moved by 0.1 mm to preserve clearance to the enlarged ring. Global libraries were unchanged. The controller was subsequently rerouted for its matching FFC connector, preserving every numbered net assignment. Both PCBs carry the front-silkscreen title `vibekbd v1` (1.0 mm text, 0.15 mm stroke); project filenames remain `controller` and `switchboard`.
 
 The socket STEP was copied unchanged to `../hardware/3dmodels/HS_CPG151101S11_MX.step` and is referenced using `${KIPRJMOD}`. This resolves the old `${KICAD8_3RD_PARTY}` dependency. [Footprint provenance](../hardware/switchboard.pretty/README.txt) and [model source](../hardware/3dmodels/SOURCES.txt) are recorded locally. Other switchboard models still use the standard KiCad 10 model directory. The socket model is not a model of the selected switch or a guarantee of full assembly fit.
 
 Switchboard rules were strengthened to 0.20 mm minimum annular width, 0.45 mm hole-to-hole clearance, 0.15 mm silkscreen clearance/stroke and 1.0 mm minimum text height. The 0.2 mm track width, 0.5 mm copper-to-edge clearance, 0.25 mm hole-to-copper clearance and 0.3 mm minimum through drill were retained. Existing rule severities and exclusions were preserved; no checks were disabled to obtain a clean result.
 
-[Final saved-board DRC](validation/2026-11-14-switchboard-finished-drc.json), including zone refill and schematic parity: **0 violations, 0 unconnected items, 0 schematic parity issues**. [Schematic ERC](validation/2026-11-14-switchboard-finished-erc.json): **0 violations**. This establishes electrical and configured geometry checks, not fabrication release.
+[Final saved-board DRC](validation/2026-11-15-switchboard-ffc-drc.json), including zone refill and schematic parity: **0 violations, 0 unconnected items, 0 schematic parity issues**. [Schematic ERC](validation/2026-11-15-switchboard-ffc-erc.json): **0 violations**. This establishes electrical and configured geometry checks, not fabrication release.
 
 ### Switchboard JLCPCB capability review
 
@@ -120,7 +122,7 @@ The local review assumes **two-layer FR-4, nominal 1.6 mm, 1 oz outer copper**, 
 | Printed text / legend strokes | At least 1.0 / 0.15 mm | Checked against published legend limits |
 | Slots, internal windows, castellations | None | The controller's unconfirmed window is absent from this board |
 
-[Measured geometry and board hash](validation/2026-11-14-switchboard-dfm-measurements.json) bind this review to the checked board revision. A prior local fabrication export contained seven RS-274X Gerbers, separate metric Excellon PTH/NPTH drills, drill maps and a manifest. These generated review files were removed during repository cleanup; regenerate them from the current PCB before final review. Profile continuity and the 35 plated / 18 non-plated drill counts were inspected. Export options follow [JLCPCB's KiCad guidance](https://jlcpcb.com/help/article/how-to-generate-gerber-and-drill-files-in-kicad-9). Full independent Gerber-viewer/CAM review and JLCPCB acceptance remain pending; no design files were uploaded and no order was placed.
+[Measured geometry and board hash](validation/2026-11-15-switchboard-compact-dfm-measurements.json) bind this review to the checked board revision. A prior local fabrication export contained seven RS-274X Gerbers, separate metric Excellon PTH/NPTH drills, drill maps and a manifest. These generated review files were removed during repository cleanup; regenerate them from the current PCB before final review. Profile continuity and the 35 plated / 18 non-plated drill counts were inspected for that earlier revision; the current board has 31 plated / 18 non-plated drills and needs fresh fabrication outputs. Export options follow [JLCPCB's KiCad guidance](https://jlcpcb.com/help/article/how-to-generate-gerber-and-drill-files-in-kicad-9). Full independent Gerber-viewer/CAM review and JLCPCB acceptance remain pending; no design files were uploaded and no order was placed.
 
 The remaining release gates are case/plate/socket fit, connector/cable access, controller/battery clearance, antenna exclusion across the assembled stack, exact component procurement, firmware/functional testing and final fabrication-output review. The controller's internal castellated window still needs separate fab confirmation. JLCPCB assembly of the switchboard has not been qualified by this bare-board capability review.
 
@@ -130,7 +132,7 @@ The user wants JLCPCB to place the available PCB components and will solder the 
 
 | Part / reference | Qty per keyboard | Selected part / JLC code | Available order quantity at check | Assembly plan |
 | --- | --- | --- | --- | --- |
-| FFC connectors, both J1s | 2 | [XUNPU FPC-0.5FX-10PWBH10 / C5343257](https://jlcpcb.com/partdetail/XUNPU-FPC_0_5FX10PWBH10/C5343257) | 567 | Extended; JLC SMT, Economic or Standard. Selected replacement; PCB update pending |
+| FFC connectors, both J1s | 2 | [XUNPU FPC-0.5FX-10PWBH10 / C5343257](https://jlcpcb.com/partdetail/XUNPU-FPC_0_5FX10PWBH10/C5343257) | 567 | Extended; JLC SMT, Economic or Standard. Implemented on both boards; cable/assembly checks pending |
 | Controller power switch SW1 | 1 | [C&K JS102011SAQN / C221660](https://jlcpcb.com/partdetail/CK-JS102011SAQN/C221660) | 2,263 | Extended; JLC SMT, Economic or Standard |
 | Controller battery header J2 | 1 | [JST SM02B-SRSS-TB(LF)(SN) / C160402](https://jlcpcb.com/partdetail/171782-SM02B_SRSS_TB_LF_SN/C160402) | 46,376 | Extended; JLC SMT, Economic or Standard |
 | Switchboard register U1 | 1 | [Nexperia 74HC595D,118 / C5947](https://jlcpcb.com/partdetail/Nexperia-74HC595D118/C5947) | 327,157 | Basic; JLC SMT, Economic or Standard |
@@ -139,7 +141,7 @@ The user wants JLCPCB to place the available PCB components and will solder the 
 | Genuine Kailh sockets MX1–MX6 | 6 | [CPG151101S11 / C2803348](https://jlcpcb.com/partdetail/Kailh-CPG151101S11/C2803348) | 0 | Hand solder. JLC lists Standard Only and zero stock |
 | Genuine Kailh alternative, not an extra part | — | [CPG151101S11-16 / C5156480](https://jlcpcb.com/partdetail/Kailh-CPG151101S1116/C5156480) | 0 | Also Standard Only and zero stock; no alternate-brand socket selected |
 
-The Nexperia **HC** register is selected in place of the tentative TI procurement choice: its 2–6 V operating range, HC logic family, pinout and narrow SOIC-16 package suit this design. Do not silently substitute a 5 V HCT device. This audit records exact procurement choices; the current generic schematic values do not yet constitute an order-ready BOM/CPL. In particular, J1 still has its old JST GH footprint and must not be ordered using the FFC BOM item until the layout is updated.
+The Nexperia **HC** register is selected in place of the tentative TI procurement choice: its 2–6 V operating range, HC logic family, pinout and narrow SOIC-16 package suit this design. Do not silently substitute a 5 V HCT device. This audit records exact procurement choices; the current generic schematic values do not yet constitute an order-ready BOM/CPL. Both J1 footprints now match the selected FFC land pattern. Final BOM/CPL, cable mapping, latch access and the assembly preview still require review.
 
 Expected personal soldering: **one XIAO and six genuine Kailh sockets**, plus two short battery-contact wires if the fallback below is adopted. JLC can assemble the two FFC connectors, slide switch, battery header, register, six diodes and decoupling capacitor from the stocked selections. The factory parts would be on the controller top and switchboard bottom. Catalogue assembly support is not approval of the whole PCB/order.
 
@@ -159,7 +161,7 @@ For personal soldering, buy **one Seeed Studio XIAO nRF52840 Plus, non-Sense**, 
 
 The six mechanical switches and 1u keycaps are push-fit final assembly. The protected LiPo/lead and 10-conductor 0.5 mm FFC cable are also manual installation, but their exact specifications remain pending: select the battery against Plus charging limits/connector polarity, and choose the FFC length/contact orientation against the finalized connector placement. Do not buy a random FFC or the example PH-terminated pack as if they were verified selections.
 
-**Not ready to order PCBs yet.** The FFC connector change and final fabrication review are pending, and the controller's internal castellations await the user's JLCPCB confirmation. No external support message/upload/order is authorized. Readiness should be reported only after these gates are resolved; no background watcher or reminder was created.
+**Not ready to order PCBs yet.** The FFC conversion is implemented, but final cable/assembly and fabrication review remain pending, and the controller's internal castellations await the user's JLCPCB confirmation. No external support message/upload/order is authorized. Readiness should be reported only after these gates are resolved; no background watcher or reminder was created.
 
 ## Completed PCB work
 
@@ -259,7 +261,7 @@ Output selection uses ZMK's default USB preference with Bluetooth fallback; the 
 
 ## CAD handoff: PCB geometry and assembly references
 
-Measured from the saved `hardware/controller.kicad_pcb` and `hardware/switchboard.kicad_pcb` on 2026-11-14. These are nominal design dimensions, not measured manufactured parts. The MCP session reported an old path and a non-live SWIG board; the current saved files were read directly without modifying them. Recheck live/saved state before exporting if an editor contains newer changes. This section supersedes older stroke-inclusive bounding-box dimensions.
+Measured from the saved `hardware/controller.kicad_pcb` and `hardware/switchboard.kicad_pcb` on 2026-11-15. These are nominal design dimensions, not measured manufactured parts. This revision was applied directly to both open boards through IPC in grouped undo steps, refilled and saved; measurements refer to those saved files. Recheck live/saved state before exporting if an editor contains newer changes. This section supersedes older stroke-inclusive bounding-box dimensions.
 
 ### Coordinate convention
 
@@ -268,9 +270,9 @@ All dimensions below are **mm**, viewed from the front/top of each PCB. Each boa
 | Board | Local origin in KiCad XY | Outer size, along Edge.Cuts centerlines | Thickness | Outer corners |
 | --- | --- | --- | --- | --- |
 | Controller | (123.600, 67.000) | **43.800 × 29.500** | **1.600 nominal** | Square in current PCB |
-| Switchboard | (96.915, 54.700) | **63.685 × 38.100** | **1.600 nominal** | **R1.000**, all four |
+| Switchboard | (96.915, 54.700) | **57.150 × 38.100** | **1.600 nominal** | **R1.000**, all four |
 
-Controller outer limits in KiCad: X=123.600..167.400, Y=67.000..96.500. Switchboard limits: X=96.915..160.600, Y=54.700..92.800. Each outline uses 0.05 mm drawing strokes; **do not add that stroke to the mechanical board size**. Earlier controller 43.85 × 29.55 and switchboard 63.735 × 38.15 measurements included the stroke. Actual routed profile/corner tolerances need fabrication confirmation.
+Controller outer limits in KiCad: X=123.600..167.400, Y=67.000..96.500. Switchboard limits: X=96.915..154.065, Y=54.700..92.800. Each outline uses 0.05 mm drawing strokes; **do not add that stroke to the mechanical board size**. Earlier controller 43.85 × 29.55 and switchboard 63.735 × 38.15 measurements included the stroke. Actual routed profile/corner tolerances need fabrication confirmation.
 
 For a CAD coordinate system with Y upward, map a local point to `(x, -y)` before applying the assembly placement. Define the assembly's Z reference explicitly: the two PCB surfaces are 1.6 mm apart, front-side components extend above the front surface and bottom-side parts below the bottom surface. Check the exporter’s actual Z datum instead of assuming it matches a sketch datum.
 
@@ -290,7 +292,7 @@ H1–H2 center spacing is 37.200 mm. Screw heads, washers, boss diameters, stand
 | --- | --- | --- | --- | --- |
 | U1 XIAO Plus | 16.5665 | 10.755 | 90° | Front; footprint anchor, **not guaranteed body center** |
 | SW1 C&K JS102011SAQN | 32.600 | 2.650 | 180° | Front; rear-panel actuator access |
-| J1 current JST GH 10-pin | 39.200 | 19.600 | 90° | Front; mating direction toward the right board edge |
+| J1 FFC 10-pin | 34.400 | 24.550 | 0° | Front; cable exit toward the lower board edge |
 | J2 JST SH battery header | 4.000 | 24.925 | 0° | Front; allow plug, wire and removal clearance |
 
 Rotations are KiCad footprint values, not ready-to-use FreeCAD Euler rotations. Import the populated STEP to preserve model offsets, rotations and bottom-side transforms. USB is on the XIAO module, not a separate PCB connector footprint; locate the USB shell and opening from a verified Plus model/actual module. USB and SW1 are intended to face a common rear plastic panel. Port aperture sizes, module seating/solder height and USB plug overmold clearance are not established by these anchors.
@@ -312,7 +314,7 @@ Switch centers are on a **19.050 mm pitch** in both axes. The following local co
 | MX5 | 28.575 | 28.575 | 125.490 | 83.275 |
 | MX6 | 47.625 | 28.575 | 144.540 | 83.275 |
 
-The first row's saved Y is 64.224999 mm; the table rounds a 1 nm serialization difference to the intended pitch. The nominal three-key allocation is 57.150 × 38.100 mm. The actual board adds **6.535 mm on its right** for the connector, so a case sized only to the key allocation will be too narrow. The previously proposed 58 × 35 mm lower floor is not a final case interior size and does not accommodate the upper PCB outline as a whole.
+The first row's saved Y is 64.224999 mm; the table rounds a 1 nm serialization difference to the intended pitch. The nominal three-key allocation is **57.150 × 38.100 mm**, and the PCB now matches it; the former 6.535 mm connector strip is gone. The previously proposed 58 × 35 mm lower floor is not a finalized case interior and is shorter than the upper PCB's 38.1 mm depth. Allow case walls, assembly tolerances, cable/latch service space and floating travel.
 
 All six hot-swap socket footprints are **B.Cu, KiCad rotation 180°**. Switches insert from the front; socket bodies and solder joints protrude underneath. Each switch has a central 3.9878 mm NPTH, two 1.750 mm NPTH locator holes and two 3.000 mm plated socket holes. These are PCB holes, not plate cutouts or mounting holes. There are **no case mounting holes** on the switchboard: it belongs to the floating plate/gasket assembly.
 
@@ -320,12 +322,15 @@ All six hot-swap socket footprints are **B.Cu, KiCad rotation 180°**. Switches 
 | --- | --- | --- | --- |
 | U1 74HC595 SOIC-16 | 28.085 | 16.800 | 90° |
 | C1 0805 | 35.685 | 15.300 | 0° |
-| J1 current JST GH 10-pin | 60.385 | 25.300 | -90° (270°) |
+| J1 FFC 10-pin | 28.575 | 33.150 | 180° |
 | D1 / D4 | 17.525 | 11.525 / 30.575 | 90° |
-| D2 / D5 | 36.575 | 11.525 / 30.575 | 90° |
+| D2 | 36.575 | 11.525 | 90° |
+| D5 | 38.575 | 30.575 | 90° |
 | D3 / D6 | 55.625 | 11.525 / 30.575 | 90° |
 
-Both current J1 mating directions face their respective right board edges, but the boards' XY alignment, Z separation, cable route and gasket travel have **not** been selected. Both J1 footprints remain JST GH. The selected FFC replacement is **pending PCB conversion**: treat the current connector strip and populated STEP as a provisional reference, not a final cable/case interface. Reserve plug/latch access and cable movement; do not hard-code the final FFC bend or case aperture yet.
+Both J1 cable exits now face their respective **lower board edges (+Y in KiCad)**. Both are inset an additional 1 mm from the initial FFC position: the closed-body front is nominally 1.168 mm inside the board, while mounting-pad copper is 1.565 mm inside. Controller J1 local anchor is (34.400,24.550), F.Cu/0°; switchboard J1 local anchor is (28.575,33.150), B.Cu/180°. The boards' final XY registration and Z spacing still need to be set in CAD.
+
+Reserve a clear straight insertion path to each connector, room for the latch to open and a relaxed cable bend throughout the floating plate's travel. The cable may be plugged in before lowering the assembly into the case, but the installed cable must not contact a sharp board/case edge or be pinched by bosses. Closed-height models do not validate finger/tool access or latch opening. No supplier-approved service envelope or bend radius for a selected cable is available yet, so these are unresolved mechanical allowances, not manufactured guarantees.
 
 ### Importing the electronics into FreeCAD
 
@@ -342,19 +347,29 @@ For a reproducible export using the board-local XY origins (run from the reposit
   --output case/reference/switchboard.step hardware/switchboard.kicad_pcb
 ```
 
-STEP and STL references were generated in `case/reference/` on 2026-11-14; this folder is ignored by Git because the files can be regenerated. Use STEP for FreeCAD modeling, and STL only when a mesh is needed. To regenerate STL, use the same command with `export stl` and a `.stl` output extension. Exported XY bounds match the saved profiles; STEP file structure contains PCB/component solids and the STL files contain nonempty triangle geometry. These checks do not establish complete model dimensions or successful import into the existing FreeCAD document. Save any current editor changes before exporting. Inspect the export log for missing/invalid component models and measure the resulting STEP; a successful command alone does not establish complete components or correct clearances.
+STEP and STL references were generated in `case/reference/` on 2026-11-15 for the FFC revision; this folder is ignored by Git because the files can be regenerated. Use STEP for FreeCAD modeling, and STL only when a mesh is needed. To regenerate STL, use the same command with `export stl` and a `.stl` output extension. Exported XY bounds match the saved profiles; STEP file structure contains PCB/component solids and the STL files contain nonempty triangle geometry. These checks do not establish complete model dimensions or successful import into the existing FreeCAD document. Save any current editor changes before exporting. Inspect the export log for missing/invalid component models and measure the resulting STEP; a successful command alone does not establish complete components or correct clearances.
 
 Open the existing `case/case.FCStd` in FreeCAD and use **File → Import** to add each STEP to that document. Preserve the existing case work. Group each PCB and its components together so the complete board can be moved as one reference assembly; keep the case/plate as separate editable CAD geometry. Import the two boards separately and set their assembly placements explicitly; their arbitrary KiCad sheet coordinates do not define their stacked positions. Derive plate centers and mounting bosses from the documented datums or imported geometry, then check component collision, cable service space and floating travel. Re-export/reimport when PCB geometry changes; plain STEP import is a snapshot, not an automatic KiCad link. A dedicated KiCad StepUp integration is optional and is not required for this workflow.
 
-Model limits: the current XIAO STEP is an older Sense/XIAO placeholder, **not a dimensionally verified Plus model**. The C&K switch STEP was converted from a faceted model. The local socket STEP describes the hot-swap socket, **not the mechanical switch, plate or keycap**. Include accurate selected switch/keycap models before defining vertical clearances. The supplier FFC drawing is in `docs/datasheets/`, but its footprint is not yet on the boards. Standard component models depend on the installed KiCad 10 3D library; controller models additionally reference personal files documented in [WORKFLOW.md](WORKFLOW.md#models). Check every missing or substituted model.
+Model limits: the current XIAO STEP is an older Sense/XIAO placeholder, **not a dimensionally verified Plus model**. The C&K switch STEP was converted from a faceted model. The local socket STEP describes the hot-swap socket, **not the mechanical switch, plate or keycap**. Include accurate selected switch/keycap models before defining vertical clearances. The supplier FFC drawing is in `docs/datasheets/`, and its land pattern is now on both boards. The FFC STEP is a project-generated closed-envelope placeholder, not supplier CAD or an open-latch model. Standard component models depend on the installed KiCad 10 3D library; controller models additionally reference personal files documented in [WORKFLOW.md](WORKFLOW.md#models). Check every missing or substituted model.
 
 ### CAD decisions still open
 
-Establish controller placement relative to the switch grid; vertical board separation; selected battery and lead routing; exact switch/keycap heights; plate and gasket thickness/travel; USB/power actuator apertures; connector conversion and cable orientation; antenna clearance to aluminum/battery/upper PCB; case wall/boss dimensions and electrical insulation. The 11.5 × 31 × 3.8 mm battery remains an example, not a purchased/validated pack. Preserve the floating plate arrangement and three separate controller mounting points. Do not treat this handoff or a placeholder STEP as a fabrication release.
+Establish controller placement relative to the switch grid; vertical board separation; selected battery and lead routing; exact switch/keycap heights; plate and gasket thickness/travel; USB/power actuator apertures; FFC cable orientation/length and latch/insertion clearance; antenna clearance to aluminum/battery/upper PCB; case wall/boss dimensions and electrical insulation. The 11.5 × 31 × 3.8 mm battery remains an example, not a purchased/validated pack. Preserve the floating plate arrangement and three separate controller mounting points. Do not treat this handoff or a placeholder STEP as a fabrication release.
 
 Reference documentation: [KiCad 10 3D export](https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html), [FreeCAD importing geometry](https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Std_Import.md).
 
 Saved-board SHA-256 at measurement:
 
-- Controller: `fea7e9d901314a4b56f05ec046ade00efc17dbabcccd5dc136eef049ae4977cf`
-- Switchboard: `04e591baa301745fe6c3cca222b94faee02a1fd3b49e85f99d9c19e246ad6593`
+- Controller: `fe334634956c1ecd1bd339d22f7ed7beefcef4a83a1d0d6394d211e2470467b3`
+- Switchboard: `976bf0efd4c458b076f8b9b3259172113661b71a37ffd5f5f88c6c4636ad2c28`
+
+## Final FFC revision checks — 2026-11-15
+
+Both board editors were updated directly through live IPC; no offline PCB candidate was promoted. Pin-to-net maps were compared before/after and are identical on both boards. Switch centers, all non-J1 pad sizes/drills, controller mounting holes, battery window and antenna keepout were preserved. D5 placement and component reference text were adjusted for clearance; `vibekbd v1` remains on both front silkscreens. Existing rule settings and exclusions were retained.
+
+- [Controller DRC/parity](validation/2026-11-15-controller-ffc-drc.json): zero violations, unconnected items and parity issues; [ERC](validation/2026-11-15-controller-ffc-erc.json): zero violations.
+- [Switchboard DRC/parity](validation/2026-11-15-switchboard-ffc-drc.json): zero violations, unconnected items and parity issues; [ERC](validation/2026-11-15-switchboard-ffc-erc.json): zero violations.
+- Both bottom GND fills form one connected outline. Socket PTH annular rings remain 0.20 mm; the switchboard's closest drill edges remain 0.464806 mm. FFC signal-land copper gap is 0.20 mm.
+
+Controller routing is 78 segments and 10 vias; battery nets retain 0.5 mm traces. Controller 3V3 uses 0.2 mm routing to the fine-pitch connector; the switchboard retains its local 0.3 mm decoupling links. The controller's battery/module ground stitches were preserved/restored. STEP/STL files in `case/reference/` were regenerated for both boards; the existing FreeCAD case document was not modified. These are prototype checks, not a manufacturing release: castellations, exact cable contact orientation, battery selection, case/antenna clearance, latch access and hardware/ZMK operation remain to be validated.

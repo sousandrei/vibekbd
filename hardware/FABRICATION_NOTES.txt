@@ -1,5 +1,5 @@
 CASTELLATED BATTERY CONNECTION - PROTOTYPE REVISION
-Updated 2026-11-14. Full design and plans: ../docs/DESIGN.md
+Updated 2026-11-15. Full design and plans: ../docs/DESIGN.md
 
 STATUS: Electrically checked; NOT yet released for manufacture.
 JLCPCB acceptance of INTERNAL-window castellations is not confirmed.
@@ -33,15 +33,15 @@ Assembly:
  Battery charging requires switch ON; USB can still power the XIAO when OFF.
 
 Power:
- Battery routing width 0.5 mm; J1 ground escape traces 0.3 mm.
+ Battery routing width 0.5 mm; fine-pitch J1 logic/ground escapes 0.2 mm.
  BAT_POS current route length: 47.05 mm (latest pass shortened 57.42 mm
- to 47.05 mm). BAT_SWITCHED: 27.35 mm. 3V3: 19.54 mm.
+ to 47.05 mm). BAT_SWITCHED: 27.35 mm. 3V3: 26.15 mm after FFC rerouting.
  B.Cu GND plane; J1 pins 1 and 10 both ground. Battery GND contact 29
  uses a solid zone connection because the milled edge prevents normal thermal
  spokes. This may need more heat when hand soldering; validate the joint.
- 3V3: 0.4 mm on B.Cu, 0.3 mm escapes. Signal traces: 0.2 mm.
- Power/ground vias: 0.7 mm diameter / 0.3 mm drill; ten total.
- Signal routing has no vias. Controller outline: 43.80 x 29.50 mm along Edge.Cuts centerlines.
+ 3V3 and signals: 0.2 mm; local battery/module GND stitches: 0.3 mm.
+ Through vias: 0.7 mm diameter / 0.3 mm drill; ten total.
+ Controller routing: 78 segments; signal layer changes now use vias. Controller outline: 43.80 x 29.50 mm along Edge.Cuts centerlines.
  Three 2.2 mm M2 mounting holes H1-H3; check screw-head and case clearance.
 
 Antenna:
@@ -115,10 +115,10 @@ Current DRC scope:
  footprint_type_mismatch. Do not treat these settings as manufacture approval.
 
 SWITCHBOARD - FINISHED ELECTRICAL / LOCAL DFM REVIEW, NOT RELEASED
-Updated 2026-11-14. See ../docs/DESIGN.md for full results and sources.
+Updated 2026-11-15. See ../docs/DESIGN.md for full results and sources.
 
 Both PCB titles: vibekbd v1 (front silkscreen, 1.0 mm height / 0.15 mm stroke).
-Board: 63.685 x 38.1 mm, 1 mm corner radii, nominal 1.6 mm FR-4, 2 layers.
+Board: 57.150 x 38.100 mm, 1 mm corner radii, nominal 1.6 mm FR-4, 2 layers.
 Local JLCPCB capability review is for 1 oz copper only. Green mask and ENIG
 are proposed prototype options, not an approved order. 2 oz copper needs a
 new annular-ring review. No internal windows, slots or castellations here.
@@ -129,16 +129,17 @@ Preserve the project-local kbd_switchboard footprint assignments. Twelve
 3.00 mm socket PTH holes have 3.40 mm copper pads (0.20 mm annular rings).
 Original library 3.30 mm pads had 0.15 mm rings, below JLC's two-layer limit.
 Hole sizes/positions and socket numbering did not change. Other drills:
-23 x 0.30 mm plated vias; 12 x 1.75 and 6 x 3.9878 mm NPTH. Total: 53 hits.
+19 x 0.30 mm plated vias; 12 x 1.75 and 6 x 3.9878 mm NPTH. Total: 49 hits.
 Via copper diameter is 0.70 mm. Closest drill edges are 0.464806 mm apart.
 
 U1, C1, diodes and J1 are on the bottom, clear of socket bodies/courtyards.
-J1 is bottom/right, outward-facing, at (157.3, 80.0) mm; mating-cable/latch
-access and alignment with the controller still need assembly validation.
-The right strip makes this PCB about 6.5 mm wider than the three-key area.
+J1 is the 10-pin 0.5 mm FFC connector at (125.49,87.85), B.Cu, 180 deg.
+Cable entry faces the lower edge. The former 6.535 mm right strip is removed.
+Mating-cable/latch access and final controller alignment need CAD validation.
+D5 is at (135.49,85.275), B.Cu; its silkscreen/courtyard are clear.
 No hard mounting holes were added to the planned floating switch assembly.
 
-Routing: 131 segments and 23 vias. Signals/power traces 0.20 mm except two
+Routing: 164 segments and 19 vias. Signals/power traces 0.20 mm except two
 local 3V3-to-C1 segments at 0.30 mm. Filled bottom GND plane: clearance and
 minimum thickness 0.20 mm, thermal gap 0.25 mm, spokes 0.30 mm; islands
 removed. This upper plane is provisional until antenna registration to the
@@ -151,6 +152,7 @@ or disabled checks. Tightened switchboard limits: 0.20 mm annular width,
 C1's prior library mismatch was 1 nm drawing rounding and is resolved.
 
 Models: local socket STEP in 3dmodels/, original transforms preserved.
+The FFC uses a project-generated closed-envelope placeholder model.
 Other components use installed KiCad 10 models. Top/bottom 3D reviewed,
 but full plate/case/battery/controller/antenna fit is not verified.
 
@@ -167,8 +169,15 @@ See ../docs/validation/2026-11-14-jlcpcb-assembly-availability.json.
 Factory-selected stocked SMT parts: XUNPU FFC C5343257 (two), C&K slide
 switch C221660, JST battery header C160402, Nexperia register C5947,
 six SOD-123 diodes C81598, and 0805 100 nF C49678. Inventory not reserved.
-FFC is SELECTED ONLY: saved J1 footprints are still JST GH. Both boards
-need footprint/routing/cable-orientation validation before an FFC order.
+FFC conversion IMPLEMENTED on both schematics/PCBs on 2026-11-15.
+Both use the project-local manufacturer land pattern; numbered nets unchanged.
+Controller J1: (158,91.55), F.Cu, 0 deg; switch J1: (125.49,87.85), B.Cu,
+180 deg. Both cable mouths face +Y, nominally 1.168 mm inside board edges.
+MP pad-to-edge copper clearance: 1.565 mm. The footprint pin-1 convention is
+documented in switchboard.pretty/README.txt. Verify cable pin N to pin N
+continuity before applying power. Exact cable length/contact side pending.
+Switchboard FFC ground pads 1/10 connect solidly to the GND fill to avoid
+starved thermals; both boards have one connected bottom GND outline.
 Hand solder: XIAO and six genuine Kailh sockets; C2803348 and genuine
 -16 alternative C5156480 both show zero stock and Standard Only assembly.
 
@@ -191,13 +200,29 @@ Keep the controller castellations pending JLCPCB confirmation. The wire-pad
 fallback remains conditional; do not implement it without a new decision.
 Personal soldering purchases: one XIAO nRF52840 Plus non-Sense and six
 genuine Kailh MX hot-swap sockets (a pack of ten provides spares).
-Do not mark PCB order-ready until the FFC conversion, final output review
-and internal-window acceptance are resolved. Battery/FFC buying specs pending.
+Do not mark PCB order-ready until cable/assembly validation, final output
+review and internal-window acceptance are resolved. Battery/FFC buying specs pending.
 
 CAD HANDOFF - 2026-11-14
 See ../docs/DESIGN.md, CAD handoff section, for measured nominal outlines,
 mounting-hole centers, switch grid, local datums, window/antenna coordinates
 and STEP-to-FreeCAD instructions. Controller: 43.80 x 29.50 x 1.60 mm.
-Switchboard: 63.685 x 38.10 x 1.60 mm, R1.0 corners. Outline strokes are
+Switchboard: 57.150 x 38.100 x 1.60 mm, R1.0 corners. Outline strokes are
 not part of mechanical size. No PCB geometry was changed for this handoff.
-Connector conversion, stack alignment/heights and actual Plus fit remain open.
+Cable orientation/service access, stack alignment/heights and actual Plus fit remain open.
+
+FFC ASSEMBLY / CASE SERVICE SPACE - 2026-11-15
+Manufacturer: XUNPU FPC-0.5FX-10PWBH10, LCSC/JLC C5343257.
+10 contacts, 0.5 mm pitch, bottom contact, nominal 0.3 mm cable thickness.
+Signal lands 0.30 x 0.65 mm; MP lands 0.30 x 1.15 mm, x=+/-3.135,
+y=2.810 from signal-row center. Closed body nominal 6.77 x 3.347 x 1 mm.
+The STEP is a simple closed-body reference, not a supplier/open-latch model.
+Reserve access for latch opening, straight cable insertion and floating travel.
+A loose loop can accommodate vertical offset; do not tension or sharply crease
+FFC, pinch it against case bosses, or run it across an unprotected sharp edge.
+Plugging the cable before lowering the plate is a possible assembly sequence,
+not proof of clearance in the final case. Cable type/length remains pending.
+Both PCBs pass configured DRC/parity/unconnected checks and ERC with zero
+issues on 2026-11-15; original exclusions and rule severities were retained.
+New Gerbers/drills/BOM/CPL and assembly-preview review are required before
+any manufacturing release. No external files were uploaded or ordered.
