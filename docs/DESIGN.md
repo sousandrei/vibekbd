@@ -35,11 +35,100 @@ The XIAO can still run from USB with the battery switch OFF. OFF disconnects the
 
 From top to bottom: keycaps and switches; a plastic switch plate; a floating plate/switch-PCB assembly supported by foam/gaskets; a lower electronics compartment containing the controller PCB with an unpopulated extension supporting the battery beside the electronics. Exact foam thicknesses and the plate-to-PCB spacing remain to be designed.
 
-The case concept is an aluminum bowl with rounded outer edges, a lip around the keys, and a mildly tapered bottom. A screwed top lip/retainer captures the floating assembly through foam rather than hard-mounting that assembly to the case. Four top/side retaining screws were discussed; their final positions are pending CAD. These are separate from the controller PCB's three M2 mounting holes.
+The selected footprint is a rounded rectangle following the 3 × 2 key layout, rather than a true square. The first enclosure will be 3D printed to test fit; aluminum remains the intended later material. The case concept is a bowl with rounded outer edges, a lip around the keys, and a mildly tapered bottom. A screwed top lip/retainer captures the floating assembly through foam rather than hard-mounting that assembly to the case. Four top/side retaining screws were discussed; their final positions are pending CAD. These are separate from the controller PCB's three M2 mounting holes.
 
-The selected battery for BOM/CAD planning is the protected EEMB LP401730, 150 mAh (see battery selection below). The matching Molex header is implemented; polarity and assembled fit remain pending. No battery has been purchased.
+Full-height MX Brown switches are the current preference, with ordinary 1u MX-compatible keycaps. Exact switch manufacturer/variant and keycap profile remain unselected; use clearly identified reference models until their plate retention, seating heights and moving clearances are verified. The selected battery for BOM/CAD planning is the protected EEMB LP401730, 150 mAh (see battery selection below). The matching Molex header is implemented; polarity and assembled fit remain pending. No battery has been purchased.
+
+The current FreeCAD assembly preview uses six instances of the existing Gateron
+G Pro 3.0 switch reference and six uniform **DSA 1u** keycaps from
+[anhthang/dsa-keycap](https://github.com/anhthang/dsa-keycap). DSA is a provisional
+visualization choice, not a final keycap purchase/profile decision. References
+use a 19.05 mm grid and nominal stem/socket seating; all six cap references clear
+the current bezel at rest. Full-travel, tolerance and actual purchased-part fit
+remain unchecked. Reproduction steps and placements are in
+[WORKFLOW.md](WORKFLOW.md#freecad-key-assembly-preview--2026-11-15).
+
+The enclosure targets a **Keychron Q1-style double-gasket arrangement**: compliant gaskets at the four plate tabs support the floating switch assembly, and separate silicone pads at the top-bezel/bottom-bowl joint reduce direct case-to-case contact. These are two different interfaces; upper/lower gaskets around a plate tab alone do not constitute the second case-joint treatment. [Keychron's Q1 Version 2 description](https://www.keychron.com/products/keychron-q1) identifies silicone pads between the case halves in addition to plate gaskets. Reserve pad seats, joint clearance and controlled compression in the case CAD; final gasket material, thickness, compression, screw/boss detail and acoustic performance remain unvalidated. Avoid unintended rigid contact around the seam; fasteners still provide mechanical coupling. The printed prototype tests fit and movement, not the eventual aluminum enclosure's sound.
+
+Controller mounting in the printed prototype will use **M2 heat-set inserts**, with CNC Kitchen M2 × 3 mm as the dimensional reference (not yet purchased). Its [design guidelines](https://cnckitchen.com/s/CNCKitchen_Heat-Set-Insert-Dimensions-and-Design-Guidelines.pdf) specify a 3.2 mm mounting hole, 3.6 mm insert outside diameter, 1.3 mm minimum surrounding wall and at least 4 mm blind-hole depth. Start with 6.5 mm outside-diameter posts, 3 mm tall above the floor; recess the 4 mm-deep insert holes 1 mm into the 2.5 mm floor, leaving 1.5 mm beneath them. This is the selected modeling approach, not completed or physically validated mounting geometry. Insert fit needs a material/printer coupon; final screws, heads, engagement and PCB/component clearances remain to be checked. The later aluminum version can use tapped M2 holes instead of these printed insert pockets.
 
 USB and the power actuator are intended to share a rear plastic panel/cutout, also helping avoid an entirely metal RF enclosure. The PCB stays clear of bare aluminum through standoffs/insulation. The exact panel and antenna position remain open.
+
+### Enclosure construction refinement — 2026-11-15
+
+The user accepted an approximately 6 mm overall width/depth increase (3 mm per side) as a layout allowance for recessed underside case screws; this has **not yet been applied to CAD**. Recheck the required envelope after defining the removable-bottom joint rather than treating that increase as a validated fastening layout. Case-closing screw heads must be underneath, with no exposed screws on the user-facing bezel.
+
+The parallel enclosure discussion selected an **aluminum exterior frame, separate printed bottom/carrier and rubber underside**, retaining the exterior taper provisionally. The current live CAD still has a floor integrated into the bowl and a separate bezel: conversion is pending. The printed carrier should provide controller mounting, insulation and revisable internal supports. A recessed, replaceable rubber sheet is the proposed sole; exact material/thickness and attachment remain open. To target one machined exterior part, integrate the upper lip/bezel into the metal frame where tool/assembly access permits, rather than assuming two separate machined exterior parts. Establish the bottom joint, assembly-from-below sequence, underside fasteners and the locations of both gasket systems before adding detailed bosses. The secondary silicone interface must follow the actual frame/carrier joint; the existing 0.4 mm bezel/bowl gap is only an earlier layout assumption. Retain the existing bezel and bowl as editable references until replacement geometry is validated. No manufacturing quote or machining acceptance is established by this change.
+
+### Current PETG enclosure CAD — 2026-11-15
+
+The active FreeCAD design now uses three separate parts: bezel, tapered frame,
+and bottom plate/carrier. This supersedes the integrated-bowl CAD status above;
+the later aluminum construction remains a separate manufacturing review.
+There are two independent sets of upward-pointing case screws: four through
+the bottom plate into frame inserts, and four recessed in the frame sidewalls
+into bezel inserts. The latter use short screws reached through vertical access
+wells, not long screws from the bottom plate to the bezel. Existing controller
+mounting posts and their insert holes are separate and retained.
+
+To reinforce the frame around the corner reliefs, the bezel and frame outer
+sketches were enlarged by **1.2 mm per side**, to **79.55 × 60.50 mm** overall.
+Both frame drafts remain **7°**. Inner sketch dimensions, screw centers, bottom
+plate and hardware placements were retained. The measured exterior wall beside
+each Ø5.6 mm corner relief is approximately **1.52 mm at the underside**,
+increasing upward; the frame/bottom plate minimum clearance remains **0.30 mm**.
+Both modified bodies recompute as valid single solids with no frame/bottom or
+bezel/board/plate intersections. These are CAD checks, not printed-fit results.
+
+The bezel is now **5 mm thick**, from Z=22.86 to 27.86 mm, with four
+Ø3.2 × 4 mm insert bores entered from its underside. This leaves 1 mm of
+material above each bore. Centers are **(-8.10, -3.00)**,
+**(65.25, -3.00)**, **(-8.10, -35.10)** and **(65.25, -35.10) mm** in
+assembly XY coordinates. The bore MultiTransform uses two occurrences
+along body X (+73.35 mm) and two along body Y (-32.10 mm). Each pair was moved
+5 mm toward its end of the case for wider spacing. Four mounts were
+selected for symmetric visible recesses and more even bezel retention,
+superseding the two-diagonal-mount trial. Centering these mounts on the long
+sides was rejected because it crowds the plate's gasket tabs. The earlier
+hanging bezel bosses and Ø6.8 mm frame reliefs were removed: those reliefs
+broke through the exterior and left visible notches at the top joint. Inserts
+now fit entirely in the thicker bezel, leaving a continuous frame outer rim.
+The upper screw axes were moved outward by 2.05 mm on each side so their heads
+are recessed in the exterior sidewalls. The former internal access bore was
+removed. Four inner wall reinforcements now support the head seats: a fully
+constrained sketch contains two 4.55 × 7.60 mm rectangles, padded from Z=5.50
+to 22.46 mm and repeated along Y. The left rectangle spans X=-8.90..-4.35 mm;
+the right spans X=61.50..66.05 mm. They preserve the outer case envelope.
+
+Four **Ø5 mm exterior access recesses** extend upward from the underside
+(Z=-5.50) to the head seats at **Z=14.50 mm**. On the 7° walls these form
+elongated recesses open to the exterior and bottom edge. Four Ø2.4 mm shaft
+holes extend from each seat to Z=22.46 mm. The bores, pockets, patterns and
+reinforcements are editable native features with simple labels. Verified direct
+exterior access at head height, valid single solids, 0.40 mm frame/bezel and
+0.30 mm frame/bottom clearances, and no board/plate intersections. Both 7° drafts and
+the 79.55 × 60.50 mm outer envelope are retained. The bottom plate, its four
+frame mounts, controller mounts and hardware references are unchanged.
+
+**M2 × 12 mm button-head screws** are the provisional upper-fastener reference:
+at the Z=14.5 mm head seat their tips reach Z=26.5 mm, passing through the full
+3 mm insert and stopping 0.36 mm before the modeled blind-bore end. A Ø3.5 ×
+1.3 mm head envelope and Ø2 mm shaft envelope clear the modeled parts. Actual
+fastener procurement, driver fit, printed tolerances and strength remain
+prototype checks. All six keycap references clear the 5 mm bezel both at rest
+and with a provisional 4 mm downward translation; this is a reference-model
+clearance check, not validation of purchased keycaps or switch travel.
+
+The bottom plate has four Ø5 mm corner ears at (-3.45, 3.45), (60.60, 3.45),
+(-3.45, -41.55), and (60.60, -41.55) mm. These have Ø2.4 mm clearance holes
+and Ø3.9 × 3 mm underside head recesses, leaving 2.5 mm above each head seat.
+The frame has Ø5.6 mm lower reliefs from Z=-5.5 to +0.3 mm and four Ø6.5 mm
+insert bosses from Z=0.3 to 5.3 mm, with Ø3.2 × 4 mm bores entered from below.
+These lower frame mounts and all controller mounts were preserved when the
+bezel mount pattern was changed. Final screw selection, locating
+shoulders, gasket supports and controlled case-joint gasket compression remain
+unfinished. Do not treat the current geometry as a complete fastening or
+printable assembly release.
 
 ### Space allowance (current PCB baseline)
 

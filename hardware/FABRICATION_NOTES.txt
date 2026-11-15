@@ -98,6 +98,9 @@ Additional JLCPCB DFM question:
  revise window width/corner geometry before ordering. Do not release for manufacture.
 
 Battery and enclosure planning:
+Selected enclosure outline: rounded rectangle following the 3 x 2 keys.
+Build a 3D-printed fit prototype before the intended aluminum version.
+Full-height MX Brown preferred; exact switch and 1u keycap profile pending.
  The selected concept puts a protected single-cell LiPo beside this controller
  PCB, with the separate six-key switch PCB above both. Suggested usable floor
  is about 58 x 35 mm inside walls, taper, corner radii and screw bosses. This
@@ -325,3 +328,53 @@ Local footprint synced; DRC/unconnected/parity all zero. Copper unchanged.
 
 CAD references refreshed for both boards; STEP is the retained format.
 Redundant PCB STLs removed; case document and supplier switch model preserved.
+
+ENCLOSURE MOUNTING TARGET - 2026-11-15
+Q1-style double gasket: gaskets at the four floating plate tabs, plus separate
+silicone pads between the top bezel and bottom bowl. Reserve case-joint pad
+seats and compression clearance; avoid unintended hard contact at the seam.
+Material/thickness/preload and fastener coupling require prototype validation.
+Printed fit/movement checks do not establish the later aluminum case's sound.
+
+Printed controller posts: user selected M2 heat-set inserts. Dimensional
+reference CNC Kitchen M2 x 3 mm, not yet purchased. Supplier hole 3.2 mm,
+minimum depth 4 mm; start CAD with 6.5 mm OD posts, 3 mm above the floor.
+Hole extends 1 mm into the 2.5 mm floor, leaving 1.5 mm bottom thickness.
+Geometry/fit and screw length not validated; print an insert-fit coupon.
+
+ENCLOSURE CONSTRUCTION REFINEMENT - 2026-11-15 (CAD CONVERSION PENDING)
+Target one aluminum exterior frame, a removable printed bottom/carrier and
+rubber underside. Retain taper provisionally; integrate top lip into the metal
+frame where machining/assembly access permits. Existing bowl/floor and bezel
+are references, not yet converted. Case screws must be recessed underneath.
+User accepts about +6 mm overall width/depth for fastening layout; not applied
+or validated. Recheck envelope after defining frame/carrier mating geometry.
+Move the secondary silicone interface to the actual frame/carrier joint;
+do not carry the earlier bezel/bowl seam assumption into production geometry.
+
+PETG CASE CAD UPDATE - 2026-11-15
+Active CAD is now separate bezel, frame and bottom plate/carrier.
+Outer frame/bezel outlines enlarged 1.2 mm per side to 79.55 x 60.50 mm;
+both frame tapers remain 7 degrees. Interior and controller mounts retained.
+Two independent upward screw sets: four bottom-plate screws into frame inserts;
+four frame-sidewall screws into bezel inserts, using recessed vertical access.
+Bezel is now 5 mm thick, Z22.86..27.86; insert bores3.2 x 4 mm entered below,
+centers X=-8.10/65.25, Y=-3.00/-35.10 mm assembly XY, leaving 1 mm above bores.
+Hanging bezel bosses and OD6.8 frame reliefs were removed to restore a
+continuous outer top rim. Frame/bezel gap now0.40 mm. Four inner reinforcements
+modeled: 4.55 x 7.60 mm rectangles, Z5.50..22.46, repeated along Y.
+Four OD5 exterior recesses run Z-5.50..14.50 mm, open to the exterior/bottom
+edge; head seats at Z14.50, shaft holes2.4 up to Z22.46 mm. Earlier internal
+access bore was removed. Main outer envelope and 7-degree tapers retained.
+Provisional upper screws: M2 x 12 button head, head envelope3.5 x 1.3 mm;
+full insert engagement, modeled blind-end clearance0.36 mm. Driver/fastener fit
+and printed strength remain untested. All six reference caps clear the bezel
+at rest and with an assumed4 mm downward translation; purchased-part validation
+pending. Bottom fasteners/controller mounts retained.
+Frame corner reliefs leave approximately 1.52 mm exterior wall at the underside;
+frame/carrier minimum CAD clearance is 0.30 mm. Printed fit remains untested.
+Bottom ears now have 2.4 mm screw holes and 3.9 x 3 mm underside head recesses;
+four frame bosses have 3.2 x 4 mm insert bores above these ears. Controller
+mounts retained. Final screws, locating shoulders, gasket supports and joint
+compression remain unfinished. This supersedes the integrated-bowl CAD status
+above and is not a fabrication release or confirmed aluminum machining plan.

@@ -105,6 +105,68 @@ Its existing alignment uses offset `(-1.778, -6.096, 0.381)` mm and rotation `(-
 
 Do not propagate board-specific pad/window changes back to global libraries. If a future reusable library is wanted, create it deliberately as a separate task. Package models project-locally before sharing if portability is needed.
 
+## FreeCAD key assembly preview — 2026-11-15
+
+The live `case/case.FCStd` includes six switch references and six uniform
+DSA 1u keycap references under `Reference Parts` → `Switches` and `Keycaps`.
+The editable enclosure has separate `Switch Plate`, `Bezel`, `Frame`, and
+`Bottom Plate` parts; its current dimensions and checks are in
+[DESIGN.md](DESIGN.md#current-petg-enclosure-cad--2026-11-15).
+The physical switch/keycap purchase, cap fit and full moving assembly remain
+unvalidated. The steps below describe populating the assembly references.
+
+Keycap source: [anhthang/dsa-keycap](https://github.com/anhthang/dsa-keycap),
+commit `efc08d0a025057ede925347e8b07d85971778f2b`, file `DSA 1u.step`.
+The keycap geometry is embedded in `case/case.FCStd`; its attribution is retained
+in `case/LICENSES.txt`. Downloaded STEP originals and source metadata under
+`case/reference/keycaps/` are local, ignored files used only for re-importing.
+It is a community reference model, not a dimensional guarantee for a purchased cap.
+
+The switch reference is Gateron's G Pro 3.0 KS-9E10B055NN-Y51 model from its
+[official CAD downloads](https://www.gateron.com/pages/3d). Its geometry is also
+embedded in the FreeCAD document; the original download stays local.
+
+Reproduce in the UI:
+
+1. Import `case/reference/keycaps/DSA 1u.step` with File → Import. Keep the complete
+   cap assembly together if imported as multiple objects. Its height axis is Y.
+2. Set the cap assembly's absolute Placement rotation to 90° about X, mapping Y
+   upward to Z. Set Position to `(9.525, -9.524999, 26.8601421952)` mm.
+   These coordinates apply to this exact source model and current switch placement.
+3. The existing Gateron switch reference remains at absolute Position
+   `(167.5250590634, 9.9192917681, 29.5751870890)` mm, rotation 180° about Z.
+   Its source geometry has a large internal origin offset; this Position is not
+   the switch center. Do not replace it with the key-grid center coordinates.
+4. Select the source switch and use Make Link in the Structure toolbar (under
+   Link Actions). Create five independent links to the source. Retain its rotation
+   and add each offset below to the source Position. Repeat for the source cap.
+   A Link references the source geometry instead of duplicating it.
+
+| Instance | X offset from source | Y offset from source | Z offset |
+| --- | ---: | ---: | ---: |
+| MX1, original | 0 | 0 | 0 |
+| MX2 | 19.05 | 0 | 0 |
+| MX3 | 38.10 | 0 | 0 |
+| MX4 | 0 | -19.05 | 0 |
+| MX5 | 19.05 | -19.05 | 0 |
+| MX6 | 38.10 | -19.05 | 0 |
+
+In this session, native MCP/Python created the source cap as a `Part::Feature`
+containing the complete STEP shape, then used `App::Link` for the ten copies.
+Two ordinary Groups organize switches and caps; they do not transform geometry.
+The cap source is warm off-white `(0.88, 0.86, 0.81)`; links inherit its appearance.
+
+Cap seating was derived from the modeled switch stem tip at Z = 31.5601421952 mm
+and the cap's cross-socket ceiling at source Y = 4.7 mm: subtracting 4.7 gives
+the cap Position Z = 26.8601421952 mm. This is nominal model-to-model seating,
+not a measured interference fit. Verified all six translations against the
+19.05 mm grid, valid source geometry and zero cap/bezel intersection at rest.
+The initial reference import preserved the existing enclosure geometry and
+created a timestamped live-document snapshot in `hardware/backups/` first.
+Subsequent enclosure work added the separate frame/bottom, mounting features
+and descriptive tree labels; the current CAD state is documented in DESIGN.md.
+FreeCAD internal object IDs were retained when labels were simplified.
+
 ## Git repository
 
 The root repository tracks `hardware/` and `docs/`. The former inner `kbd/` directory was renamed to `hardware/`; both KiCad projects and their shared assets moved together without changing hardware file contents. Historical validation reports retain the original paths as evidence of the checked revision.
