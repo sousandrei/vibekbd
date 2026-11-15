@@ -375,6 +375,29 @@ Frame corner reliefs leave approximately 1.52 mm exterior wall at the underside;
 frame/carrier minimum CAD clearance is 0.30 mm. Printed fit remains untested.
 Bottom ears now have 2.4 mm screw holes and 3.9 x 3 mm underside head recesses;
 four frame bosses have 3.2 x 4 mm insert bores above these ears. Controller
-mounts retained. Final screws, locating shoulders, gasket supports and joint
+mounts retained. Final screws, locating shoulders and joint
 compression remain unfinished. This supersedes the integrated-bowl CAD status
 above and is not a fabrication release or confirmed aluminum machining plan.
+
+PROTOTYPE FOAM PURCHASING REFERENCES - 2026-11-16
+Selected one MaxCustom MC-10197 PORON sheet 90 x 130 x 2 mm from MaxGaming
+for BOTH plate gaskets and bottom liner. No separate strip pack needed.
+Cut eight provisional 6 x 2.5 mm pads for the four tabs, above and below.
+Trial installed thickness 1.5 mm each (25% nominal compression); confirm actual
+firmness/adhesive thickness before fixing preload. Four 8 x 8 x 2 mm shelves
+now modeled in frame, tops Z18.36; eight separate gasket reference boxes under
+Gaskets, assembled height 1.5 mm. Nominal CAD fit checked, physical fit pending.
+Shelf-to-bezel design gap 4.5 mm = 1.5 foam + 1.5 plate + 1.5 foam.
+Exact foam grade/force curve/compression set/tolerances are unpublished; 25%
+compression is a prototype geometry target, not a verified material property.
+Do not infer spring rate or usable travel from nominal thickness alone.
+Conditional LE-20 reference from pu-foams.com/le-20/: 25% CLD 0.02 MPa;
+6 x 2.5 mm pad gives approximately 0.30 N at 25% compression, four pads 1.20 N
+per side. Opposing upper/lower preloads are not net key force. This assumes
+actual LE-20, still unconfirmed for MC-10197. One CLD point is not a full curve;
+quoted 7.9% compression set is not allowable travel. Sources in DESIGN.md.
+Current floor-to-controller-underside gap 3 mm leaves 1 mm nominal clearance.
+Relieve posts, mounts, solder/wires and battery-contact access; no pressure
+on electronics/battery or floating assembly. Keep removable for sound testing.
+Sheet is not purchased or validated; do not assume electrical insulation.
+Separate silicone case-joint pads remain unselected. Links/prices in DESIGN.md.

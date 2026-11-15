@@ -126,7 +126,7 @@ The frame has Ø5.6 mm lower reliefs from Z=-5.5 to +0.3 mm and four Ø6.5 mm
 insert bosses from Z=0.3 to 5.3 mm, with Ø3.2 × 4 mm bores entered from below.
 These lower frame mounts and all controller mounts were preserved when the
 bezel mount pattern was changed. Final screw selection, locating
-shoulders, gasket supports and controlled case-joint gasket compression remain
+shoulders and controlled case-joint gasket compression remain
 unfinished. Do not treat the current geometry as a complete fastening or
 printable assembly release.
 
@@ -249,6 +249,84 @@ The user accepts a wire-pad fallback if the internal castellations cannot be fab
 This fallback is **accepted but not implemented**. The user explicitly chose on 2026-11-14 to **keep the castellations pending JLCPCB confirmation**, so the saved controller retains the castellated window; do not substitute wire pads without a new decision. Removing castellations would remove the documented Economic-PCBA special-feature restriction, but would not itself approve the redesigned board or its assembly. Keep the existing direct-solder geometry until deliberately revising and validating it.
 
 ### Personal purchases and order readiness
+
+#### Prototype gasket and bottom foam — 2026-11-16
+
+Selected by the user: **one 2 mm PORON sheet for both plate gaskets and bottom
+liner**, not purchased or physically validated. No separate gasket-strip pack
+is required.
+
+| Use | Buy quantity | Product | Listed size / price | Plan |
+| --- | --- | --- | --- | --- |
+| Plate gaskets and bottom acoustic liner | 1 sheet total | [MaxCustom Case Foam Poron, MC-10197 / MaxGaming 27673](https://www.maxgaming.se/sv/silencing-foam/case-foam-poron-9x13x02cm) | 90 × 130 × 2 mm; 49 SEK | Cut eight provisional 6 × 2.5 mm gasket pads from the offcuts, plus a bottom liner relieved around posts, mounts and service access. |
+
+MaxGaming's Swedish listing shows the sheet in stock. Price excludes delivery
+and is an observation, not a reserved quote. The listing specifies dimensions
+and PORON material but not the exact grade, density, compression-force curve,
+compression set or thickness tolerance. Adhesive backing and total installed
+thickness need confirmation on delivery. Do not substitute properties from an
+arbitrary PORON grade or assign a calculated spring rate to this sheet.
+
+Grade research: **LE-20 is a candidate, not a confirmed identification of
+MC-10197**. MaxCustom explicitly identifies its separate [gasket strips as
+LE-20](https://www.maxgaming.com/en/silencing-foam/gaskets-for-keyboard-le-20-80x4x3mm-2),
+and a [Reddit keyboard build](https://www.reddit.com/r/keyboards/comments/11ig9qr/wooting_60he_sound_dampening/)
+links HONKID LE-20 foam sold on Amazon. Neither establishes the grade of the
+selected MaxCustom sheet. The manufacturer's [LE-20 safety data sheet](https://www.slimflex.jp/wp-content/uploads/SDSLE-20_Black20200630E1.pdf)
+identifies the Rogers INOAC product line; do not map it to a 4701-series curve
+from the user's generic PORON compression-curve PDF without equivalence data.
+Retain the unknown-grade status until supplier confirmation or sample testing.
+
+Conditional LE-20 sizing reference: the user supplied [Pu Foams' LE-20
+page](https://pu-foams.com/le-20/), listing density 200 kg/m³, 25% compression
+load deflection (CLD) 0.02 MPa and compression set 7.9%, with 2 mm available.
+The [Rogers INOAC electronics catalogue](https://www.slimflex.jp/wp-content/uploads/Electronics_EC.pdf?lang=en)
+also includes LE-20 in its physical-properties table. Use the supplier's
+rounded CLD point only as a preliminary estimate if the purchased sheet is
+confirmed as LE-20: 0.02 MPa = 0.02 N/mm²; a 6 × 2.5 mm pad has 15 mm² area,
+giving approximately 0.30 N per pad at 25% compression, or 1.20 N over four
+pads on one side of the plate. Upper and lower preload forces oppose each
+other; this is not the net typing force or a linear spring-rate calculation.
+Do not extrapolate a full deformation curve from one CLD point. The quoted
+7.9% compression set is residual deformation under test conditions, not the
+allowed working compression or available plate travel. The linked supplier
+page does not state those test conditions, so do not apply it as a predicted
+permanent thickness loss in our assembly. Exact-sheet identification remains
+unconfirmed; shelf geometry and 25% target are still provisional.
+
+Current plate: Z19.86..21.36 mm; bezel underside: Z22.86 mm. Provisional gasket
+design: 2 mm foam at 1.5 mm installed thickness (25% nominal compression), lower
+shelf tops at Z18.36 mm. Four 8 × 8 × 2 mm shelves are now modeled in the
+frame, extending down to Z16.36 mm. Both shelf sketches are fully constrained;
+end shelves repeat 48.10 mm along -Y, side shelves 67.15 mm along +X.
+Eight separate Part Box gasket solids are grouped under `Gaskets`, alongside
+the case parts rather than inside Frame or Reference Parts. Each pad is
+6 × 2.5 mm in plan (rotated for side tabs), with free thickness 2 mm and an
+explicit provisional 25% compression parameter driving its 1.5 mm height.
+Lower pads occupy Z18.36..19.86 mm; upper pads Z21.36..22.86 mm. All eight are
+valid solids without volumetric intersections with the frame, bezel, plate,
+bottom plate or board references. Frame remains a valid single solid.
+These are nominal assembled representations, not a foam simulation.
+Test actual foam on a seat coupon before fixing compression/typing feel;
+this is not validated preload.
+
+Use these explicit CAD parameters until sample testing: nominal free thickness
+2.00 mm; target installed thickness 1.50 mm; nominal compression 0.50 mm per pad,
+or 25%; plate thickness 1.50 mm; total shelf-to-bezel gap 4.50 mm. For a vertical
+plate displacement d downward, idealized lower/upper gasket thicknesses become
+1.50-d and 1.50+d mm. This is geometric bookkeeping, not a force/displacement
+model: 0.50 mm downward would mean lower compression 50% and upper compression
+0%, so it is not a validated usable travel allowance. Recheck PCB, cap, cable
+and wall clearances separately. Change shelf height if actual foam/adhesive
+thickness or tested preload differs.
+
+Bottom floor top is Z-3 mm; controller PCB underside is Z0 mm. A 2 mm liner
+therefore leaves 1 mm nominal CAD clearance. Relieve actual solder/wire
+protrusions, especially XIAO battery-contact access, and keep the liner removable
+initially. It is an acoustic experiment, not certified electrical insulation or
+a guaranteed sound reduction. Do not preload the controller, battery or floating
+switch assembly. Separate thin silicone case-joint pads for the double-gasket
+arrangement remain a different, unselected BOM item.
 
 For personal soldering, buy **one Seeed Studio XIAO nRF52840 Plus, non-Sense**, and **six genuine Kailh MX hot-swap sockets**, CPG151101S11 / compatible genuine -16 variant. A pack of ten sockets provides spares. The battery will plug directly into the planned Molex J2 revision; the user chose to retain direct castellated battery contacts pending fab confirmation, so battery jumper wires are not currently required.
 
