@@ -136,14 +136,26 @@ printable assembly release.
 
 For the PETG prototype, cut directly into the frame; retain a separate plastic
 rear insert as the later aluminum/wood case target. `USB opening sketch` is
-fully constrained on Frame's XZ plane, with editable width 16 mm, height 10 mm,
-corner radius 2 mm and center X16.5438 / Z4.086 mm. `USB opening` pockets
-14 mm toward +Y from Y0, through the tapered rear wall. The frame remains a
-valid single solid and the central cable path is clear. The port reference's
-shell is approximately 8.94 × 4.20 mm, with its front Y1.27564 about 7.7 mm
-behind the exterior at port-center height. The larger opening admits molded
-plug housings; no cable is selected or measured, so broad compatibility is a
-design intent, not a universal fit claim. Reference XIAO/USB model accuracy
+fully constrained on Frame's XZ plane, with editable width 12 mm, height 7 mm,
+corner radius 1.5 mm and center X16.5438 / Z4.086 mm. `USB opening` pockets
+14 mm toward +Y from Y0, through the tapered rear wall. A second fully
+constrained `USB recess sketch` defines a 14 × 9 mm R2 exterior relief;
+`USB exterior recess` cuts outward from Y7.30 mm to Y14 mm. This leaves
+approximately 1.50 mm wall behind the recess near its upper edge and 1.76 mm
+of recess depth at port-center height, measured from the tapered exterior.
+
+The complete controller reference and both post/insert sketches moved +1.65 mm
+in assembly Y; KiCad source files and switchboard/plate placement are unchanged.
+Post and insert centers are now (3.20,-1.75), (34.80,-8.85), (3.20,-30.15) mm.
+The planned +2 mm shift left only 0.105 mm controller/frame clearance near a
+corner boss; +1.65 mm retains 0.311 mm. Frame/carrier clearance remains 0.30 mm.
+Frame and bottom remain valid single solids; no controller intersections with
+the frame, bottom, plate or switchboard. The central cable path is clear.
+The port shell is approximately 8.94 × 4.20 mm, with its moved front Y2.92564
+about 6.02 mm behind the original exterior at port-center height and 4.37 mm
+behind the recess floor. Molded cable housing entry/seating remains relevant;
+no cable is selected or measured, so broad compatibility is a design intent,
+not a universal fit claim. Reference XIAO/USB model accuracy
 and actual cable seating still require prototype checks. Power-slider slot
 and external actuator remain unmodeled.
 
