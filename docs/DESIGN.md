@@ -132,6 +132,21 @@ printable assembly release.
 
 ### Space allowance (current PCB baseline)
 
+#### Rear USB opening — 2026-11-16
+
+For the PETG prototype, cut directly into the frame; retain a separate plastic
+rear insert as the later aluminum/wood case target. `USB opening sketch` is
+fully constrained on Frame's XZ plane, with editable width 16 mm, height 10 mm,
+corner radius 2 mm and center X16.5438 / Z4.086 mm. `USB opening` pockets
+14 mm toward +Y from Y0, through the tapered rear wall. The frame remains a
+valid single solid and the central cable path is clear. The port reference's
+shell is approximately 8.94 × 4.20 mm, with its front Y1.27564 about 7.7 mm
+behind the exterior at port-center height. The larger opening admits molded
+plug housings; no cable is selected or measured, so broad compatibility is a
+design intent, not a universal fit claim. Reference XIAO/USB model accuracy
+and actual cable seating still require prototype checks. Power-slider slot
+and external actuator remain unmodeled.
+
 - Controller PCB: **58.00 × 35.00 mm**, **R1 mm corners**, nominal **1.6 mm** thick, including the battery support area.
 - Three controller mounting holes: **H1–H3, 2.2 mm holes for M2 screws**. Screw length, head clearance and standoffs are not selected.
 - Nominal six-key allocation: **57.15 × 38.1 mm**, excluding the surrounding lip.

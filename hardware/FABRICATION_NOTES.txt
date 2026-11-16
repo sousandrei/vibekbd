@@ -401,3 +401,11 @@ Relieve posts, mounts, solder/wires and battery-contact access; no pressure
 on electronics/battery or floating assembly. Keep removable for sound testing.
 Sheet is not purchased or validated; do not assume electrical insulation.
 Separate silicone case-joint pads remain unselected. Links/prices in DESIGN.md.
+
+REAR USB OPENING - 2026-11-16
+PETG prototype: opening directly in frame; later aluminum/wood uses plastic
+rear insert. Rounded opening 16 x 10 mm, R2, center X16.5438/Z4.086, cut +Y
+14 mm from Y0 through rear wall. Fully constrained sketch; valid single frame
+solid and clear central cable path. No actual cable selected/measured; check
+housing clearance and full seating, especially bulky/right-angle plugs.
+XIAO/USB reference is provisional. Slider slot/actuator still pending.
