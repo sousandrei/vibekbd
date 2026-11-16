@@ -1,4 +1,56 @@
-CASTELLATED BATTERY CONNECTION - PROTOTYPE REVISION
+# Fabrication and assembly notes
+
+PCB sources: pcb/controller/ and pcb/switchboard/. Shared footprints:
+pcb/footprints/vibekbd.pretty/ (library vibekbd); models: pcb/models/.
+Export command: task pcb:export. Generated output: build/jlcpcb/.
+Case files were not moved or changed by the PCB directory reorganization.
+Dated recovery/check paths below are historical; old snapshots were pruned
+after I accepted the current state on 2026-11-16.
+
+CURRENT BATTERY CONNECTION - ORDINARY WINDOW + WIRES - 2026-11-16
+I removed the carrier castellations after their quoted surcharge increased the
+PCB price from about US$5 to US$50. This SUPERSEDES all castellation-retention
+and pending internal-half-hole acceptance notes below. Those are history.
+
+BOTH PCB orders: CASTELLATED HOLES = NO; EDGE PLATING = NO.
+Target single-side Economic assembly, subject to the ordinary quote review.
+Budget finish to quote: lead-free HASL; JLC to check 0.5 mm FFC assembly.
+ENIG is optional if the assembly review requires a flatter finish.
+Current package: build/jlcpcb/.
+Replace any previously uploaded controller ZIP. BOM/CPL placement counts
+remain controller 3 top / switchboard 9 bottom; no extra factory parts.
+
+Controller U1 wire lands, B.Cu/B.Mask only, 1.4 x 1.6 mm, no drill/paste:
+  pad 28 BAT_SWITCHED (139.172512,81.000), bottom label B+;
+  pad 29 GND (141.172512,81.000), bottom label GND.
+Two original 0.8 mm castellated PTH drills removed; two ordinary 0.7/0.3 mm
+vias connect the bottom lands to the existing power/ground routing.
+Ordinary non-plated rounded cutout: X137.67..142.67, Y82.4..86.272823,
+5 x 3.872823 mm, R0.5. Minimum solder-land copper to window is 0.6 mm.
+No copper or drill intersects its edge. Actual module contact centers remain
+(139.172512,83.272823) and (141.172512,83.272823), exposed in the window.
+
+Assembly: tack module side pads, then join the two module underside battery
+contacts to their corresponding bottom lands with short insulated wires.
+28-30 AWG flexible hookup wire is a purchasing target; cut to fit and keep
+bare ends short. B+ is SWITCHED positive, not raw BAT_POS. Keep wires out
+of the antenna area and clear of liner/case pressure; inspect isolation,
+polarity, continuity and module seating before power. Charging requires ON;
+USB operation with battery switch OFF is unchanged. Prototype solder trial
+and actual wire strain relief/vertical clearance remain unverified.
+
+Controller outline 58 x 35 unchanged; 136 segments, 22 vias, battery .5 mm.
+All other placements, U1 pads 1-27, model transforms, unrelated tracks,
+antenna keepout, bottom GND settings and schematic pin/net mapping preserved.
+Candidate validated before promotion. Old pre-change backups were pruned
+after I accepted this state; one current-PCB snapshot remains in .cache/backups/.
+Both boards configured DRC/unconnected/parity/ERC = 0. No new exclusions.
+Controller export 22 PTH (all 0.3 mm vias), 5 NPTH, 2 closed profile contours.
+Switchboard export unchanged: 31 PTH, 18 NPTH. Bottom 3D reviewed.
+Current package includes 9 Gerbers + 2 drills per ZIP, factory-only BOM/CPL,
+assembly SVG, hashes and order notes. No external upload/order performed.
+
+HISTORICAL CASTELLATED BATTERY CONNECTION - SUPERSEDED 2026-11-16
 Updated 2026-11-15. Full design and plans: ../docs/DESIGN.md
 
 STATUS: Final controller placement routed; DRC/ERC/unconnected/parity zero.
@@ -130,7 +182,7 @@ new annular-ring review. No internal windows, slots or castellations here.
 
 MX hot-swap sockets: Kailh CPG151101S11, mounted on the bottom; mechanical
 switches insert from the top. Six centers at 19.05 mm pitch, 3 x 2 layout.
-Preserve the project-local kbd_switchboard footprint assignments. Twelve
+Preserve the project-local vibekbd footprint assignments. Twelve
 3.00 mm socket PTH holes have 3.40 mm copper pads (0.20 mm annular rings).
 Original library 3.30 mm pads had 0.15 mm rings, below JLC's two-layer limit.
 Hole sizes/positions and socket numbering did not change. Other drills:
@@ -156,7 +208,7 @@ or disabled checks. Tightened switchboard limits: 0.20 mm annular width,
 0.45 mm hole spacing, 0.15 mm silk clearance/stroke, 1.0 mm text height.
 C1's prior library mismatch was 1 nm drawing rounding and is resolved.
 
-Models: local socket STEP in 3dmodels/, original transforms preserved.
+Models: local socket STEP in pcb/models/, original transforms preserved.
 The FFC uses a project-generated closed-envelope placeholder model.
 Other components use installed KiCad 10 models. Top/bottom 3D reviewed,
 but full plate/case/battery/controller/antenna fit is not verified.
@@ -169,8 +221,43 @@ reviewed. Full independent Gerber-viewer/CAM and JLCPCB acceptance pending.
 No files uploaded, no order placed. This is NOT a manufacturing release.
 Controller internal-window castellation acceptance remains unconfirmed.
 
-ASSEMBLY AVAILABILITY AUDIT - 2026-11-14
-See ../docs/validation/2026-11-14-jlcpcb-assembly-availability.json.
+JLCPCB FILE PACKAGE PREPARED - 2026-11-16
+Local: fabrication-review/jlcpcb-20261116T154130Z/ (ignored generated files).
+Regenerate: task pcb:export. Source: scripts/export_jlc.py; order instructions:
+docs/ORDERING.md. Each board has 9 Gerbers + separate PTH/NPTH drills
+in its fabrication ZIP, plus factory-only BOM/CPL and assembly SVG outside it.
+Factory stencil omits manual XIAO/socket pads in temporary export copies only.
+Sources unchanged. Both boards DRC/ERC/parity/unconnected = 0; ZIP/file sets,
+factory population/placement sides/bounds, paste counts and closed outline
+endpoint graphs checked. Controller has 22 PTH / 5 NPTH; switchboard 31 / 18.
+Castellated drill centers match the window edge within drill output rounding.
+All Gerbers/drills/CPL share a board-bottom-left origin; X right, Y up.
+No JLC-specific rotation/centroid corrections guessed. Check actual JLC library
+alignment/polarity and FFC signal-row-origin pickup offset in placement preview.
+Internal-window acceptance, Standard panel/rails and independent CAM review
+remain pending. Single-board package only; no uploads, orders or release.
+
+CURRENT PROCUREMENT RECHECK - 2026-11-16
+Live JLC product pages checked. Available order quantities, not reserved:
+FFC C5343257: 567; slide switch C221660: 2,271;
+Molex 532610271 C177225: 16,476 (replaces historical JST C160402);
+74HC595D,118 C5947: 312,393; 1N4148W C81598: 2,761,727;
+0805 100 nF C49678: 20,080,458. All support Economic/Standard SMT.
+Kailh C2803348 and C5156480: zero stock, Standard Only.
+Plan remains 12 factory placements per keyboard (controller 3, switchboard 9),
+with one XIAO Plus and six sockets hand soldered. No assembly quote obtained.
+FFC estimated length: 40 mm, updated by me on 2026-11-16. I checked cable
+fit/contact orientation in another chat; carry that orientation
+into the purchase SKU. Switch/keycap purchase SKUs pending.
+Battery plugs into implemented Molex J2; verify actual pack polarity first.
+I will return with JLC's internal-window decision; keep acceptance pending.
+No design fallback implemented, no files uploaded and no order placed.
+Both saved PCBs rechecked with zone refill: configured DRC 0, unconnected 0,
+schematic parity 0. Both schematic ERC checks: 0 violations. Settings unchanged.
+See current electronics and v4 mechanical purchasing BOM in ../docs/DESIGN.md.
+
+HISTORICAL ASSEMBLY AVAILABILITY AUDIT - 2026-11-14
+See ../build/checks/legacy/2026-11-14-jlcpcb-assembly-availability.json.
 Factory-selected stocked SMT parts: XUNPU FFC C5343257 (two), C&K slide
 switch C221660, JST battery header C160402, Nexperia register C5947,
 six SOD-123 diodes C81598, and 0805 100 nF C49678. Inventory not reserved.
@@ -179,7 +266,7 @@ Both use the project-local manufacturer land pattern; numbered nets unchanged.
 Controller J1: (158,91.55), F.Cu, 0 deg; switch J1: (125.49,87.85), B.Cu,
 180 deg. Both cable mouths face +Y, nominally 1.168 mm inside board edges.
 MP pad-to-edge copper clearance: 1.565 mm. The footprint pin-1 convention is
-documented in switchboard.pretty/README.txt. Verify cable pin N to pin N
+documented in pcb/footprints/vibekbd.pretty/README.txt. Verify cable pin N to pin N
 continuity before applying power. Exact cable length/contact side pending.
 Switchboard FFC ground pads 1/10 connect solidly to the GND fill to avoid
 starved thermals; both boards have one connected bottom GND outline.
@@ -200,7 +287,7 @@ Mechanical switches/keycaps/cable/battery/case/plate/gaskets/fasteners and
 actuator are personal final assembly. Battery/lead/cable selections pending.
 No order, reservation, external upload or support message was sent.
 
-USER DECISION - 2026-11-14
+MY DECISION - 2026-11-14
 Keep the controller castellations pending JLCPCB confirmation. The wire-pad
 fallback remains conditional; do not implement it without a new decision.
 Personal soldering purchases: one XIAO nRF52840 Plus non-Sense and six
@@ -244,7 +331,7 @@ Supplied Molex 51021-02 1.25 mm does not fit J2 JST SH 1.00 mm.
 Matching SH pigtail/adaptation required; exact lead procurement pending.
 Verify pin 1 BAT_POS / pin 2 GND by meter; preserve pack protection.
 Do not solder directly to cell tabs or clamp/compress the pouch.
-User has unrouted controller: live IPC shows zero tracks/vias and a
+I unrouted the controller: live IPC shows zero tracks/vias and a
 44.8 x 29.5 mm outline; J1 moved left. SW1 and H2 still occupy upper-right.
 Prior clean DRC/routing/model measurements above are historical and do not
 validate this live draft. Proposed 30-32 mm-wide controller plus 2 mm gap
@@ -307,8 +394,8 @@ All other placements, board shape, numbered nets and pad dimensions unchanged.
 Live snapshot/undo step; refill/save. DRC 0 violations, 15 unconnected,
 0 schematic parity issues. No routing. STEP/STL refreshed for CAD reference.
 
-ROUTED USER-FINALIZED CONTROLLER - 2026-11-15 (CURRENT REVISION)
-Final user J1=(142.2,94.1), 0 deg front; J2=(155.2,88.575), 90 deg front.
+ROUTED CONTROLLER - FINAL PLACEMENT - 2026-11-15 (CURRENT REVISION)
+Final J1=(142.2,94.1), 0 deg front; J2=(155.2,88.575), 90 deg front.
 All other final placements preserved, including H2 and the lower-left H3.
 J1 closed mouth inset 4.118 mm; MP copper-to-edge clearance 4.515 mm.
 135 track segments, 20 vias (0.7 copper / 0.3 drill). Battery nets 0.5 mm:
@@ -317,8 +404,8 @@ GND local stitches/bridge 0.3 mm, fine-pitch FFC escapes 0.2 mm.
 Bottom GND: two fill regions joined electrically by routed GND/via bridge,
 including U1 battery GND pad 29. Original zone settings/antenna keepout retained.
 Configured DRC 0; unconnected 0; parity 0; ERC 0. No new rule exclusions.
-Source/check details: docs/validation/2026-11-15-controller-battery-routed-*.
-Top/bottom reviewed. Controller STEP/STL refreshed at final user placement.
+Source/check details: build/checks/legacy/2026-11-15-controller-battery-routed-*.
+Top/bottom reviewed. Controller STEP/STL refreshed at final placement.
 Internal-window acceptance, replacement-Molex assembly availability, exact
 battery/cable/stack fit, polarity, charging and RF remain validation gates.
 
@@ -336,7 +423,7 @@ seats and compression clearance; avoid unintended hard contact at the seam.
 Material/thickness/preload and fastener coupling require prototype validation.
 Printed fit/movement checks do not establish the later aluminum case's sound.
 
-Printed controller posts: user selected M2 heat-set inserts. Dimensional
+Printed controller posts: I selected M2 heat-set inserts. Dimensional
 reference CNC Kitchen M2 x 3 mm, not yet purchased. Supplier hole 3.2 mm,
 minimum depth 4 mm; start CAD with 6.5 mm OD posts, 3 mm above the floor.
 Hole extends 1 mm into the 2.5 mm floor, leaving 1.5 mm bottom thickness.
@@ -347,7 +434,7 @@ Target one aluminum exterior frame, a removable printed bottom/carrier and
 rubber underside. Retain taper provisionally; integrate top lip into the metal
 frame where machining/assembly access permits. Existing bowl/floor and bezel
 are references, not yet converted. Case screws must be recessed underneath.
-User accepts about +6 mm overall width/depth for fastening layout; not applied
+I accept about +6 mm overall width/depth for fastening layout; not applied
 or validated. Recheck envelope after defining frame/carrier mating geometry.
 Move the secondary silicone interface to the actual frame/carrier joint;
 do not carry the earlier bezel/bowl seam assumption into production geometry.
@@ -445,7 +532,7 @@ Actual front rim Z2.976..6.186, center Z4.581; earlier Z4.086 included lower
 mounting geometry and was 0.495 mm low. Front rim is8.94 x 3.21 mm.
 Throat 9.54 x 3.81 R1.6 at Y3.22564 (0.30 mm ahead of rim); masking lip
 0.50 mm deep. Cable passage 12 x 7 R1.5 from Y3.72564 outward. Outer recess
-14 x 9 R2 from Y7.40 outward. All centered X16.5438/Z4.581; user preferred
+14 x 9 R2 from Y7.40 outward. All centered X16.5438/Z4.581; I preferred
 stepped appearance over continuous taper, which was removed. Integral tunnel
 outer 14.4 x 9.4 R2.7, Y3.22564..7.30. Upper recess wall about 1.54 mm.
 Valid single frame solid, no nominal reference-part overlaps; button clearance
@@ -506,7 +593,7 @@ solid, no reference-part overlaps, bottom clearance retained at 0.30 mm.
 Aesthetic change only; shelf machining access remains unresolved.
 
 CASE V2 PREPARATION - 2026-11-16
-V1 case/v1/case-v1.FCStd preserved as user printing candidate; not print-validated.
+V1 case/v1/case-v1.FCStd preserved as my printing candidate; not print-validated.
 Independent editable copy: case/v2/case-v2.FCStd. Bezel renamed Top Case;
 bottom plate renamed Bottom Case. Frame retained as source for redistribution.
 Geometry remains v1 at this preparation stage. Planned two-shell split places
@@ -605,7 +692,7 @@ Z access and external rear Y setup. Small R1 seats use1.5 finishing tool.
 Deep diameter4 x21.16 wells need long-reach drilling/flat seat tooling;
 confirm shop process. No complete CAM, holder/fixture or tap-runout proof.
 Valid single bodies, no nominal assembly collisions, full washer/foam seat
-support, cap travel4 and button travel2 reference checks pass. Ready for user
+support, cap travel4 and button travel2 reference checks pass. Ready for my
 assembly review then test print; no printing/order/manufacturing release done.
 
 CASE V2 STEP 7 - FEET OVER SCREW WELLS - 2026-11-16
@@ -684,3 +771,31 @@ local joint entry. Full foam/spacer support; feet adhesive35.66 mm2 each.
 Five valid bodies, no nominal collisions. Cap4mm along switch axis/button2mm
 reference checks pass; controller remains unrotated. Needs new CAM/tool/
 fixture/tap and cable-bend/physical assembly review. No release or test print.
+
+CURRENT V4 PURCHASING SUMMARY - 2026-11-16
+Nine screws: 5 M2x4 button heads (3 controller +2 printed insert) and4 M2x6
+button heads (shell), M2x0.4, reference head3.5 x1.3/T6. Machined tapped holes,
+no heat-set inserts. Four nylon joint spacers OD5/ID2.7/thickness0.5.
+Four opaque black SJ5402 adhesive feet diameter7.9/height2.2; allow spares.
+ONE 90x130x2 PORON sheet for8 plate pads6x2.5,4 joint pads5x2.5 and a bottom
+liner (rough68x49 blank, relieve actual features). Twelve gasket pads plus
+one liner, not separate sheet purchases. Pads1.5 installed/25% compression
+is provisional; exact grade/adhesive backing and physical preload unverified.
+Consolidated source links and spare quantities in DESIGN.md. No orders.
+
+PRINTED V4 HARDWARE OPTION - BOM ONLY - 2026-11-16
+Add target9 M2 heat-set inserts: controller3 + top4 + rear-insert mounts2.
+Reference CNC Kitchen TC-M2x3,0, length3/OD3.6, hole3.2, min wall1.3;
+blind-hole starting depth4. Allow20 with coupons/spares; supplier pack100.
+Seven standard locations selected; two rear-floor locations provisional:
+2.5 floor cannot contain3 mm insert /4 mm blind seat flush. Redesign printed
+mounts or select a separately verified short insert. Current CAD remains
+machined tap-pilot geometry; no print-seat conversion performed. Recheck
+screw engagement after print conversion. Machined case needs no heatsets.
+
+V4 FFC LENGTH REFERENCE - 2026-11-16
+50 mm nominal is provisional: approximately 30 mm compact exposed route,
+6 mm assumed total insertion and 14 mm additional slack. A separate visual
+ribbon reference is saved in case/v4/case-v4.FCStd. 10 conductors, 0.5 mm
+pitch, 0.3 mm compatible contact ends. Contact orientation, actual connector
+entry/insertion and cable bend/twist/fit remain unverified; check before buying.

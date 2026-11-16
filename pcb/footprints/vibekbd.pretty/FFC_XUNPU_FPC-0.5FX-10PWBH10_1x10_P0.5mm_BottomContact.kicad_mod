@@ -23,5 +23,5 @@
 (pad "MP" smd rect (at -3.135 2.81) (size .3 1.15) (layers "F.Cu" "F.Paste" "F.Mask"))
 (pad "MP" smd rect (at 3.135 2.81) (size .3 1.15) (layers "F.Cu" "F.Paste" "F.Mask"))
 (fp_line (start -2.55 -.6) (end -1.95 -.6) (stroke (width .15) (type default)) (layer "F.SilkS"))
-(model "${KIPRJMOD}/3dmodels/FFC_XUNPU_10P_PLACEHOLDER.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+(model "${KIPRJMOD}/../models/FFC_XUNPU_10P_PLACEHOLDER.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

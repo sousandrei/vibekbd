@@ -2,7 +2,7 @@
 
 A six-key Bluetooth and USB macropad, three keys wide and two tall, built around a Seeed Studio XIAO nRF52840 Plus and ZMK. Separate controller and switch PCBs keep the design reusable for larger keyboards. The KiCad projects are named `controller` and `switchboard` (outlined and electrically checked; assembly validation pending).
 
-Status as of 2026-11-15: the controller has a **58 × 35 mm battery-support outline**, the selected battery reference and a matching Molex header. The final user placement is routed and checked (0 configured DRC violations, 0 unconnected items, 0 schematic parity issues; ERC passes). The routed switchboard is 57.15 × 38.10 mm with zero configured DRC violations, unconnected items and parity issues. Both use the selected 10-contact 0.5 mm FFC connector. Both remain prototypes and have not been released for manufacture.
+Status as of 2026-11-16: the controller has a **58 × 35 mm battery-support outline**, the selected battery reference and a matching Molex header. The final placement is routed and checked (0 configured DRC violations, 0 unconnected items, 0 schematic parity issues; ERC passes). The routed switchboard is 57.15 × 38.10 mm with zero configured DRC violations, unconnected items and parity issues. Both use the selected 10-contact 0.5 mm FFC connector. The controller now uses bottom solder lands and two short battery-contact wires instead of internal castellations. Both remain prototypes and have not been released for manufacture.
 
 ## Project files
 
@@ -11,9 +11,9 @@ Status as of 2026-11-15: the controller has a **58 × 35 mm battery-support outl
 - [KiCad and MCP workflow](docs/WORKFLOW.md)
 - [ZMK firmware and Docker/Task build instructions](firmware/README.md)
 - [Agent working instructions](AGENTS.md)
-- [Fabrication and assembly notes](hardware/FABRICATION_NOTES.txt)
-- [KiCad project](hardware/controller.kicad_pro), [schematic](hardware/controller.kicad_sch), [controller PCB](hardware/controller.kicad_pcb)
-- [Switch-board project](hardware/switchboard.kicad_pro), [schematic](hardware/switchboard.kicad_sch), [PCB](hardware/switchboard.kicad_pcb) — outlined and electrically checked; assembly validation pending
+- [Fabrication and assembly notes](docs/FABRICATION.md)
+- [KiCad project](pcb/controller/controller.kicad_pro), [schematic](pcb/controller/controller.kicad_sch), [controller PCB](pcb/controller/controller.kicad_pcb)
+- [Switch-board project](pcb/switchboard/switchboard.kicad_pro), [schematic](pcb/switchboard/switchboard.kicad_sch), [PCB](pcb/switchboard/switchboard.kicad_pcb) — outlined and electrically checked; assembly validation pending
 - [Case v1](case/v1/case-v1.FCStd): preserved printing candidate.
 - [Case v2](case/v2/case-v2.FCStd): machined shells with a flat isolated joint.
 - [Case v3](case/v3/case-v3.FCStd): overlapping skirt concealing the internal gasket joint.
@@ -24,7 +24,7 @@ Status as of 2026-11-15: the controller has a **58 × 35 mm battery-support outl
 
 1. Validate the selected EEMB LP401730 150 mAh battery on its PCB support area (32 × 17.5 × 4.3 mm body; provisional 20 × 35 × 6.5 mm bay plus lead access).
 2. Validate the antenna against the aluminum case, battery and upper switch PCB.
-3. Resolve JLCPCB support for the internal castellated battery window before ordering.
+3. Trial the two short battery-contact wires through the ordinary unplated access window; carrier castellations were removed to avoid the surcharge.
 4. Validate the switchboard’s case/cable/antenna fit and test ZMK on the Plus with the selected shift register.
 5. Prototype assembly and measure current consumption and Bluetooth range.
 
@@ -33,15 +33,26 @@ The controller PCB now occupies 58 × 35 mm; the case must provide clearance aro
 ## Repository layout
 
 ```text
-hardware/          Controller and switchboard KiCad projects, local footprints/models
-docs/              Design decisions, workflow, datasheets and validation evidence
+pcb/controller/    Controller KiCad project, schematic and PCB
+pcb/switchboard/   Switchboard KiCad project, schematic and PCB
+pcb/footprints/    Shared project-local vibekbd.pretty library
+pcb/models/        Component models actually referenced by the PCBs
+case/              Existing enclosure CAD and references; managed separately
+scripts/           Project automation, including export_jlc.py
+docs/              Design, workflow, fabrication, ordering and datasheets
 firmware/          ZMK configuration and isolated Docker build scripts
-Taskfile.yml       Firmware setup/build commands
+build/             Generated JLCPCB packages and checks (ignored)
+.cache/            Temporary recovery snapshots (ignored)
+Taskfile.yml       Firmware build/flash and PCB export commands
 ```
 
-Open `hardware/controller.kicad_pro` or `hardware/switchboard.kicad_pro` in the KiCad project manager. Keep each project's schematic, PCB and project file together. The shared footprint table uses `${KIPRJMOD}`, so it continues to work after moving this repository.
+Open `pcb/controller/controller.kicad_pro` or `pcb/switchboard/switchboard.kicad_pro` in the KiCad project manager. Each project has a small `fp-lib-table` pointing to the same `../footprints/vibekbd.pretty` library. Local component models resolve through `${KIPRJMOD}/../models/`. Keep each project's schematic, PCB and project file together.
 
-Generated fabrication review exports are not tracked; regenerate them from the current PCB before manufacturing review. Local snapshots in `hardware/backups/`, KiCad editor preferences/lock files, and the separate `KiCAD-MCP-Server/` checkout are ignored by Git. The old backup and `.history` snapshots were deleted after Git initialization; future safety snapshots remain ignored. KiCad 10 standard libraries and the controller's personal 3D models are external dependencies documented in [the workflow](docs/WORKFLOW.md); a fresh clone needs those dependencies for the same library checks and 3D views.
+Run `task pcb:export` to validate both saved boards and publish `controller-gerbers.zip` and `switchboard-gerbers.zip` directly under `build/jlcpcb/`. Factory BOM/CPL files are in its `assembly/` folder; individual layers, drawings and reports stay in `.cache/jlcpcb/`. `task hardware:export` remains an alias. See [ordering instructions](docs/ORDERING.md) and [fabrication notes](docs/FABRICATION.md).
+
+Generated outputs, recovery snapshots and KiCad editor state are ignored by Git. Keep only a recent recovery snapshot; prune old local history after accepting the current state. The installed `KiCAD-MCP-Server/` and `freecad-mcp/` checkouts remain in place and ignored to preserve active tool connections. KiCad 10 standard libraries and the controller's personal 3D models are external dependencies documented in [the workflow](docs/WORKFLOW.md).
+
+The PCB reorganization leaves `case/` unchanged, including its version folders, references and quotation files. Enclosure cleanup is a separate task.
 
 The repository is local; no remote, upload or manufacturing release is implied. Commit hardware source and documentation together when a design decision changes.
 

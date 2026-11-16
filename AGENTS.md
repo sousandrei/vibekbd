@@ -2,9 +2,11 @@
 
 ## Purpose and project map
 
-This is a hardware project for a six-key wireless mechanical macropad: XIAO nRF52840 Plus, ZMK, two PCBs, aluminum case. Read `README.md`, `docs/DESIGN.md`, and `hardware/FABRICATION_NOTES.txt` before design changes. `docs/WORKFLOW.md` records the local tools and validation procedure.
+This is a hardware project for a six-key wireless mechanical macropad: XIAO nRF52840 Plus, ZMK, two PCBs, aluminum case. Read `README.md`, `docs/DESIGN.md`, and `docs/FABRICATION.md` before design changes. `docs/WORKFLOW.md` records the local tools and validation procedure.
 
-The active hardware projects are `hardware/controller.kicad_pro` and `hardware/switchboard.kicad_pro`, each with matching `.kicad_sch` and `.kicad_pcb` files. Switchboard footprints are project-local in `hardware/switchboard.pretty/` (`kbd_switchboard`); preserve their enlarged socket annular rings and matching schematic assignments. `KiCAD-MCP-Server/` is a tooling checkout, not the hardware source. Do not modify its implementation merely to accomplish routine board edits. Do not edit archived snapshots under `hardware/backups/`.
+The active hardware projects are `pcb/controller/controller.kicad_pro` and `pcb/switchboard/switchboard.kicad_pro`, each with matching `.kicad_sch` and `.kicad_pcb` files. Shared PCB footprints are project-local in `pcb/footprints/vibekbd.pretty/` (`vibekbd`); preserve their enlarged socket annular rings and matching schematic assignments. `KiCAD-MCP-Server/` is a tooling checkout, not the hardware source. Do not modify its implementation merely to accomplish routine board edits. Do not edit archived snapshots under `.cache/backups/`.
+
+PCB automation is `scripts/export_jlc.py` (`task pcb:export`, legacy alias `task hardware:export`); generated packages belong in ignored `build/jlcpcb/`. Keep `case/` as the separate enclosure workspace; the PCB reorganization did not move or edit it.
 
 ## Working with the user
 
@@ -18,11 +20,11 @@ The active hardware projects are `hardware/controller.kicad_pro` and `hardware/s
 ## Preserve the live design
 
 - Inspect the current live board before editing. The user may have moved parts or made unsaved changes; previous coordinates and screenshots are not authoritative.
-- Before substantial changes, snapshot the live board and relevant schematic/project files into a timestamped `hardware/backups/` directory. A disk copy alone can miss unsaved changes.
+- Before substantial changes, snapshot the live board and relevant schematic/project files into a timestamped `.cache/backups/` directory. A disk copy alone can miss unsaved changes. After accepting changes, prune obsolete snapshots and keep one recent recovery copy; committed history belongs in Git.
 - Prefer reversible IPC/MCP edits and grouped undo commits where supported. Recheck live state before promoting an offline candidate. Never reload/revert over unsaved work silently.
 - Make targeted changes. Preserve unrelated routing, placements, mechanical features, schematic pin assignments, zone settings, and model references.
 - Custom XIAO pads and the access window are embedded in U1. Do not update U1 from its original Seeed footprint library or save project-specific changes into a global footprint library.
-- Keep the battery window and pads registered to the actual Plus module. The antenna keepout is a separate board item: recheck its position whenever U1 moves.
+- Keep the battery window registered to the actual Plus module contacts. Carrier pads 28/29 are now bottom wire lands outside the cutout, not coincident module contacts; preserve that deliberate offset. The antenna keepout is a separate board item: recheck its position whenever U1 moves.
 - Keep the bottom GND plane connected and preserve the antenna exclusion on both copper layers. Do not fill the antenna area to eliminate an apparent gap.
 - Current pin numbers, nets, footprints, and charging behavior are documented in `docs/DESIGN.md`. Never silently change J1's interface; update both boards and firmware together when intentionally changing it.
 
@@ -31,15 +33,15 @@ The active hardware projects are `hardware/controller.kicad_pro` and `hardware/s
 - After electrical or geometry edits, refill zones and run PCB DRC, unconnected-item checks, and schematic parity. Use the project's actual settings. Review relevant top/bottom or 3D views for mechanical/model changes.
 - Report actual check results and exceptions. Do not disable rules or add exclusions just to obtain a clean report.
 - The existing U1 library mismatch exclusion is intentional. Five inherited checks are disabled and listed in `docs/DESIGN.md`; preserve them unless explicitly reviewing those settings.
-- Keep the distinction between electrically checked and fabrication-ready. Internal castellations, solder access, antenna/case clearance, battery fit, charging compatibility and ZMK behavior remain prototype validation items.
-- JLCPCB acceptance of the internal window is unconfirmed. Public examples and outer-edge castellation rules do not approve this exact geometry.
+- Keep the distinction between electrically checked and fabrication-ready. Battery-wire solder access, case/liner clearance, antenna/case clearance, battery fit, charging compatibility and ZMK behavior remain prototype validation items.
+- Internal castellations were removed on 2026-11-16 to avoid the surcharge. Preserve the ordinary R0.5 unplated window and bottom wire lands; both carrier PCBs now order with Castellated Holes: No. Earlier castellation-acceptance notes are historical.
 - A placeholder 3D model is not a dimensional or RF guarantee. The switch STEP is a converted faceted model, not original analytic supplier CAD.
 - Battery life examples are calculations from assumed average current, not measured runtime. Check the exact battery's charging limit and connector polarity before committing to a pack.
-- Before a fabrication release, review Gerbers, drills, stackup, castellations and assembly notes against the validated board revision. Do not order automatically.
+- Before a fabrication release, review Gerbers, drills, stackup, battery-wire access and assembly notes against the validated board revision. Do not order automatically.
 
 ## Documentation and version control
 
-- Update `docs/DESIGN.md` when decisions or interfaces change and `hardware/FABRICATION_NOTES.txt` when manufacturing/assembly details change. Keep completed, selected, provisional and unverified items distinct.
+- Update `docs/DESIGN.md` when decisions or interfaces change and `docs/FABRICATION.md` when manufacturing/assembly details change. Keep completed, selected, provisional and unverified items distinct.
 - Use project-relative links inside documentation and full local paths in user-facing chat links. Record external model dependencies and sources.
 - Use descriptive Git branch names; optional `feat/`, `fix/`, `chore/`, or `andrei/` prefixes are fine. Never use `codex/` or name a branch `codex`.
 - For this project, working and committing directly on `main` is authorized by the user. This overrides the general branch preference. Push only when explicitly authorized, except that updates and commit restructuring on a PR-associated branch remain authorized, including `--force-with-lease`.

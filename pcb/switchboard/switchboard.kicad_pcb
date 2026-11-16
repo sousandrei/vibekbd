@@ -91,7 +91,7 @@
 			(outputdirectory "")
 		)
 	)
-	(footprint "kbd_switchboard:SW_MX_HS_CPG151101S11_1u_JLC"
+	(footprint "vibekbd:SW_MX_HS_CPG151101S11_1u_JLC"
 		(layer "B.Cu")
 		(uuid "17325cad-10ce-4340-9d2d-a01440142f72")
 		(at 106.44 64.224999 180)
@@ -686,7 +686,7 @@
 			(uuid "dffb8433-934d-4c46-9e7b-1f4c4f955779")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/3dmodels/HS_CPG151101S11_MX.step"
+		(model "${KIPRJMOD}/../models/HS_CPG151101S11_MX.step"
 			(offset
 				(xyz -4.82 6.74 1.82)
 			)
@@ -698,7 +698,7 @@
 			)
 		)
 	)
-	(footprint "kbd_switchboard:SW_MX_HS_CPG151101S11_1u_JLC"
+	(footprint "vibekbd:SW_MX_HS_CPG151101S11_1u_JLC"
 		(layer "B.Cu")
 		(uuid "1a1c9d7a-4607-4bc7-a0e5-68abbc7005b5")
 		(at 106.44 83.275 180)
@@ -1293,7 +1293,7 @@
 			(uuid "08eebe51-97cf-44a6-9b20-24748e54c8a2")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/3dmodels/HS_CPG151101S11_MX.step"
+		(model "${KIPRJMOD}/../models/HS_CPG151101S11_MX.step"
 			(offset
 				(xyz -4.82 6.74 1.82)
 			)
@@ -1305,7 +1305,7 @@
 			)
 		)
 	)
-	(footprint "kbd_switchboard:D_SOD-123_JLC"
+	(footprint "vibekbd:D_SOD-123_JLC"
 		(layer "B.Cu")
 		(uuid "1b7cb5c7-953a-4297-b2ec-40e90044bcb0")
 		(at 152.54 66.224999 90)
@@ -1628,7 +1628,7 @@
 			)
 		)
 	)
-	(footprint "kbd_switchboard:SW_MX_HS_CPG151101S11_1u_JLC"
+	(footprint "vibekbd:SW_MX_HS_CPG151101S11_1u_JLC"
 		(layer "B.Cu")
 		(uuid "26d9ac6a-3e9c-4bd3-a314-b2d03fec3a90")
 		(at 125.49 64.224999 180)
@@ -2223,7 +2223,7 @@
 			(uuid "c47d7e6c-9e3e-4ff1-9e6d-4b0b4d9051c1")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/3dmodels/HS_CPG151101S11_MX.step"
+		(model "${KIPRJMOD}/../models/HS_CPG151101S11_MX.step"
 			(offset
 				(xyz -4.82 6.74 1.82)
 			)
@@ -2235,7 +2235,7 @@
 			)
 		)
 	)
-	(footprint "kbd_switchboard:D_SOD-123_JLC"
+	(footprint "vibekbd:D_SOD-123_JLC"
 		(layer "B.Cu")
 		(uuid "5dad1f63-4e72-4841-9416-91429c5407eb")
 		(at 114.44 85.275 90)
@@ -2558,7 +2558,7 @@
 			)
 		)
 	)
-	(footprint "kbd_switchboard:SW_MX_HS_CPG151101S11_1u_JLC"
+	(footprint "vibekbd:SW_MX_HS_CPG151101S11_1u_JLC"
 		(layer "B.Cu")
 		(uuid "678dfd2c-6312-428c-8b31-cc393e551b2a")
 		(at 144.54 64.224999 180)
@@ -3153,7 +3153,7 @@
 			(uuid "f8e84298-160d-4978-b4ec-6469574cd16d")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/3dmodels/HS_CPG151101S11_MX.step"
+		(model "${KIPRJMOD}/../models/HS_CPG151101S11_MX.step"
 			(offset
 				(xyz -4.82 6.74 1.82)
 			)
@@ -3165,7 +3165,7 @@
 			)
 		)
 	)
-	(footprint "kbd_switchboard:SW_MX_HS_CPG151101S11_1u_JLC"
+	(footprint "vibekbd:SW_MX_HS_CPG151101S11_1u_JLC"
 		(layer "B.Cu")
 		(uuid "7102d210-77aa-49ac-b013-1acc2f146cff")
 		(at 125.49 83.275 180)
@@ -3760,7 +3760,7 @@
 			(uuid "9028fada-ab10-4bb0-9b1d-f64484bec56c")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/3dmodels/HS_CPG151101S11_MX.step"
+		(model "${KIPRJMOD}/../models/HS_CPG151101S11_MX.step"
 			(offset
 				(xyz -4.82 6.74 1.82)
 			)
@@ -3772,7 +3772,7 @@
 			)
 		)
 	)
-	(footprint "kbd_switchboard:FFC_XUNPU_FPC-0.5FX-10PWBH10_1x10_P0.5mm_BottomContact"
+	(footprint "vibekbd:FFC_XUNPU_FPC-0.5FX-10PWBH10_1x10_P0.5mm_BottomContact"
 		(layer "B.Cu")
 		(uuid "8c1411c0-628a-4270-9b51-5887284e28c0")
 		(at 125.49 87.85 180)
@@ -3986,7 +3986,7 @@
 			(uuid "09c7f5f8-da87-45c8-9c6b-61c60cff50ac")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/3dmodels/FFC_XUNPU_10P_PLACEHOLDER.step"
+		(model "${KIPRJMOD}/../models/FFC_XUNPU_10P_PLACEHOLDER.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3998,7 +3998,7 @@
 			)
 		)
 	)
-	(footprint "kbd_switchboard:D_SOD-123_JLC"
+	(footprint "vibekbd:D_SOD-123_JLC"
 		(layer "B.Cu")
 		(uuid "a7f8b19d-76ca-4ef2-8445-d22aaee757ae")
 		(at 114.44 66.224999 90)
@@ -4321,7 +4321,7 @@
 			)
 		)
 	)
-	(footprint "kbd_switchboard:SW_MX_HS_CPG151101S11_1u_JLC"
+	(footprint "vibekbd:SW_MX_HS_CPG151101S11_1u_JLC"
 		(layer "B.Cu")
 		(uuid "a834402d-89d8-4dd0-81e6-701ce8f11e58")
 		(at 144.54 83.275 180)
@@ -4916,7 +4916,7 @@
 			(uuid "45d81325-e055-4024-8f38-881e32f26a1b")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/3dmodels/HS_CPG151101S11_MX.step"
+		(model "${KIPRJMOD}/../models/HS_CPG151101S11_MX.step"
 			(offset
 				(xyz -4.82 6.74 1.82)
 			)
@@ -4928,7 +4928,7 @@
 			)
 		)
 	)
-	(footprint "kbd_switchboard:SOIC-16_3.9x9.9mm_P1.27mm_JLC"
+	(footprint "vibekbd:SOIC-16_3.9x9.9mm_P1.27mm_JLC"
 		(layer "B.Cu")
 		(uuid "abb8075f-5da4-4eab-b5fb-fe7d2c0491c2")
 		(at 125 71.5 90)
@@ -5398,7 +5398,7 @@
 			)
 		)
 	)
-	(footprint "kbd_switchboard:D_SOD-123_JLC"
+	(footprint "vibekbd:D_SOD-123_JLC"
 		(layer "B.Cu")
 		(uuid "c8da8399-15a1-4fb9-80b0-cfa511ff702a")
 		(at 133.49 66.224999 90)
@@ -5721,7 +5721,7 @@
 			)
 		)
 	)
-	(footprint "kbd_switchboard:C_0805_2012Metric_JLC"
+	(footprint "vibekbd:C_0805_2012Metric_JLC"
 		(layer "B.Cu")
 		(uuid "d7cc74ce-3173-48ce-829c-a885e2092f6b")
 		(at 132.6 70)
@@ -5885,7 +5885,7 @@
 			)
 		)
 	)
-	(footprint "kbd_switchboard:D_SOD-123_JLC"
+	(footprint "vibekbd:D_SOD-123_JLC"
 		(layer "B.Cu")
 		(uuid "fcb6f098-29ed-466c-a37d-b17b520aa971")
 		(at 135.49 85.275 90)
@@ -6208,7 +6208,7 @@
 			)
 		)
 	)
-	(footprint "kbd_switchboard:D_SOD-123_JLC"
+	(footprint "vibekbd:D_SOD-123_JLC"
 		(layer "B.Cu")
 		(uuid "ffdf6e43-7c29-4f15-91e8-58f1618eeb45")
 		(at 152.54 85.275 90)

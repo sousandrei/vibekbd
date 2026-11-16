@@ -2223,7 +2223,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "kbd_switchboard:Molex_PicoBlade_53261-0271_1x02-1MP_P1.25mm_Horizontal_JLC"
+		(property "Footprint" "vibekbd:Molex_PicoBlade_53261-0271_1x02-1MP_P1.25mm_Horizontal_JLC"
 			(at 73.66 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -2616,7 +2616,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "kbd_switchboard:FFC_XUNPU_FPC-0.5FX-10PWBH10_1x10_P0.5mm_BottomContact"
+		(property "Footprint" "vibekbd:FFC_XUNPU_FPC-0.5FX-10PWBH10_1x10_P0.5mm_BottomContact"
 			(at 184.15 82.55 0)
 			(hide yes)
 			(show_name no)

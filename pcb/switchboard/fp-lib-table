@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "vibekbd") (type "KiCad") (uri "${KIPRJMOD}/../footprints/vibekbd.pretty") (options "") (descr "Project-local controller/switchboard footprints; shared FFC and JLC MX annular rings")))

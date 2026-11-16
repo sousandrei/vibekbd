@@ -1,6 +1,21 @@
 # Macropad design and progress
 
-Updated 2026-11-15. This is the current design baseline; earlier four-key and nine-key layouts have been superseded by six keys.
+Updated 2026-11-16. This is the current design baseline; earlier four-key and nine-key layouts have been superseded by six keys.
+
+## Repository organization — 2026-11-16
+
+PCB source projects are now `pcb/controller/` and `pcb/switchboard/`, with
+shared footprints in `pcb/footprints/vibekbd.pretty/` and component models in
+`pcb/models/`. The shared library nickname is `vibekbd`; project tables and
+schematic/PCB assignments were updated together. The exporter moved to
+`scripts/export_jlc.py`, generated JLC packages to `build/jlcpcb/`, and
+fabrication/order instructions to `docs/FABRICATION.md` and `docs/ORDERING.md`.
+
+I accepted the current state and pruned the old local recovery/history files,
+old check reports and superseded exports. One small current-PCB snapshot
+remains under `.cache/backups/`; older snapshot paths below are historical
+records, not retained files. `case/`, firmware and active MCP tooling were
+left unchanged. Case-folder reorganization is a separate task.
 
 ## Goal and scope
 
@@ -22,10 +37,10 @@ The first prototype uses three columns and two rows. Full-size 120-plus-key supp
 | Matrix expansion | 74HC595 serial-output shift registers on the switch PCB; direct MCU inputs for rows; diodes per key |
 | Reset | No additional carrier-board reset button |
 | Power switch | C&K JS102011SAQN latching SPDT slide switch on the controller PCB |
-| User actuator | Prototype outside-in slider modeled in PETG frame; later plastic rear panel remains planned; printed fit/retention pending |
+| Power actuator | Prototype outside-in slider modeled in PETG frame; later plastic rear panel remains planned; printed fit/retention pending |
 | Charging | Use the XIAO charger; power switch must be ON to charge the battery |
 | Assembly | JLCPCB for stocked SMT parts; XIAO and genuine Kailh hot-swap sockets hand-soldered; no home reflow planned |
-| Battery contacts | Internal castellated access window beneath the XIAO; direct solder joints instead of jumper wires, subject to fab and assembly validation |
+| Battery contacts | Ordinary unplated access window beneath the XIAO; two short insulated wires from bottom-side B+ / GND lands to the module battery contacts; no carrier castellations |
 | Custom footprint | Keep modifications embedded in this board; do not maintain them through a global Andrei footprint library |
 | Models | STEP preferred for mechanical exchange; supplier mesh conversion is acceptable when clearly identified |
 
@@ -56,7 +71,7 @@ USB and the power actuator are intended to share a rear plastic panel/cutout, al
 
 ### Enclosure construction refinement — 2026-11-15
 
-The user accepted an approximately 6 mm overall width/depth increase (3 mm per side) as a layout allowance for recessed underside case screws; this has **not yet been applied to CAD**. Recheck the required envelope after defining the removable-bottom joint rather than treating that increase as a validated fastening layout. Case-closing screw heads must be underneath, with no exposed screws on the user-facing bezel.
+I accepted an approximately 6 mm overall width/depth increase (3 mm per side) as a layout allowance for recessed underside case screws; this has **not yet been applied to CAD**. Recheck the required envelope after defining the removable-bottom joint rather than treating that increase as a validated fastening layout. Case-closing screw heads must be underneath, with no exposed screws on the user-facing bezel.
 
 The parallel enclosure discussion selected an **aluminum exterior frame, separate printed bottom/carrier and rubber underside**, retaining the exterior taper provisionally. The current live CAD still has a floor integrated into the bowl and a separate bezel: conversion is pending. The printed carrier should provide controller mounting, insulation and revisable internal supports. A recessed, replaceable rubber sheet is the proposed sole; exact material/thickness and attachment remain open. To target one machined exterior part, integrate the upper lip/bezel into the metal frame where tool/assembly access permits, rather than assuming two separate machined exterior parts. Establish the bottom joint, assembly-from-below sequence, underside fasteners and the locations of both gasket systems before adding detailed bosses. The secondary silicone interface must follow the actual frame/carrier joint; the existing 0.4 mm bezel/bowl gap is only an earlier layout assumption. Retain the existing bezel and bowl as editable references until replacement geometry is validated. No manufacturing quote or machining acceptance is established by this change.
 
@@ -66,7 +81,7 @@ The active FreeCAD design now uses three separate parts: bezel, tapered frame,
 and bottom plate/carrier. This supersedes the integrated-bowl CAD status above;
 the later aluminum construction remains a separate manufacturing review.
 The obsolete `Old case reference` group, old bowl Body and their 37 associated
-objects were removed at the user's request. No active objects depended on
+objects were removed at my request. No active objects depended on
 them; all five active bodies retain their geometry and eight gasket references
 remain. Older design snapshots are available through Git/local safety backups.
 There are two independent sets of upward-pointing case screws: four through
@@ -221,7 +236,7 @@ no cable is selected or measured, so broad compatibility is a design intent,
 not a universal fit claim. Reference XIAO/USB model accuracy
 and actual cable seating still require prototype checks.
 
-User preferred the stepped appearance after comparing a continuous taper.
+I preferred the stepped appearance after comparing a continuous taper.
 Final geometry retains corrected center X16.5438/Z4.581 throughout: integral
 `USB tunnel`, outer 14.4 × 9.4 mm R2.7, Y3.22564..7.30, with the close-fitting
 9.54 × 3.81 mm R1.6 throat starting 0.30 mm in front of the rim. `USB cable
@@ -243,7 +258,7 @@ A fully constrained socket sketch at Y1.25 cuts 1.8 mm toward +Y, centered
 X33.60 / Z4.095 mm. Its 1.6 × 1.6 mm square opening surrounds the nominal
 1.5 × 1.5 mm reference actuator with 0.05 mm clearance per side and 0.30 mm
 nominal axial clearance at the blind end. This is a print-fit starting point;
-grip/retention is not established by positive CAD clearance. The user selected
+grip/retention is not established by positive CAD clearance. I selected
 outside-in insertion without an internal retaining flange. The socket may need
 fit adjustment after printing. Long stem edges have R0.65 fillets; the exposed
 tip has R0.35 fillets.
@@ -275,7 +290,7 @@ solids, and the frame remains clear of both boards, plate, bezel and bottom.
 - Nominal six-key allocation: **57.15 × 38.1 mm**, excluding the surrounding lip.
 - Provisional usable bottom interior: **about 58 × 35 mm**. This is a proposed requirement, not an existing case measurement. The surrounding lip must make enough room for walls and taper.
 - Selected battery packaging reference: protected EEMB LP401730, **32 × 17.5 × 4.3 mm**, excluding loose leads/plug. Start CAD with a **20 × 35 × 6.5 mm** battery reservation, plus a separate accessible connector/wire path. This reservation is an engineering allowance, not a supplier fit guarantee.
-- The final user placement, outline and Molex revision are routed and pass configured DRC/ERC with no unconnected/parity items. Earlier placement-only results are historical.
+- The final placement, outline and Molex revision are routed and pass configured DRC/ERC with no unconnected/parity items. Earlier placement-only results are historical.
 
 The clear floor must accommodate those rectangles inside the tapered walls and corner radii, including screw bosses, connectors, cable exits and antenna clearance. Height must account for the XIAO, connectors, solder joints, upper switch pins/hot-swap sockets, gasket movement and battery clearance. Side-by-side fit is plausible but not yet checked in CAD. Do not compress the battery or put it in the antenna exclusion area.
 
@@ -296,9 +311,9 @@ Net labels connect matching names within the schematic. The following is the cur
 | 9 | 3V3 | 3V3_OUT, footprint pad 12 |
 | 10 | GND | Module ground |
 
-Both J1 connectors now use **XUNPU FPC-0.5FX-10PWBH10 / C5343257**, 10 contacts at 0.5 mm pitch, bottom contacts, nominal 1 mm closed height and 0.3 mm cable ends. Both schematics and PCBs were converted on 2026-11-15, with the numbered signal table above preserved. The project-local footprint uses the manufacturer-recommended land pattern: 0.30 × 0.65 mm signal lands and 0.30 × 1.15 mm mounting lands. The connector numbering convention and model limitations are recorded in [the local library notes](../hardware/switchboard.pretty/README.txt).
+Both J1 connectors now use **XUNPU FPC-0.5FX-10PWBH10 / C5343257**, 10 contacts at 0.5 mm pitch, bottom contacts, nominal 1 mm closed height and 0.3 mm cable ends. Both schematics and PCBs were converted on 2026-11-15, with the numbered signal table above preserved. The project-local footprint uses the manufacturer-recommended land pattern: 0.30 × 0.65 mm signal lands and 0.30 × 1.15 mm mounting lands. The connector numbering convention and model limitations are recorded in [the local library notes](../pcb/footprints/vibekbd.pretty/README.txt).
 
-Both cable exits face the lower edge in each board's top view. Controller J1 is at **(142.200, 94.100) mm, 0°, F.Cu**; switchboard J1 is at **(125.490, 87.850) mm, 180°, B.Cu**. Controller J1 is below the XIAO toward the left, at the user's final placement: its closed body front is **4.118 mm inside** the lower edge, with **4.515 mm mounting-pad copper clearance**. The switchboard retains **1.168 mm body-front inset** and **1.565 mm mounting-pad copper clearance**. Both remain parallel with cable exits toward +Y; the final cable needs a loose loop to accommodate the lateral offset between these parallel headers. Latch opening, cable insertion and floating travel still need mechanical validation. Vertical offsets can be accommodated with a loose cable loop; do not tension the cable or use it to locate the boards. Cable length and same/opposite-face contact orientation remain pending the final stack arrangement. Verify controller pin N to switchboard pin N by continuity before applying power; an end-to-end reversal could put power on a signal pin.
+Both cable exits face the lower edge in each board's top view. Controller J1 is at **(142.200, 94.100) mm, 0°, F.Cu**; switchboard J1 is at **(125.490, 87.850) mm, 180°, B.Cu**. Controller J1 is below the XIAO toward the left, at my final placement: its closed body front is **4.118 mm inside** the lower edge, with **4.515 mm mounting-pad copper clearance**. The switchboard retains **1.168 mm body-front inset** and **1.565 mm mounting-pad copper clearance**. Both remain parallel with cable exits toward +Y; the final cable needs a loose loop to accommodate the lateral offset between these parallel headers. Latch opening, cable insertion and floating travel still need mechanical validation. Vertical offsets can be accommodated with a loose cable loop; do not tension the cable or use it to locate the boards. Cable length and same/opposite-face contact orientation remain pending the final stack arrangement. Verify controller pin N to switchboard pin N by continuity before applying power; an end-to-end reversal could put power on a signal pin.
 
 J2 is now **Molex PicoBlade 53261-0271 / 532610271**, right-angle SMT, 1.25 mm pitch, at **(155.200,88.575) mm, 90°, F.Cu**, mating toward the battery on the right. Pin 1 remains BAT_POS and pin 2 remains GND; all battery power/switch nets are preserved. The schematic and project-local footprint assignment match. The selected pack's gallery labels its plug Molex 51021-0200. Check delivered-pack polarity against the numbered header before connecting; factory sourcing/placement availability for this replacement remains pending. No adapter or battery-lead soldering is planned.
 
@@ -309,7 +324,7 @@ U1 ground pad 13, underside ground pad 27 and battery ground pad 29 are connecte
 
 ## Board project names
 
-The controller project is `hardware/controller.kicad_pro`, with matching schematic and PCB filenames. The second project is `hardware/switchboard.kicad_pro`, with matching schematic and PCB filenames; its schematic, routed PCB and rounded outline pass the current electrical/geometry checks; assembled mechanical/RF validation and fabrication release remain pending. The top-level `kbd` workspace remains the overall macropad project.
+The controller project is `pcb/controller/controller.kicad_pro`, with matching schematic and PCB filenames. The second project is `pcb/switchboard/switchboard.kicad_pro`, with matching schematic and PCB filenames; its schematic, routed PCB and rounded outline pass the current electrical/geometry checks; assembled mechanical/RF validation and fabrication release remain pending. The top-level `kbd` workspace remains the overall macropad project.
 
 ## Switch PCB plan
 
@@ -329,9 +344,9 @@ The rounded outline is now **57.150 × 38.100 mm**, with **1 mm corner radii**, 
 
 Electrical routing comprises **164 segments and 19 through vias** (0.7 mm diameter / 0.3 mm drill). Signals and FFC supply/ground escapes are 0.2 mm; the local U1-to-C1 supply link retains 0.3 mm segments. All rows, columns, register control signals and power connections are routed. The trimmed and filled bottom GND plane uses 0.2 mm clearance/minimum thickness, 0.25 mm thermal gaps and 0.3 mm spokes. The two small FFC ground pads use solid zone connections to avoid starved thermals. Ground bridges keep the fill in one connected outline, with isolated copper removal enabled. The plane remains provisional until the upper board is registered to the controller antenna; no upper-board RF keepout position has been invented without that alignment.
 
-All 15 footprint assignments now use the **project-local `kbd_switchboard` library** in `../hardware/switchboard.pretty/`. These variants preserve hole positions, numbering and model transforms. The twelve socket PTH pads increased from 3.3 to **3.4 mm copper diameter** around unchanged **3.0 mm drills**, giving **0.20 mm annular rings**. The original 0.15 mm rings were below JLCPCB's published two-layer absolute minimum. Silkscreen graphic widths are at least 0.15 mm. C1's former library mismatch was traced to 1 nm rounding drift in drawing coordinates and corrected; no pad change was needed for C1. One column route moved by 0.1 mm to preserve clearance to the enlarged ring. Global libraries were unchanged. The controller was subsequently rerouted for its matching FFC connector, preserving every numbered net assignment. Both PCBs carry the front-silkscreen title `vibekbd v1` (1.0 mm text, 0.15 mm stroke); project filenames remain `controller` and `switchboard`.
+All 15 footprint assignments now use the **project-local `vibekbd` library** in `../pcb/footprints/vibekbd.pretty/`. These variants preserve hole positions, numbering and model transforms. The twelve socket PTH pads increased from 3.3 to **3.4 mm copper diameter** around unchanged **3.0 mm drills**, giving **0.20 mm annular rings**. The original 0.15 mm rings were below JLCPCB's published two-layer absolute minimum. Silkscreen graphic widths are at least 0.15 mm. C1's former library mismatch was traced to 1 nm rounding drift in drawing coordinates and corrected; no pad change was needed for C1. One column route moved by 0.1 mm to preserve clearance to the enlarged ring. Global libraries were unchanged. The controller was subsequently rerouted for its matching FFC connector, preserving every numbered net assignment. Both PCBs carry the front-silkscreen title `vibekbd v1` (1.0 mm text, 0.15 mm stroke); project filenames remain `controller` and `switchboard`.
 
-The socket STEP was copied unchanged to `../hardware/3dmodels/HS_CPG151101S11_MX.step` and is referenced using `${KIPRJMOD}`. This resolves the old `${KICAD8_3RD_PARTY}` dependency. [Footprint provenance](../hardware/switchboard.pretty/README.txt) and [model source](../hardware/3dmodels/SOURCES.txt) are recorded locally. Other switchboard models still use the standard KiCad 10 model directory. The socket model is not a model of the selected switch or a guarantee of full assembly fit.
+The socket STEP was copied unchanged to `../pcb/models/HS_CPG151101S11_MX.step` and is referenced using `${KIPRJMOD}`. This resolves the old `${KICAD8_3RD_PARTY}` dependency. [Footprint provenance](../pcb/footprints/vibekbd.pretty/README.txt) and [model source](../pcb/models/SOURCES.txt) are recorded locally. Other switchboard models still use the standard KiCad 10 model directory. The socket model is not a model of the selected switch or a guarantee of full assembly fit.
 
 Switchboard rules were strengthened to 0.20 mm minimum annular width, 0.45 mm hole-to-hole clearance, 0.15 mm silkscreen clearance/stroke and 1.0 mm minimum text height. The 0.2 mm track width, 0.5 mm copper-to-edge clearance, 0.25 mm hole-to-copper clearance and 0.3 mm minimum through drill were retained. Existing rule severities and exclusions were preserved; no checks were disabled to obtain a clean result.
 
@@ -357,38 +372,236 @@ Measured geometry and board hash (local report) bind this review to the checked 
 
 The remaining release gates are case/plate/socket fit, connector/cable access, controller/battery clearance, antenna exclusion across the assembled stack, exact component procurement, firmware/functional testing and final fabrication-output review. The controller's internal castellated window still needs separate fab confirmation. JLCPCB assembly of the switchboard has not been qualified by this bare-board capability review.
 
-## BOM and assembly sourcing audit — 2026-11-14
+## Battery wire connection and JLCPCB files — 2026-11-16
 
-The user wants JLCPCB to place the available PCB components and will solder the XIAO personally. The following stock and assembly-service information was checked on the **live rendered JLCPCB product pages**, rather than inferred from LCSC stock or a generic assembly banner. Inventory is a snapshot, not reserved. Full audit (local report).
+I chose to remove the carrier's internal castellations after the quote increased
+from about US$5 to US$50 with that feature. The wire fallback is now
+**implemented**, superseding the earlier decision to keep castellations pending
+confirmation. Both boards should be quoted with **Castellated Holes: No**.
+The XIAO module's own side castellations are still soldered onto ordinary carrier
+SMD lands; they do not require castellated holes in our carrier PCB.
+
+Controller U1 carrier pads **28 = BAT_SWITCHED** and **29 = GND** are now
+bottom-only, undrilled **1.4 × 1.6 mm** rounded solder lands, centered at
+KiCad **(139.172512,81.000)** and **(141.172512,81.000) mm**. They have no
+paste openings. The two former 0.8 mm plated drills are removed. Two ordinary
+0.7/0.3 mm vias connect the relocated lands to the existing power/ground
+routing. The bottom labels remain B+ and GND; B+ is switched positive, not
+raw BAT_POS. Charging still requires the power switch ON.
+
+The unplated access window is **5 × 3.872823 mm, R0.5 corners**,
+KiCad **X137.670..142.670, Y82.400..86.272823**. It fully exposes the original
+module contact centers at Y83.272823; no drill or copper pad crosses its edge.
+Land-to-window clearance is at least **0.6 mm**. After tacking the XIAO's side
+pads, use two short insulated wires from the bottom lands through the window
+to the actual module battery contacts. Buy a short length of flexible insulated
+28–30 AWG hookup wire; cut to fit, strip only the ends and keep the joints
+low enough to clear the bottom liner/case. Actual solder access, wire restraint,
+module seating and continuity/polarity still need a physical assembly trial.
+
+The controller retains its **58 × 35 mm** outer outline and all component,
+mounting-hole, battery and antenna locations. Only the battery pad fanout,
+window and nearby bottom labels changed. The board now has **136 segments
+and 22 ordinary vias**. Existing zone settings, antenna keepout, U1 pads 1–27,
+model transforms, net assignments and unrelated routing were preserved.
+The pre-change snapshot was pruned after I accepted the current state; one current-PCB recovery snapshot remains under `.cache/backups/`.
+
+Current JLC package:
+`build/jlcpcb/` (generated, ignored).
+It replaces the earlier castellated export; replace any previously uploaded
+controller ZIP with the current one. Regenerate with `task pcb:export`.
+The public folder contains only the two Gerber/drill ZIPs plus an `assembly/`
+folder with the factory BOM/CPL CSVs. Raw layers, assembly SVGs and checks
+remain in `.cache/jlcpcb/`, with only the latest run retained. Controller: **3 top placements**;
+switchboard: **9 bottom placements**. Manual XIAO/socket stencil paste is omitted
+in export copies only. No design files were uploaded or ordered by this workflow.
+
+Both boards pass configured **DRC, unconnected, schematic parity and ERC checks
+with zero issues**. File sets, ZIP integrity, BOM/CPL membership, placement
+sides/bounds, stencil aperture counts and closed profile graphs pass. Controller:
+**22 PTH (all 0.3 mm vias), 5 NPTH**, two profile contours (outline and window),
+no castellated pads. Switchboard remains **31 PTH / 18 NPTH**. Bottom 3D
+review shows separated solder lands and a rounded access window. Existing rule
+exclusions/settings are unchanged; this is not a physical soldering trial.
+
+Target single-side Economic assembly for both boards; the castellation-driven
+Standard-PCBA requirement is removed. Normal rails/panel needs and acceptance
+remain for JLC's quote review. **Lead-free HASL** is the budget finish to quote;
+ENIG is optional if JLC's 0.5 mm FFC assembly review requires the flatter finish.
+Review processed production files and JLC's actual placement preview before
+release. Native KiCad rotations/origins are retained; check FFC contact/body
+alignment, diode cathodes and SOIC pin 1. No guessed JLC library offsets are used.
+
+## BOM and assembly sourcing audit — 2026-11-16
+
+I want JLCPCB to place the available PCB components, and I will solder the XIAO myself. The following stock and assembly-service information was rechecked on 2026-11-16 on the **live rendered JLCPCB product pages**, rather than inferred from LCSC stock or a generic assembly banner. Inventory is a snapshot, not reserved. This table supersedes the November 14 selection of a JST SH battery header: the implemented battery header is now Molex PicoBlade.
 
 | Part / reference | Qty per keyboard | Selected part / JLC code | Available order quantity at check | Assembly plan |
 | --- | --- | --- | --- | --- |
 | FFC connectors, both J1s | 2 | [XUNPU FPC-0.5FX-10PWBH10 / C5343257](https://jlcpcb.com/partdetail/XUNPU-FPC_0_5FX10PWBH10/C5343257) | 567 | Extended; JLC SMT, Economic or Standard. Implemented on both boards; cable/assembly checks pending |
-| Controller power switch SW1 | 1 | [C&K JS102011SAQN / C221660](https://jlcpcb.com/partdetail/CK-JS102011SAQN/C221660) | 2,263 | Extended; JLC SMT, Economic or Standard |
-| Controller battery header J2 | 1 | [JST SM02B-SRSS-TB(LF)(SN) / C160402](https://jlcpcb.com/partdetail/171782-SM02B_SRSS_TB_LF_SN/C160402) | 46,376 | Extended; JLC SMT, Economic or Standard |
-| Switchboard register U1 | 1 | [Nexperia 74HC595D,118 / C5947](https://jlcpcb.com/partdetail/Nexperia-74HC595D118/C5947) | 327,157 | Basic; JLC SMT, Economic or Standard |
-| Switchboard diodes D1–D6 | 6 | [ST(Semtech) 1N4148W / C81598](https://jlcpcb.com/partdetail/1N4148W/C81598) | 2,840,593 | Basic; JLC SMT, Economic or Standard |
-| Switchboard C1 | 1 | [YAGEO CC0805KRX7R9BB104 / C49678](https://jlcpcb.com/partdetail/C49678) | 20,647,276 | Basic; 100 nF, 50 V, X7R, ±10%, 0805; JLC SMT |
+| Controller power switch SW1 | 1 | [C&K JS102011SAQN / C221660](https://jlcpcb.com/partdetail/CK-JS102011SAQN/C221660) | 2,271 | Extended; JLC SMT, Economic or Standard |
+| Controller battery header J2 | 1 | [Molex 532610271 / C177225](https://jlcpcb.com/partdetail/Molex-532610271/C177225) | 16,476 | Extended; JLC SMT, Economic or Standard; matches the implemented 1.25 mm PicoBlade header |
+| Switchboard register U1 | 1 | [Nexperia 74HC595D,118 / C5947](https://jlcpcb.com/partdetail/Nexperia-74HC595D118/C5947) | 312,393 | Basic; JLC SMT, Economic or Standard |
+| Switchboard diodes D1–D6 | 6 | [ST(Semtech) 1N4148W / C81598](https://jlcpcb.com/partdetail/1N4148W/C81598) | 2,761,727 | Basic; JLC SMT, Economic or Standard |
+| Switchboard C1 | 1 | [YAGEO CC0805KRX7R9BB104 / C49678](https://jlcpcb.com/partdetail/C49678) | 20,080,458 | Basic; 100 nF, 50 V, X7R, ±10%, 0805; JLC SMT |
 | Genuine Kailh sockets MX1–MX6 | 6 | [CPG151101S11 / C2803348](https://jlcpcb.com/partdetail/Kailh-CPG151101S11/C2803348) | 0 | Hand solder. JLC lists Standard Only and zero stock |
 | Genuine Kailh alternative, not an extra part | — | [CPG151101S11-16 / C5156480](https://jlcpcb.com/partdetail/Kailh-CPG151101S1116/C5156480) | 0 | Also Standard Only and zero stock; no alternate-brand socket selected |
 
 The Nexperia **HC** register is selected in place of the tentative TI procurement choice: its 2–6 V operating range, HC logic family, pinout and narrow SOIC-16 package suit this design. Do not silently substitute a 5 V HCT device. This audit records exact procurement choices; the current generic schematic values do not yet constitute an order-ready BOM/CPL. Both J1 footprints now match the selected FFC land pattern. Final BOM/CPL, cable mapping, latch access and the assembly preview still require review.
 
-Expected personal soldering: **one XIAO and six genuine Kailh sockets**, plus two short battery-contact wires if the fallback below is adopted. JLC can assemble the two FFC connectors, slide switch, battery header, register, six diodes and decoupling capacitor from the stocked selections. The factory parts would be on the controller top and switchboard bottom. Catalogue assembly support is not approval of the whole PCB/order.
+Expected personal soldering: **one XIAO and six genuine Kailh sockets**, plus two short insulated battery-contact wires. JLC can assemble the two FFC connectors, slide switch, battery header, register, six diodes and decoupling capacitor from the stocked selections. The factory parts would be on the controller top and switchboard bottom. Catalogue assembly support is not approval of the whole PCB/order.
 
-[JLCPCB's assembly capabilities](https://jlcpcb.com/capabilities/pcb-assembly-capabilities) explicitly exclude castellated holes from **Economic PCBA**. The current controller therefore requires **Standard PCBA**, subject to acceptance of its unusual internal window, even when the XIAO is omitted from factory assembly. Standard assembly's published minimum is **70 × 70 mm** and requires rails/fiducials, so these small boards need suitable panelization/quote review. The switchboard can target single-side Economic assembly with the hot-swap sockets left for hand soldering. Part feeder fees, attrition and final placement review have not been quoted.
+The former castellated controller required a Standard-PCBA review. The
+current carrier has no castellated holes: target **single-side Economic PCBA
+for both boards**, with the XIAO and sockets omitted from factory assembly.
+Normal panel/rail requirements, feeder fees, attrition and final placement
+review remain subject to the actual quote. Component catalogue support is
+not approval of the entire order.
 
-Other BOM items are final manual assembly, rather than PCB placement: six MX mechanical switches, six keycaps, one flat cable, one protected LiPo with matching lead, plate, gaskets/foam, aluminum case/rear panel, M2 hardware and the decorative power actuator. Exact switches/keycaps, cable length/end orientation and mechanical parts remain unselected. EEMB LP401730 is selected for battery sizing below; its lead adaptation, polarity and first-unit charge-current checks remain pending. The optional 1–4.7 µF bulk capacitor is not fitted and is not included in the current factory BOM. No parts were purchased/reserved, no design files uploaded and no quote/order submitted.
+Other BOM items are final manual assembly, rather than PCB placement: six MX mechanical switches, six keycaps, one flat cable, one protected LiPo with matching lead, plate, gaskets/foam, aluminum case/rear panel, M2 hardware and the decorative power actuator. Exact switch/keycap SKUs remain unselected; the estimated FFC length is 40 mm; I checked cable fit and contact orientation in another chat. Use the current v4 mechanical purchasing BOM below for fasteners, feet and foam. EEMB LP401730 is selected for battery sizing below; no lead adapter is needed with the implemented Molex header, but actual polarity and first-unit charge-current checks remain pending. The optional 1–4.7 µF bulk capacitor is not fitted and is not included in the current factory BOM. No parts were purchased/reserved, no design files uploaded and no quote/order submitted.
 
-### Battery-contact manufacturing fallback
+### Battery-contact wire assembly
 
-The user accepts a wire-pad fallback if the internal castellations cannot be fabricated. A future revision can replace the plated half-holes with an ordinary non-plated access cutout and **two nearby solder lands: BAT_SWITCHED and GND**. Short insulated wires would join those lands to the XIAO underside battery pads. Preserve the power switch: connecting the positive wire to raw BAT_POS would bypass it. Wire access, strain relief, module seating and soldering sequence require a placement/assembly check.
+I chose and implemented the wire-pad option on 2026-11-16 to avoid the
+castellation surcharge. Two short insulated wires connect the carrier's
+bottom B+ (BAT_SWITCHED) and GND lands to the XIAO underside battery contacts
+through an ordinary unplated window. The power switch remains in the battery
+positive path. See the current geometry and assembly sequence above.
 
-This fallback is **accepted but not implemented**. The user explicitly chose on 2026-11-14 to **keep the castellations pending JLCPCB confirmation**, so the saved controller retains the castellated window; do not substitute wire pads without a new decision. Removing castellations would remove the documented Economic-PCBA special-feature restriction, but would not itself approve the redesigned board or its assembly. Keep the existing direct-solder geometry until deliberately revising and validating it.
+The earlier 2026-11-14 decision to retain castellations is superseded. Do not
+restore plated half-holes or enable the castellated-hole ordering option.
 
 ### Personal purchases and order readiness
 
-#### Enclosure screws and inserts — 2026-11-16
+#### Electronics shopping list — 2026-11-16
+
+Quantities below are for **one keyboard**, not the PCB fabrication batch.
+
+| Buy yourself | Quantity | Selection / status | Installation |
+| --- | ---: | --- | --- |
+| Seeed Studio XIAO nRF52840 Plus, non-Sense | 1 | Selected module; preserve the Plus variant | Hand solder side castellations and two short underside battery wires |
+| Genuine Kailh CPG151101S11 MX hot-swap sockets | 6; buy a pack of 10 for spares | Selected; JLC stock remains zero for this and the genuine -16 alternative | Hand solder six sockets |
+| Protected EEMB LP401730, 3.7 V, 150 mAh | 1 pack used per keyboard | [Selected Amazon Sweden listing B08HH2VLZ7](https://www.amazon.se/dp/B08HH2VLZ7/), previously a four-pack; finished body 32 × 17.5 × 4.3 mm and Molex 51021-0200 lead. Reconfirm supplied variant/pack quantity | Plug into J2 after checking polarity; battery-safe mounting adhesive still to select |
+| Full-height MX Brown switches | 6 | Exact SKU pending; current CAD uses a Gateron G Pro 3.0 Brown reference, not a confirmed purchase | Push into plate/sockets; no solder |
+| MX-stem 1u keycaps | 6 | Exact SKU/profile pending; current CAD uses uniform DSA reference caps | Push fit; no solder |
+| FFC cable, 10 conductors, 0.5 mm pitch, nominal 0.3 mm contact-end thickness | 1 | **40 mm estimated length**, updated by me on 2026-11-16; I checked fit/contact orientation in another chat. Carry that verified orientation into the exact purchase SKU; its same/opposite-side designation is not recorded here. Require pin N → pin N | Plug into both J1 latches; no solder |
+| Flexible insulated hookup wire | Short length | 28–30 AWG, two pieces cut to fit the battery-contact gap; no battery-pack lead adapter needed | Hand solder carrier B+ / GND to XIAO underside contacts |
+| USB-C data cable | 1 if needed | For UF2 flashing, USB operation and charging | Plug in |
+
+Do **not** separately buy the small factory-fitted SMT parts: JLC's planned
+placements total **12 per keyboard** (controller 3, switchboard 9). The
+battery reference footprint and mounting holes are not additional components.
+No home reflow oven is needed for this assembly plan. Have a suitable soldering
+iron, flux, solder, tweezers and a multimeter for the manual joints/polarity check.
+
+Saved-board checks repeated on 2026-11-16: both boards have **0 configured
+DRC violations, 0 unconnected items, 0 schematic parity issues and 0 ERC
+violations**. Zones were refilled for the read-only checks; PCB sources and
+existing rule settings/exclusions were not changed. This is electrical
+validation, not a review of the current case or manufacturing outputs.
+
+Manual assembly remains an optional cost comparison, not a changed decision:
+the 12 factory placements are six SOD-123 diodes, one 0805 capacitor, one
+SOIC-16 register, two 0.5 mm-pitch FFC connectors, one slide switch and one
+Molex header. The FFC connectors are the most demanding manual soldering
+items. No current assembly quote exists, so setup/feeder savings versus loose
+parts, shipping and tools have not been calculated.
+
+I replaced the internal castellations with the wire connection on 2026-11-16.
+The earlier fab-confirmation question no longer applies to this revision.
+Review the updated fabrication files and assembly placement before ordering;
+physical battery-wire fit and soldering remain prototype checks.
+
+#### V4 FFC visual reference — 2026-11-16
+
+The v4 file includes **FFC 50 mm (visual reference)** under Reference Parts.
+The provisional connector entry points are 17.58 mm apart in the assembled
+4° deck. A compact front-facing loop is approximately 30 mm exposed;
+assuming 3 mm insertion per end leaves approximately 14 mm extra in a 50 mm
+cable. The visual reference bows sideways to illustrate storing this slack.
+Its centerline totals 50 mm, including those assumed inserted ends.
+
+Specify 10 conductors, 0.5 mm pitch and connector-compatible 0.3 mm contact
+ends. The illustrated 5.5 mm width and 0.15 mm body thickness are reference
+assumptions. The connectors are closed-envelope placeholders, so entry
+height/insertion, latch access, contact-side arrangement, minimum bend radius,
+twist, clearances and assembly service motion remain unverified. This is a
+length estimate and visual aid, not a validated cable or procurement release.
+
+#### Current v4 mechanical purchasing BOM — 2026-11-16
+
+Use this consolidated list for `case/v4/case-v4.FCStd` (upright walls,
+4° upper deck). The v1 PETG/heat-set list below is historical for that separate
+printing candidate. These quantities match the current v4 design; physical
+fastener, foam, printed-part and machining validation remain pending.
+
+| Item / use | Required per keyboard | Specification / reference | Suggested quantity with spares |
+| --- | ---: | --- | ---: |
+| Controller and rear-insert screws | **5** (controller 3 + insert 2) | [M2×4 button head, T6, A2; Accu SHB-M2-4-A2](https://www.accu.co.uk/torx-button-screws/596258-SHB-M2-4-A2) | 10 |
+| Main shell screws | **4** | [M2×6 button head, T6, A2; Accu SHB-M2-6-A2](https://www.accu.co.uk/torx-button-screws/596260-SHB-M2-6-A2) | 10 |
+| Case-joint spacing washers | **4** | [Nylon OD5 × ID2.7 × 0.5 mm; Accu HPW-2.7-5-0.5-N](https://www.accu.co.uk/metric-flat-washers/465915-HPW-2-7-5-0-5-N) | 10 |
+| Adhesive rubber-like feet | **4** | [3M Bumpon SJ5402, opaque black, Ø7.9 × 2.2 mm](https://www.3m.com/3M/en_US/p/dc/v000093481/); nominal envelope matches the modeled feet | At least 8 for servicing/spares; verify pack size |
+| Plate gaskets, case-joint pads and bottom liner | **1 sheet total** | [MaxCustom PORON MC-10197 / MaxGaming 27673, 90 × 130 × 2 mm](https://www.maxgaming.se/sv/silencing-foam/case-foam-poron-9x13x02cm) | 1 sheet |
+
+Total screws: **9**, all M2×0.4, measured under the head. Reference head
+envelope is Ø3.5 × 1.3 mm; equivalents must match the head as well as thread
+and length. Machined shells use tapped M2 holes, with **no heat-set inserts**.
+The four nylon washers are case-joint spacers, not additional screw-head
+washers. T6 driver needs about 25 mm of slim reach for the rear wells;
+actual tool/holder access must be checked before buying a driver.
+
+**Printed-prototype insert option (additional to the screw BOM):**
+
+| Item | Planned use per printed keyboard | Selection / source | Spares |
+| --- | ---: | --- | --- |
+| M2 brass heat-set inserts | **9 target**: controller 3 + Top Case 4 + rear-insert mounts 2 | [CNC Kitchen M2×3 mm, TC-M2x3,0](https://cnckitchen.store/products/heat-set-insert-m2-x-3-100-pieces); [3DJake Sweden](https://www.3djake.se/cnc-kitchen/gaenginsats-m2-standard) | Allow at least 20 for coupons/spares; linked pack contains 100 |
+
+The selected standard insert is **3.0 mm long, Ø3.6 mm outside**, with a
+manufacturer reference **Ø3.2 mm installation hole** and **1.3 mm minimum
+surrounding wall**. For a blind seat, reserve at least 4 mm hole depth as the
+starting design allowance, then verify with the actual insert and PETG coupon.
+Use an M2-compatible heat-set tip if not already owned; no new tool purchased.
+
+This is a **print-variant purchasing/design target**, not a statement that the
+machined v4 CAD already accepts these inserts. The current Ø1.6 tap pilots
+must become insert seats, with seating direction, wall thickness, iron access,
+fastener engagement and local clearance rechecked. Three controller posts
+and four upper mounts are the intended standard-insert locations. The two
+rear-insert mounts are through a **2.5 mm floor**: a 3 mm insert and 4 mm blind
+seat cannot fit flush there as drawn. Those two printed mounts require a
+local redesign, or a separately selected shorter insert; do not assume an
+unverified short M2 variant is interchangeable. Nine standard inserts become
+the actual used count only if that redesign accommodates the same family.
+Until then, seven standard locations are selected and two are provisional.
+
+Keep the machined-shell version on tapped holes. Make a dedicated printed
+variant before producing assembly-ready print files; no insert-seat CAD
+conversion was performed by this BOM update. Keep the listed screw sizes as
+the baseline, then verify engagement again after choosing the print seats.
+
+Cut the single PORON sheet into:
+
+- **8 plate pads:** 6 × 2.5 × 2 mm free thickness (four upper, four lower).
+- **4 case-joint pads:** 5 × 2.5 × 2 mm free thickness.
+- **1 bottom liner:** start with an approximately 68 × 49 mm blank, then trim
+  to the actual cavity and relieve posts, screws, solder protrusions and wires.
+  Final liner outline is not modeled/validated yet; keep it removable initially.
+
+That is **12 gasket pads plus one liner**, all from the same 2 mm sheet. All
+pads are represented at 1.5 mm installed thickness (provisional 25%
+compression), while the liner remains nominally 2 mm in the 3 mm gap beneath
+the level controller. Sheet area is ample for these nominal cut pieces and
+offcuts, but plan cutting waste and avoid covering solder/wire access.
+
+Exact PORON grade, adhesive backing and delivered thickness are still
+unconfirmed. Confirm backing before choosing thin adhesive; extra tape
+thickness affects compression and is not yet a selected BOM item. Feet have
+their own adhesive and cover the main wells; removal may require replacement
+feet. No separate silicone sheet is selected: current joint pads reuse PORON,
+with nylon spacing stops. No parts were ordered. Sources are dimensional
+references; current stock, pack quantities and delivered prices need checking.
+
+#### Historical v1 enclosure screws and inserts — 2026-11-16
 
 Purchasing BOM for one PETG prototype, based on the saved FreeCAD mounting
 geometry. **Not purchased; physical fit and final case-joint compression are
@@ -436,13 +649,13 @@ aluminum/wood version rather than assuming heat-set inserts carry over.
 
 #### Prototype gasket and bottom foam — 2026-11-16
 
-Selected by the user: **one 2 mm PORON sheet for both plate gaskets and bottom
+I selected: **one 2 mm PORON sheet for both plate gaskets and bottom
 liner**, not purchased or physically validated. No separate gasket-strip pack
 is required.
 
 | Use | Buy quantity | Product | Listed size / price | Plan |
 | --- | --- | --- | --- | --- |
-| Plate gaskets and bottom acoustic liner | 1 sheet total | [MaxCustom Case Foam Poron, MC-10197 / MaxGaming 27673](https://www.maxgaming.se/sv/silencing-foam/case-foam-poron-9x13x02cm) | 90 × 130 × 2 mm; 49 SEK | Cut eight provisional 6 × 2.5 mm gasket pads from the offcuts, plus a bottom liner relieved around posts, mounts and service access. |
+| Plate gaskets, case-joint pads and bottom acoustic liner | 1 sheet total | [MaxCustom Case Foam Poron, MC-10197 / MaxGaming 27673](https://www.maxgaming.se/sv/silencing-foam/case-foam-poron-9x13x02cm) | 90 × 130 × 2 mm; 49 SEK | For current v4, cut eight 6 × 2.5 mm plate pads and four 5 × 2.5 mm joint pads, plus a relieved bottom liner. See the consolidated v4 BOM above. |
 
 MaxGaming's Swedish listing shows the sheet in stock. Price excludes delivery
 and is an observation, not a reserved quote. The listing specifies dimensions
@@ -458,10 +671,10 @@ and a [Reddit keyboard build](https://www.reddit.com/r/keyboards/comments/11ig9q
 links HONKID LE-20 foam sold on Amazon. Neither establishes the grade of the
 selected MaxCustom sheet. The manufacturer's [LE-20 safety data sheet](https://www.slimflex.jp/wp-content/uploads/SDSLE-20_Black20200630E1.pdf)
 identifies the Rogers INOAC product line; do not map it to a 4701-series curve
-from the user's generic PORON compression-curve PDF without equivalence data.
+from my generic PORON compression-curve PDF without equivalence data.
 Retain the unknown-grade status until supplier confirmation or sample testing.
 
-Conditional LE-20 sizing reference: the user supplied [Pu Foams' LE-20
+Conditional LE-20 sizing reference: I supplied [Pu Foams' LE-20
 page](https://pu-foams.com/le-20/), listing density 200 kg/m³, 25% compression
 load deflection (CLD) 0.02 MPa and compression set 7.9%, with 2 mm available.
 The [Rogers INOAC electronics catalogue](https://www.slimflex.jp/wp-content/uploads/Electronics_EC.pdf?lang=en)
@@ -509,14 +722,18 @@ therefore leaves 1 mm nominal CAD clearance. Relieve actual solder/wire
 protrusions, especially XIAO battery-contact access, and keep the liner removable
 initially. It is an acoustic experiment, not certified electrical insulation or
 a guaranteed sound reduction. Do not preload the controller, battery or floating
-switch assembly. Separate thin silicone case-joint pads for the double-gasket
-arrangement remain a different, unselected BOM item.
+switch assembly. The v1 case-joint silicone concept was unselected. Current v4 instead uses
+four additional PORON joint pads and four nylon spacing washers, listed in
+the consolidated v4 BOM above.
 
-For personal soldering, buy **one Seeed Studio XIAO nRF52840 Plus, non-Sense**, and **six genuine Kailh MX hot-swap sockets**, CPG151101S11 / compatible genuine -16 variant. A pack of ten sockets provides spares. The battery will plug directly into the planned Molex J2 revision; the user chose to retain direct castellated battery contacts pending fab confirmation, so battery jumper wires are not currently required.
+For personal soldering, buy **one Seeed Studio XIAO nRF52840 Plus, non-Sense**, and **six genuine Kailh MX hot-swap sockets**, CPG151101S11 / compatible genuine -16 variant. A pack of ten sockets provides spares. The battery will plug directly into the implemented Molex J2; I replaced the direct castellated battery contacts with two short insulated wires; add hookup wire to the hand-soldering purchases.
 
-The six mechanical switches and 1u keycaps are push-fit final assembly. The selected EEMB LP401730 battery and 10-conductor 0.5 mm FFC cable are manual installation. Finish the battery lead/polarity checks and choose the FFC length/contact orientation against the finalized connector placement before buying them as a complete assembly set.
+The six mechanical switches and 1u keycaps are push-fit final assembly. The selected EEMB LP401730 battery and 10-conductor 0.5 mm FFC cable are manual installation. My latest estimated FFC length is **40 mm**. I checked fit and contact orientation in another chat; use that verified orientation when selecting the exact purchase SKU. Finish the battery lead/polarity checks before connection.
 
-**Not ready to order PCBs yet.** The FFC conversion is implemented, but final cable/assembly and fabrication review remain pending, and the controller's internal castellations await the user's JLCPCB confirmation. No external support message/upload/order is authorized. Readiness should be reported only after these gates are resolved; no background watcher or reminder was created.
+**Current PCB files are prepared for review.** Both boards now use ordinary
+fabrication features with no carrier castellations. Review the current Gerbers,
+JLC production files and assembly placement before release; no automated upload
+or order is authorized.
 
 ## Completed PCB work
 
@@ -525,7 +742,7 @@ The six mechanical switches and 1u keycaps are push-fit final assembly. The sele
 - Replaced the theoretical external switch connector with the actual JS102011SAQN switch and footprint.
 - Reordered J1 to make routing easier while retaining the reusable interface.
 - Expanded the carrier and added two mounting holes, giving three M2 positions.
-- Added an underside access window and converted battery contacts to internal castellations.
+- Added an underside access window; the historical internal castellations were replaced by bottom wire lands on 2026-11-16.
 - Kept those footprint modifications embedded in U1; archived the former custom Andrei library.
 - Added a provisional antenna copper keepout on both layers and a bottom GND plane.
 - Completed GND, 3V3, BAT_POS and BAT_SWITCHED routing after component moves.
@@ -540,9 +757,12 @@ Latest saved-board verification on 2026-11-14 (JSON report (local report)): **0 
 
 ## Battery contact and antenna constraints
 
-The battery window is part of U1, with two 0.8 mm plated drills on 2 mm centers and 1.4 mm copper pads. Its edge bisects the drills to expose plated half-holes beneath the actual module battery contacts. Solder from the underside after tacking the module's side castellations. See [fabrication notes](../hardware/FABRICATION_NOTES.txt) for coordinates and assembly sequence.
-
-JLCPCB acceptance of this **internal** castellated window is unconfirmed. Public examples establish feasibility, not acceptance of this exact design. In particular, JLCPCB's expanded guide mentions a 3 mm hole-to-corner distance; this window has roughly 1.5 mm to adjacent internal corners. Clarify applicability and fabrication tolerances before ordering. The user will contact support if needed; do not submit a support ticket automatically.
+The battery window and bottom wire lands are embedded in U1. The current
+window is an ordinary unplated rounded cutout; no plated drills intersect it.
+Pad 28 carries BAT_SWITCHED and pad 29 GND. Two short insulated wires connect
+these lands to the actual XIAO underside battery contacts. See the current
+geometry/assembly section and fabrication notes. The earlier internal-half-hole
+fabrication question is historical and no longer applies to this revision.
 
 The antenna keepout is provisional, independent of U1, and must move with any module relocation. It excludes tracks, vias, pads and pours on both copper layers. It does not validate aluminum walls, battery foil or the upper switch PCB. Test range with the actual case; the legacy XIAO model is not evidence of exact Plus antenna clearance.
 
@@ -561,13 +781,13 @@ Absolute personal model paths are a portability issue; consider packaging projec
 
 ## Battery support and connector decision — 2026-11-15
 
-The user chose a bottom controller PCB with an unpopulated area supporting the selected battery, attached with suitable battery-safe adhesive. Size the case bottom from this complete PCB/battery assembly. This supersedes the earlier proposal to cut the controller down to a narrow board with the battery supported directly by the case beside it. Keep a continuous PCB support area beneath the pouch; reserve the provisional 20 × 35 × 6.5 mm battery bay plus lead/service space. Keep components, protruding solder/drill features and screw ends clear of the pouch, allow removal without bending it, and keep the battery away from the antenna. The placement and outline below are now implemented; adhesive, complete vertical stack and case clearances remain to be validated. The support area must not become an RF-shielding extension beneath the antenna.
+I chose a bottom controller PCB with an unpopulated area supporting the selected battery, attached with suitable battery-safe adhesive. Size the case bottom from this complete PCB/battery assembly. This supersedes the earlier proposal to cut the controller down to a narrow board with the battery supported directly by the case beside it. Keep a continuous PCB support area beneath the pouch; reserve the provisional 20 × 35 × 6.5 mm battery bay plus lead/service space. Keep components, protruding solder/drill features and screw ends clear of the pouch, allow removal without bending it, and keep the battery away from the antenna. The placement and outline below are now implemented; adhesive, complete vertical stack and case clearances remain to be validated. The support area must not become an RF-shielding extension beneath the antenna.
 
-Use the battery's existing Molex lead directly by changing J2 to a matching **2-pin, 1.25 mm Molex PicoBlade header**, rather than adapting the battery cable to JST SH. Implemented right-angle SMT header: **Molex 53261-0271 / 532610271**; [Molex confirms 53261 headers mate with the 51021 housing](https://www.molex.com/en-us/products/part-detail/510210200). Its nominal mated height is 3.4 mm. Both PCB and schematic now use the project-local Molex footprint, with numbered nets preserved. Verify factory assembly availability and actual pack polarity before connecting a battery. No extra cable or battery-lead soldering is needed if the supplied plug matches as specified. Both board-to-board J1 FFC connectors remain unchanged.
+Use the battery's existing Molex lead directly with the implemented **2-pin, 1.25 mm Molex PicoBlade header**, rather than adapting the battery cable to JST SH. Implemented right-angle SMT header: **Molex 53261-0271 / 532610271**; [Molex confirms 53261 headers mate with the 51021 housing](https://www.molex.com/en-us/products/part-detail/510210200). Its nominal mated height is 3.4 mm. Both PCB and schematic now use the project-local Molex footprint, with numbered nets preserved. JLC assembly availability was confirmed on 2026-11-16 as C177225; actual pack polarity still needs checking before connection. No extra cable or battery-lead soldering is needed if the supplied plug matches as specified. Both board-to-board J1 FFC connectors remain unchanged.
 
 ## Battery selection and controller compaction — 2026-11-15
 
-**Selected for the prototype BOM and sizing: one protected EEMB LP401730, 3.7 V nominal, 150 mAh typical / 140 mAh minimum.** The user supplied the [Amazon.se four-pack, ASIN B08HH2VLZ7](https://www.amazon.se/dp/B08HH2VLZ7/). It was shown in stock, sold by A2BATT INC and dispatched by Amazon, at 379.99 SEK per four-pack on 2026-11-15. One pack is used per keyboard; the other three are spares. The selected Swedish listing's second gallery image was checked directly: its finished-pack table gives width 17.5 mm, thickness 4.3 mm and length 32.0 mm; the plug is labelled Molex 51021-0200, 1.25 mm pitch. This exact listing is the dimensional source for our pack reference; no equivalence to another Amazon listing is needed. Stock, price and delivery are not reserved.
+**Selected for the prototype BOM and sizing: one protected EEMB LP401730, 3.7 V nominal, 150 mAh typical / 140 mAh minimum.** I supplied the [Amazon.se four-pack, ASIN B08HH2VLZ7](https://www.amazon.se/dp/B08HH2VLZ7/). It was shown in stock, sold by A2BATT INC and dispatched by Amazon, at 379.99 SEK per four-pack on 2026-11-15. One pack is used per keyboard; the other three are spares. The selected Swedish listing's second gallery image was checked directly: its finished-pack table gives width 17.5 mm, thickness 4.3 mm and length 32.0 mm; the plug is labelled Molex 51021-0200, 1.25 mm pitch. This exact listing is the dimensional source for our pack reference; no equivalence to another Amazon listing is needed. Stock, price and delivery are not reserved.
 
 Use **32 × 17.5 × 4.3 mm**, directly supported by the second dimensioned gallery image on the selected Swedish four-pack listing. The current KiCad reference already matches; no geometry change was required after this comparison. Do not infer finished-pack dimensions from `401730`. EEMB's [manufacturer product page](https://www.eemb.com/product-125) lists the bare-cell envelope as 31 × 17.5 × 4.3 mm. The [manufacturer specification, ZJQM-RD-SPC-H0510, 2019-04-23](https://eemb.oss-accelerate.aliyuncs.com/uploads/20230309/202fb8205636483684d73d1caac2e13b.pdf), specifies 150 mA maximum charging current, 4.200 ± 0.020 V charge limit and charging at 0–45 °C. The protected retail pack includes PCM protection and a Molex 51021-02 1.25 mm plug; the plug and loose leads are outside the rectangular body envelope. The Swedish listing's prose has inconsistent translated dimensions/units, but its dimensioned gallery image explicitly gives 32.0 × 17.5 × 4.3 mm. Use that finished-pack size, and measure the delivered pack before freezing the case. The bare cell and finished pack differ by 1 mm in listed length; the exact internal packaging contribution was not independently measured.
 
@@ -575,7 +795,7 @@ Seeed's [current XIAO series documentation](https://wiki.seeedstudio.com/XIAO_BL
 
 ### Battery reference model in KiCad
 
-Added `BT_REF1` to the live controller PCB on 2026-11-15 using project-local `kbd_switchboard:Battery_EEMB_LP401730_Reference`. It has no pads/nets, is board-only and excluded from factory BOM and placement files; the manually installed battery remains in the purchasing BOM. Model: [`EEMB_LP401730_ENVELOPE.step`](../hardware/3dmodels/EEMB_LP401730_ENVELOPE.step), an analytic **17.5 × 32 × 4.3 mm** cuboid, centered XY with bottom Z=0. It appears at the PCB top surface; adhesive thickness must be added when defining final Z. It excludes leads/plug and is a dimensional reference, not supplier CAD. F.Fab shows the body and Dwgs.User shows the **20 × 35 mm** planning reservation; F.SilkS now also contains only a 17.5 × 32 mm battery outline and centered BATTERY label; no battery artwork is on copper.
+Added `BT_REF1` to the live controller PCB on 2026-11-15 using project-local `vibekbd:Battery_EEMB_LP401730_Reference`. It has no pads/nets, is board-only and excluded from factory BOM and placement files; the manually installed battery remains in the purchasing BOM. Model: [`EEMB_LP401730_ENVELOPE.step`](../pcb/models/EEMB_LP401730_ENVELOPE.step), an analytic **17.5 × 32 × 4.3 mm** cuboid, centered XY with bottom Z=0. It appears at the PCB top surface; adhesive thickness must be added when defining final Z. It excludes leads/plug and is a dimensional reference, not supplier CAD. F.Fab shows the body and Dwgs.User shows the **20 × 35 mm** planning reservation; F.SilkS now also contains only a 17.5 × 32 mm battery outline and centered BATTERY label; no battery artwork is on copper.
 
 The reference is now placed on the support area at KiCad **(171.600,84.500) mm**, 0°, front. Its body bounds are X=162.850..180.350 and Y=68.500..100.500 mm; the Dwgs.User reservation is X=161.600..181.600, Y=67.000..102.000 mm. Body margins are **1.25 mm at the right board edge and 1.50 mm at the upper/lower edges**. The battery lies 13.35 mm to the right of the provisional antenna keepout boundary; this is plan-view separation, not an RF guarantee. The model still excludes wires, plug and adhesive. Use a separate connector/lead path in the gap between J2 and the battery, leaving the rear switch and relocated H2 accessible.
 
@@ -607,12 +827,13 @@ These are scenarios, not measured predictions. No LED lighting/display is curren
 - [x] Establish two-board architecture and connector mapping.
 - [x] Place controller components and three mounting holes.
 - [x] Add provisional antenna keepout and internal battery contacts.
-- [x] Route controller after the final user battery-support/Molex placement; configured DRC, unconnected/parity and ERC checks all report zero issues.
+- [x] Route controller after the final battery-support/Molex placement; configured DRC, unconnected/parity and ERC checks all report zero issues.
 - [x] Attach usable component models and document local paths.
 - [ ] Confirm exact protected battery, connector polarity and charging limits.
 - [ ] Model usable case floor, taper, corner radii, screw bosses and full vertical stack.
 - [ ] Validate antenna clearance to all metal, battery and upper PCB.
-- [ ] Resolve internal-castellation fabrication acceptance and corner geometry.
+- [x] Replace internal castellations with ordinary wire lands and an unplated rounded window.
+- [ ] Trial the two battery-wire solder joints, module seating and case/liner clearance.
 - [ ] Select switch, keycap, socket, diode, register package and JLC-stocked ordering codes.
 - [x] Design and route switch PCB, diode matrix and decoupling; add outline/plane and pass configured DRC/ERC.
 - [ ] Verify actual mating cable numbering and assembled connector/case clearances.
@@ -646,7 +867,7 @@ Output selection uses ZMK's default USB preference with Bluetooth fallback; the 
 
 ## CAD handoff: PCB geometry and assembly references
 
-Measured from the saved `hardware/controller.kicad_pcb` and `hardware/switchboard.kicad_pcb` on 2026-11-15; the controller table is updated for the battery-support revision. These are nominal design dimensions, not measured manufactured parts. This revision was applied directly to both open boards through IPC in grouped undo steps, refilled and saved; measurements refer to those saved files. Recheck live/saved state before exporting if an editor contains newer changes. This section supersedes older stroke-inclusive bounding-box dimensions.
+Measured from the saved `pcb/controller/controller.kicad_pcb` and `pcb/switchboard/switchboard.kicad_pcb` on 2026-11-15; the controller table is updated for the battery-support revision. These are nominal design dimensions, not measured manufactured parts. This revision was applied directly to both open boards through IPC in grouped undo steps, refilled and saved; measurements refer to those saved files. Recheck live/saved state before exporting if an editor contains newer changes. This section supersedes older stroke-inclusive bounding-box dimensions.
 
 ### Coordinate convention
 
@@ -683,7 +904,16 @@ H1–H2 center spacing is approximately 33.300 mm. Three holes are retained to b
 
 Rotations are KiCad footprint values, not ready-to-use FreeCAD Euler rotations. Import the populated STEP to preserve model offsets, rotations and bottom-side transforms. USB is on the XIAO module, not a separate PCB connector footprint; locate the USB shell and opening from a verified Plus model/actual module. USB and SW1 are intended to face a common rear plastic panel. Port aperture sizes, module seating/solder height and USB plug overmold clearance are not established by these anchors.
 
-The XIAO battery access window is **5.000 × 3.000 mm**, local X=14.070..19.070, Y=16.272823..19.272823. Its current drawing has square corners; actual milling radius and internal-castellation acceptance remain unconfirmed. Two 0.800 mm plated drills lie on the window's upper edge: local (15.572512,16.272823) BAT_SWITCHED and (17.572512,16.272823) GND, 2.000 mm center pitch, 1.400 mm copper diameter. Keep underside soldering/inspection access; a boss, case floor or battery must not obstruct it. Window/pads are embedded in U1 and must remain registered to the actual Plus underside pads.
+The current XIAO battery access window is **5.000 × 3.872823 mm, R0.5**,
+local X=14.070..19.070, Y=15.400..19.272823 (local datum is the board's
+top-left outline corner). It is an **unplated routed cutout with no intersecting
+drills**. Carrier B.Cu wire lands are local (15.572512,14.000) BAT_SWITCHED
+and (17.572512,14.000) GND, 1.4 × 1.6 mm. Actual module battery contacts
+remain at local (15.572512,16.272823) and (17.572512,16.272823), exposed
+through the window. Preserve underside access for two insulated wires; avoid
+case-floor, liner or boss pressure on wires/joints. The outer board and
+mounting coordinates are unchanged. Refresh an embedded CAD reference if
+this internal feature or wire routing matters to its clearance study.
 
 The provisional antenna copper exclusion is local **X=9.200..25.900, Y=19.800..22.500**, on both copper layers (KiCad X=132.800..149.500, Y=86.800..89.500). This is a 2D electrical keepout, **not a validated 3D RF envelope**. Do not place the battery, metal case, fasteners or upper PCB over it by assumption; establish the full assembly antenna clearance and radio performance before finalizing the enclosure.
 
@@ -721,13 +951,13 @@ Reserve a clear straight insertion path to each connector, room for the latch to
 
 ### Case v2 — Q1-style two-shell layout, 2026-11-16
 
-The existing enclosure is retained as the user's v1 printing candidate at
+The existing enclosure is retained as my v1 printing candidate at
 `case/v1/case-v1.FCStd`; print/assembly validation is still pending. Independent
 v2 work is in `case/v2/case-v2.FCStd`, document label `Case v2`. The current
-saved v1 (including user changes since `e3cab2e`) was copied without modifying
+saved v1 (including my changes since `e3cab2e`) was copied without modifying
 it. All references are embedded; no document links back to v1 were found.
 
-Selected v2 architecture, based on the user's supplied Q1 section/exploded views:
+Selected v2 architecture, based on my supplied Q1 section/exploded views:
 
 - Two machined parts: an integrated Bottom Case (floor, walls, PCB posts,
   lower gasket rim) and a deeper Top Case that captures upper gaskets over
@@ -987,7 +1217,7 @@ other shell at nominal closure; printed insert does not bridge the gap.
 3M's [SJ5302 specification](https://www.3mlietuva.lt/3M/lt_LT/p/d/v000180779/)
 identifies a self-adhesive urethane bumper intended for feet, with high skid
 resistance. Its defined dimensions/material make it a suitable design
-reference; this is not a measured comparison against the user's unspecified
+reference; this is not a measured comparison against my unspecified
 kitchen bumpers. [KåO Sweden](https://www.kao.nu/3m-bumpon-sj5302-79-x-22-mm-144stark/?language=sv)
 is another supplier, listing a 144-piece sheet. Confirm pack quantities,
 shipping and stock before ordering. Buy spare feet/washers for fit checks.
@@ -1046,12 +1276,12 @@ references clear the Top Case with provisional 4 mm travel; the printed
 slider clears its full 2 mm travel. Feet do not obstruct the screw wells.
 The modeled 0.4 mm seam and nominal foam heights still need physical tests.
 
-Ready for the user's assembly-order review, then test printing. Suggested
+Ready for my assembly-order review, then test printing. Suggested
 review sequence is: fit rear insert and button/actuator arrangement; fasten
 insert before controller; fit controller and cable; install lower plate pads,
 corner joint pads and nylon spacers; lower the preassembled floating switch
 plate/PCB and connect it; fit upper pads, close Top Case, tighten underside
-screws gently; apply feet after confirming access/fit. The user must verify
+screws gently; apply feet after confirming access/fit. I need to verify
 cable service space, button engagement, retaining the loose spacers during
 closure and actual fastener fit. No test print, fabrication order or release
 was performed.
@@ -1096,7 +1326,7 @@ are now shown opaque and labelled with the preferred black part.
 
 ### Case v3 — overlapping, concealed joint, 2026-11-16
 
-V2 cleanup: the user requested removal of `V1 construction` from the v2
+V2 cleanup: I requested removal of `V1 construction` from the v2
 FreeCAD file. Its 121 unused objects (old top, frame, floor and owned history/
 origins) had no active dependents and were removed. All five active body
 volumes remained unchanged and their tips recomputed valid. V2 was saved at
@@ -1105,7 +1335,7 @@ volumes remained unchanged and their tips recomputed valid. V2 was saved at
 FreeCAD document were found. V1's separate source file remains untouched.
 The v2 flat isolated joint is retained as its own comparison checkpoint.
 
-V3 explores the user's supplied overlapping-shell concept. The Top Case has
+V3 explores my supplied overlapping-shell concept. The Top Case has
 an outer skirt that passes down around a recessed shoulder on the Bottom
 Case, concealing the internal gasket gap without relying on metal contact.
 The exterior footprint, plate/PCB/port placements, feet-over-screw arrangement,
@@ -1156,15 +1386,14 @@ fixture/tool-holder review. Final finishing, coating allowance and shop
 acceptance remain unverified. No test print or manufacturing release.
 
 Both v2 cleanup and the v3 iteration are saved. Their FreeCAD tabs were
-closed after completing the work, as authorized by the user. The user
-accepted the current v3 geometry as a checkpoint before further exploration
+closed after completing the work, as I requested. I accepted the current v3 geometry as a checkpoint before further exploration
 of the visible lower-edge seam. No additional seam geometry was changed
 for this checkpoint. V1 was moved byte-for-byte from `case/case.FCStd` to
 `case/v1/case-v1.FCStd` so all three versions have separate folders.
 
 #### V3 refinement — recessed visible lower wall
 
-Following the accepted overlapping-joint checkpoint, the user requested a
+Following the accepted overlapping-joint checkpoint, I requested a
 more deliberate overhang so the remaining side-profile gap reads as a
 shadow line. `Recessed lower wall` is a native annular Pocket removing
 **0.8 mm from the lower shell's exterior perimeter** through its full height.
@@ -1210,7 +1439,7 @@ by this refinement; the earlier v3 geometry remains in Git checkpoint 8660aa0.
 
 Independent file: **`case/v4/case-v4.FCStd`**, label `Case v4`, copied from
 the refined v3. The first v4 study tilted the whole case and used an angled
-underside. The user preferred upright outer walls, so that first study is
+underside. I preferred upright outer walls, so that first study is
 superseded (a local safety copy is retained under hardware/backups).
 
 **Current v4 layout:**
@@ -1292,8 +1521,10 @@ local gasket pocket geometry, long rear counterbores, tap entry/runout and
 fixturing still need shop/CAM confirmation. Earlier v2/v3 sampled checks do
 not approve this new geometry. Do not release for machining from this study.
 
-V4 is saved and open for review; v3 geometry remains its checkpoint. No commit,
-physical test print, order or manufacturing release was performed.
+V4 geometry was saved and committed in checkpoint `3298334`; v3 remains its
+preceding design. No physical test print, order or manufacturing release was
+performed. The current consolidated purchasing BOM is in the sourcing section
+above; subsequent BOM documentation cleanup does not change geometry.
 
 ### Importing the electronics into FreeCAD
 
@@ -1304,13 +1535,13 @@ For a reproducible export using the board-local XY origins (run from the reposit
 ```sh
 /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli pcb export step \
   --subst-models --user-origin 123.6x67mm \
-  --output case/reference/controller.step hardware/controller.kicad_pcb
+  --output case/reference/controller.step pcb/controller/controller.kicad_pcb
 /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli pcb export step \
   --subst-models --user-origin 96.915x54.7mm \
-  --output case/reference/switchboard.step hardware/switchboard.kicad_pcb
+  --output case/reference/switchboard.step pcb/switchboard/switchboard.kicad_pcb
 ```
 
-Current CAD references are **`case/reference/controller.step` and `case/reference/switchboard.step`**, refreshed from both current saved boards on 2026-11-15. **STEP only is retained for CAD; the two redundant PCB STL files were removed at the user's request.** The sourced switch STEP/provenance and existing case document/backup were preserved. This folder is ignored by Git because PCB references can be regenerated. Use STEP for FreeCAD modeling, and STL only when a mesh is needed. To regenerate STL, use the same command with `export stl` and a `.stl` output extension. Exported XY bounds match the saved profiles; STEP file structure contains PCB/component solids and the STL files contain nonempty triangle geometry. These checks do not establish complete model dimensions or successful import into the existing FreeCAD document. Save any current editor changes before exporting. Inspect the export log for missing/invalid component models and measure the resulting STEP; a successful command alone does not establish complete components or correct clearances.
+Current CAD references are **`case/reference/controller.step` and `case/reference/switchboard.step`**, refreshed from both current saved boards on 2026-11-15. **STEP only is retained for CAD; the two redundant PCB STL files were removed at my request.** The sourced switch STEP/provenance and existing case document/backup were preserved. This folder is ignored by Git because PCB references can be regenerated. Use STEP for FreeCAD modeling, and STL only when a mesh is needed. To regenerate STL, use the same command with `export stl` and a `.stl` output extension. Exported XY bounds match the saved profiles; STEP file structure contains PCB/component solids and the STL files contain nonempty triangle geometry. These checks do not establish complete model dimensions or successful import into the existing FreeCAD document. Save any current editor changes before exporting. Inspect the export log for missing/invalid component models and measure the resulting STEP; a successful command alone does not establish complete components or correct clearances.
 
 Open the existing `case/v1/case-v1.FCStd` in FreeCAD and use **File → Import** to add each STEP to that document. Preserve the existing case work. Group each PCB and its components together so the complete board can be moved as one reference assembly; keep the case/plate as separate editable CAD geometry. Import the two boards separately and set their assembly placements explicitly; their arbitrary KiCad sheet coordinates do not define their stacked positions. Derive plate centers and mounting bosses from the documented datums or imported geometry, then check component collision, cable service space and floating travel. Re-export/reimport when PCB geometry changes; plain STEP import is a snapshot, not an automatic KiCad link. A dedicated KiCad StepUp integration is optional and is not required for this workflow.
 
@@ -1359,12 +1590,12 @@ Live snapshot taken before the grouped IPC move; GND zones refilled and saved. O
 
 ## Routed final controller placement — 2026-11-15 (current revision)
 
-The user finalized **J1 at (142.200,94.100), 0°**, below the XIAO, and **J2 at (155.200,88.575), 90°**. H1=(126.8,70.4), H2=(158.4,77.5), H3=(126.8,98.8). All other component placements, model transforms, pad sizes/drills, numbered nets, board edges, battery support and antenna rule areas were preserved exactly from that live snapshot. The prior centered-J1 placement is superseded. No component adjustment was needed to route it. The closed FFC body mouth is now 4.118 mm inside the lower edge, with 4.515 mm MP copper clearance; parallel cable-entry orientation is unchanged.
+I finalized **J1 at (142.200,94.100), 0°**, below the XIAO, and **J2 at (155.200,88.575), 90°**. H1=(126.8,70.4), H2=(158.4,77.5), H3=(126.8,98.8). All other component placements, model transforms, pad sizes/drills, numbered nets, board edges, battery support and antenna rule areas were preserved exactly from that live snapshot. The prior centered-J1 placement is superseded. No component adjustment was needed to route it. The closed FFC body mouth is now 4.118 mm inside the lower edge, with 4.515 mm MP copper clearance; parallel cable-entry orientation is unchanged.
 
 Routing is applied live in grouped undo steps: **135 track segments, 20 through vias, 0.7/0.3 mm copper/drill**. BAT_POS and BAT_SWITCHED remain **0.5 mm**, with lengths approximately **18.92 mm** and **29.31 mm**. FFC signals and 3V3 use **0.2 mm**; local module/header GND stitches and the battery-ground bridge use **0.3 mm**, with **0.2 mm** FFC ground escapes. The four row nets fan out onto the bottom layer near J1 to cross the other signal paths without moving footprints. U1 pad 29 connects by a dedicated routed GND bridge to the main ground network. The refilled B.Cu ground has **two fill regions electrically joined by the ground bridge/vias**; there are no unconnected ground items. Original island removal, thermal/clearance settings, antenna exclusion and intentional rule exclusions remain unchanged.
 
 Configured DRC, unconnected and schematic parity (local report): **0 / 0 / 0**. ERC (local report): **0 violations**. Metrics/source hash (local report). Top and bottom 3D views were reviewed; component locations and smooth battery support remain clear in the reference model. Current controller STEP/STL and the CAD coordinate table were refreshed. ERC also exposed a pre-existing redundant 2.54 mm wire stub extending from the BAT_SWITCHED label at SW1 pin 1. The closed schematic was backed up and only that stub removed; before/after exported netlists were identical. Earlier ERC summaries that claimed zero missed this warning; the archived older reports retain it. The current ERC report is clean. No rules were disabled. No switchboard, case document or firmware change was made. This establishes configured electrical/geometry checks, not a fabrication release; the previously listed internal-castellation, replacement-header sourcing, battery polarity/charging, cable/stack and RF validation items remain open.
 
-Battery silkscreen: simplified at the user's request to one 17.5 × 32 mm F.SilkS rectangle (0.15 mm stroke) and centered BATTERY text (1.2 mm high, 0.18 mm stroke). No pictogram or extra specifications. Stored in BT_REF1 and its local footprint; 3D model retained. DRC/unconnected/parity remain zero; no routing, copper or placement changes.
+Battery silkscreen: simplified at my request to one 17.5 × 32 mm F.SilkS rectangle (0.15 mm stroke) and centered BATTERY text (1.2 mm high, 0.18 mm stroke). No pictogram or extra specifications. Stored in BT_REF1 and its local footprint; 3D model retained. DRC/unconnected/parity remain zero; no routing, copper or placement changes.
 
 CAD export cleanup — 2026-11-15: both current populated STEP assemblies refreshed with their documented local origins; nonempty solid BREP structures and internal STEP references checked. Only the redundant controller.stl and switchboard.stl exports were removed. Use STEP for FreeCAD case modeling; regenerate STL on demand. Existing FreeCAD case and sourced switch reference are preserved.

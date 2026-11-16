@@ -2,9 +2,9 @@
 /KiCAD-MCP-Server/
 /freecad-mcp/
 
-# Local snapshots and KiCad automatic backups
-/hardware/backups/
-/hardware/.history/
+# Generated output and local recovery data
+/build/
+/.cache/
 *-backups/
 
 # KiCad local/editor state and recovery files
@@ -19,18 +19,11 @@ _autosave-*
 *.FCBak
 *.FCStd1
 
-# Generated checks, measurements and validation images
-/hardware/drc-report.json
-/docs/validation/
-
 # OS and Python/editor caches
 .DS_Store
 __pycache__/
 *.py[cod]
 .venv/
-
-# Regenerable fabrication review exports; archive releases deliberately
-/hardware/fabrication-review/
 
 # ZMK source dependencies, toolchain workspace and generated firmware
 /firmware/.build/
@@ -38,3 +31,6 @@ __pycache__/
 # Local CAD imports/downloads and regenerated PCB STEP exports.
 # Used reference geometry is embedded in case.FCStd.
 /case/reference/
+
+# Regenerated CNC quotation STEP/PDF packages
+/case/*/quote/
