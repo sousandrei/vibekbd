@@ -123,6 +123,17 @@ controller, switchboard or power button were found. Physical tool access,
 head insertion, print fit and strength remain untested. Screw heads are
 recessed but visible through the side slots.
 
+Internal rounding pass: four native Fillets soften the existing shelves
+and screw supports without moving their datums. Gasket shelves have R2
+wall-root blends and R1.5 projecting corners. Screw supports have R1
+wall-root blends and R0.6 projecting corners; larger combined radii were
+unsuitable for the shallow top protrusion. Gasket seats stay flat and all
+four lower pads retain their full 15 mm² support area. Forced recompute
+leaves a valid single frame solid, with no nominal intersections against
+the boards, plate, bezel, bottom, button or eight gaskets. All four Ø2 mm
+driver and nominal screw-head envelopes still clear. This rounds the
+internal geometry; machining access and setups require further review.
+
 M2×4 remains the upper screw target: Z20.96 seat gives 2.10 mm nominal bezel
 insert engagement and 1.90 mm blind-tip clearance at the 0.40 mm joint gap.
 Bottom and controller M2×4 mounts remain modeled; all eleven screws use the

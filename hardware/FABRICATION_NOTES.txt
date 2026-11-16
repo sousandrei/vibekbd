@@ -480,3 +480,10 @@ Frame valid single solid; no board/plate/bottom/bezel/button intersections.
 Carrier clearance 0.30 mm, eight gasket references intact. No fasteners for
 floating plate or power slider. Physical driver access, print fit, strength
 and assembly remain untested; resolve joint stops/compression before release.
+
+INTERNAL ROUNDING - 2026-11-16
+Native Fillets: gasket shelf roots R2, projecting corners R1.5; screw
+support roots R1, projecting corners R0.6. Flat gasket seat elevations
+and full 15 mm2 lower-pad support retained. Valid frame; no board, plate,
+bezel, bottom, button or gasket overlaps. Four driver/head envelopes clear.
+Cutter access beneath shelves and machining setups still require review.
