@@ -980,7 +980,7 @@ other shell at nominal closure; printed insert does not bridge the gap.
 
 | Item | Quantity per case | Selected specification / source |
 | --- | --- | --- |
-| Rubber-like feet | 4 | [3M Bumpon SJ5302, RS Sweden](https://se.rs-online.com/web/p/anti-halkskydd/1794811), self-adhesive polyurethane, Ø7.94 × about 2.2 mm |
+| Rubber-like feet | 4 | Preferred opaque black [3M Bumpon SJ5402](https://www.3m.com/3M/en_US/p/dc/v000093481/), Ø7.9 × 2.2 mm self-adhesive urethane; clear [SJ5302, RS Sweden](https://se.rs-online.com/web/p/anti-halkskydd/1794811) is size-compatible but will show the screw wells |
 | Joint spacing washers | 4 | [Accu HPW-2.7-5-0.5-N](https://www.accu.co.uk/metric-flat-washers/465915-HPW-2-7-5-0-5-N), nylon 6.6/polyamide, ID2.7 × OD5 × 0.5 mm; order exact thickness, not an unspecified M2 washer |
 | Additional joint foam | 4 pieces | 5 × 2.5 × 2 mm free thickness, cut from the existing [MaxCustom 90 × 130 × 2 mm PORON sheet](https://www.maxgaming.se/sv/silencing-foam/case-foam-poron-9x13x02cm) |
 
@@ -1055,6 +1055,44 @@ screws gently; apply feet after confirming access/fit. The user must verify
 cable service space, button engagement, retaining the loose spacers during
 closure and actual fastener fit. No test print, fabrication order or release
 was performed.
+
+**Step 7 completed — feet cover the main screw wells:**
+
+The four foot recesses are now concentric with the shell screw wells instead
+of separate. Screw, top tap, spacer and foot centres move together to
+**(-6.40,6.40), (63.55,6.40), (-6.40,-44.50), (63.55,-44.50) mm**.
+They were moved slightly inward so the Ø8.4 × 0.3 mm recesses stay within
+the rounded exterior. Bottom cavity corner radius increases from R3 to
+**R4.5**, retaining about 1.14 mm material beside the relocated Ø4 wells.
+The case footprint, port positions, board/plate datums, screw lengths,
+head-seat heights and nominal 0.4 mm isolated joint gap remain unchanged.
+
+The four joint foam pads/pockets shift 0.3 mm toward the centre along X to
+retain spacing from the relocated washer seats: new pad XY origins are
+(-3.2,7), (55.35,7), (-3.2,-47.6), (55.35,-47.6). All four still have full
+12.5 mm² contact at both faces; their dimensions/compression are unchanged.
+Nylon spacers move with the screws. Fit/collision and straight driver checks
+pass, and Ø4 long-tool / Ø1.6 pilot approaches at all relocated mounts clear.
+Both shells remain valid single solids after forced recompute.
+
+Feet use their own pressure-sensitive adhesive; no permanent glue is
+specified. Each foot covers its Ø4 access well, retaining about **36.95 mm²
+of adhesive contact (74.6% of the modeled 49.51 mm² mount face)**. Adhesion,
+bridging the opening, desk grip and reuse need physical testing. Shell
+servicing now requires peeling off the feet; allow replacement feet/spares.
+The existing two additional small underside openings are unchanged: they
+are the through-tapped **rear-insert floor mounts**, at (7.75,2.25) and
+(44,2.25), with nominal M2×4 screw tips flush underneath. They are not
+additional shell-closing screws and remain visible between the feet.
+
+For the cleaner appearance, prefer **opaque black SJ5402** instead of clear
+SJ5302. 3M's [black product](https://www.3m.com/3M/en_US/p/dc/v000093481/)
+and [series dimensions](https://www.3m.com.sg/3M/en_SG/p/d/b5005035203/)
+identify the hemispherical urethane part as Ø7.9 × 2.2 mm. The conservative
+Ø7.94 model envelope and existing recesses fit either nominal size. Sweden
+stock/pack size for the black version has not been confirmed; verify the
+exact colour/SKU before ordering. No purchase was made. The foot references
+are now shown opaque and labelled with the preferred black part.
 
 ### Importing the electronics into FreeCAD
 

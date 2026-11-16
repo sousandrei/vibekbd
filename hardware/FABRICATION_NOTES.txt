@@ -607,3 +607,18 @@ confirm shop process. No complete CAM, holder/fixture or tap-runout proof.
 Valid single bodies, no nominal assembly collisions, full washer/foam seat
 support, cap travel4 and button travel2 reference checks pass. Ready for user
 assembly review then test print; no printing/order/manufacturing release done.
+
+CASE V2 STEP 7 - FEET OVER SCREW WELLS - 2026-11-16
+Foot seats concentric with case screws; new centres(-6.4,6.4),(63.55,6.4),
+(-6.4,-44.5),(63.55,-44.5). Main screw/tap/spacer references moved together.
+Bottom inner radius now4.5 for well-side material; no outer footprint change.
+Joint foam origins shift inward0.3 in X: (-3.2,7),(55.35,7),(-3.2,-47.6),
+(55.35,-47.6). Full foam contact retained. Isolated gap still0.4.
+Foot seats8.4 x0.3, covering4 mm access wells. About36.95 mm2/74.6% adhesive
+contact remains. Self-adhesive feet; remove/replace for servicing. Physical
+adhesion/support untested. Prefer opaque black 3M SJ5402 diameter7.9 height2.2
+rather than transparent SJ5302, same modeled envelope. Black Sweden sourcing
+not yet verified; no order. The TWO extra underside holes are still insert
+floor mounts at(7.75,2.25)/(44,2.25), not main shell screws. Tips nominal flush.
+Valid bodies; no nominal assembly collisions, relocated cutter/driver paths
+clear. No manufacture/test print performed.
