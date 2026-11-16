@@ -416,4 +416,37 @@ intersections; carrier/frame clearance 0.30 mm. Central cable path clear.
 Port front Y2.92564 remains 4.37 mm behind recess floor; check molded housing
 entry and actual mating depth. No actual cable selected/measured; check
 housing clearance and full seating, especially bulky/right-angle plugs.
-XIAO/USB reference is provisional. Slider slot/actuator still pending.
+XIAO/USB reference is provisional.
+
+POWER SLIDER PROTOTYPE - 2026-11-16
+Separate Power Button Body, outside-in insertion; no internal retaining flange.
+Stem 3.5 x 9.25 x 3.5 mm, X31.85..35.35/Y1.25..10.50/Z2.345..5.845.
+Socket 1.6 x 1.6 mm, depth 1.8 mm from Y1.25 toward +Y; nominal actuator
+1.5 mm square, center X33.60/Z4.095. Positive CAD clearance does not guarantee
+grip: test/tune socket fit and retention on actual switch and PETG printer.
+Stem fillets R0.65; exposed tip R0.35. Frame slot 6.1 x 4.1 mm, R0.95,
+center X32.60/Z4.095, cut +Y14 from Y0. Allows nominal 2 mm switch travel.
+Sampled five positions across travel: zero frame overlap, 0.30 mm clearance.
+Button/frame valid single solids, nominal board/case clearances checked.
+Physical retention, assembly, motion and wear remain prototype tests.
+
+REAR COSMETIC SURROUNDS - 2026-11-16
+Button face 10 x 6 mm, R1, Y8.30..10.50; front-edge fillet R0.35.
+Frame channel 12.6 x 6.6 mm, R1.3, centered X32.60/Z4.095, floor Y8.00.
+Face covers inner slot in both switch positions; travel clearance 0.30 mm.
+USB tunnel outer 14.4 x 9.4 R2.7 / inner 12 x 7 R1.5, Y3.22564..7.30.
+Inner surround 0.5 mm deep from Y3.22564, aperture 10 x 5 R1.5, nominal gap
+0.30 mm to USB shell. This aperture adds a cable-seating restriction: test
+actual housing/metal plug in rear-wall coupon. Central 8.5 x 3 mm probe clears.
+Both bodies valid single solids; no nominal board/case intersections.
+
+USB CENTERING / STEPPED ENTRANCE - 2026-11-16 (CURRENT GEOMETRY)
+Actual front rim Z2.976..6.186, center Z4.581; earlier Z4.086 included lower
+mounting geometry and was 0.495 mm low. Front rim is8.94 x 3.21 mm.
+Throat 9.54 x 3.81 R1.6 at Y3.22564 (0.30 mm ahead of rim); masking lip
+0.50 mm deep. Cable passage 12 x 7 R1.5 from Y3.72564 outward. Outer recess
+14 x 9 R2 from Y7.40 outward. All centered X16.5438/Z4.581; user preferred
+stepped appearance over continuous taper, which was removed. Integral tunnel
+outer 14.4 x 9.4 R2.7, Y3.22564..7.30. Upper recess wall about 1.54 mm.
+Valid single frame solid, no nominal reference-part overlaps; button clearance
+0.30 mm retained. Actual metal plug/housing seating still needs fit test.

@@ -22,7 +22,7 @@ The first prototype uses three columns and two rows. Full-size 120-plus-key supp
 | Matrix expansion | 74HC595 serial-output shift registers on the switch PCB; direct MCU inputs for rows; diodes per key |
 | Reset | No additional carrier-board reset button |
 | Power switch | C&K JS102011SAQN latching SPDT slide switch on the controller PCB |
-| User actuator | Plan a nicer external cap/slider guided by the plastic rear panel; detailed mechanism pending |
+| User actuator | Prototype outside-in slider modeled in PETG frame; later plastic rear panel remains planned; printed fit/retention pending |
 | Charging | Use the XIAO charger; power switch must be ON to charge the battery |
 | Assembly | JLCPCB for stocked SMT parts; XIAO and genuine Kailh hot-swap sockets hand-soldered; no home reflow planned |
 | Battery contacts | Internal castellated access window beneath the XIAO; direct solder joints instead of jumper wires, subject to fab and assembly validation |
@@ -65,6 +65,10 @@ The parallel enclosure discussion selected an **aluminum exterior frame, separat
 The active FreeCAD design now uses three separate parts: bezel, tapered frame,
 and bottom plate/carrier. This supersedes the integrated-bowl CAD status above;
 the later aluminum construction remains a separate manufacturing review.
+The obsolete `Old case reference` group, old bowl Body and their 37 associated
+objects were removed at the user's request. No active objects depended on
+them; all five active bodies retain their geometry and eight gasket references
+remain. Older design snapshots are available through Git/local safety backups.
 There are two independent sets of upward-pointing case screws: four through
 the bottom plate into frame inserts, and four recessed in the frame sidewalls
 into bezel inserts. The latter use short screws reached through vertical access
@@ -136,13 +140,12 @@ printable assembly release.
 
 For the PETG prototype, cut directly into the frame; retain a separate plastic
 rear insert as the later aluminum/wood case target. `USB opening sketch` is
-fully constrained on Frame's XZ plane, with editable width 12 mm, height 7 mm,
-corner radius 1.5 mm and center X16.5438 / Z4.086 mm. `USB opening` pockets
-14 mm toward +Y from Y0, through the tapered rear wall. A second fully
-constrained `USB recess sketch` defines a 14 × 9 mm R2 exterior relief;
-`USB exterior recess` cuts outward from Y7.30 mm to Y14 mm. This leaves
-approximately 1.50 mm wall behind the recess near its upper edge and 1.76 mm
-of recess depth at port-center height, measured from the tapered exterior.
+fully constrained on Frame's XZ plane, with editable width 9.54 mm, height
+3.81 mm, corner radius 1.6 mm and center X16.5438 / Z4.581 mm. `USB opening`
+pockets 14 mm toward +Y from Y0. Centering now uses the connector's front rim
+at Z2.976..6.186 mm (3.21 mm high), not its full 4.20 mm shell envelope,
+which included lower mounting geometry and put the earlier center 0.495 mm
+too low. The new throat adds 0.30 mm nominal clearance around the front rim.
 
 The complete controller reference and both post/insert sketches moved +1.65 mm
 in assembly Y; KiCad source files and switchboard/plate placement are unchanged.
@@ -151,13 +154,60 @@ The planned +2 mm shift left only 0.105 mm controller/frame clearance near a
 corner boss; +1.65 mm retains 0.311 mm. Frame/carrier clearance remains 0.30 mm.
 Frame and bottom remain valid single solids; no controller intersections with
 the frame, bottom, plate or switchboard. The central cable path is clear.
-The port shell is approximately 8.94 × 4.20 mm, with its moved front Y2.92564
-about 6.02 mm behind the original exterior at port-center height and 4.37 mm
-behind the recess floor. Molded cable housing entry/seating remains relevant;
+The port shell is approximately 8.94 × 4.20 mm overall, with a front rim
+8.94 × 3.21 mm at Y2.92564. Molded cable housing entry/seating remains relevant;
 no cable is selected or measured, so broad compatibility is a design intent,
 not a universal fit claim. Reference XIAO/USB model accuracy
-and actual cable seating still require prototype checks. Power-slider slot
-and external actuator remain unmodeled.
+and actual cable seating still require prototype checks.
+
+User preferred the stepped appearance after comparing a continuous taper.
+Final geometry retains corrected center X16.5438/Z4.581 throughout: integral
+`USB tunnel`, outer 14.4 × 9.4 mm R2.7, Y3.22564..7.30, with the close-fitting
+9.54 × 3.81 mm R1.6 throat starting 0.30 mm in front of the rim. `USB cable
+passage` pockets a 12 × 7 mm R1.5 opening from Y3.72564 outward to Y14,
+leaving a 0.50 mm inner masking lip. `USB outer recess` pockets a 14 × 9 mm
+R2 opening from Y7.40 to Y14. The continuous-taper trial was removed.
+The slightly adjusted outer recess floor retains about 1.54 mm wall at the
+upper edge after the centering correction. All sketches are fully constrained;
+frame remains a valid single solid with no board/plate/bottom/bezel
+intersections. Button running clearance remains 0.30 mm. Actual cable seating
+still needs a printed-fit test, including the narrower throat and stepped
+housing path. Corrected position and minimal rim clearance are retained.
+
+#### Power slider — 2026-11-16
+
+Separate `Power Button` Body: fully constrained 3.5 × 9.25 mm XY stem sketch,
+X31.85..35.35 / Y1.25..10.50 mm, padded 3.5 mm from Z2.345 to 5.845 mm.
+A fully constrained socket sketch at Y1.25 cuts 1.8 mm toward +Y, centered
+X33.60 / Z4.095 mm. Its 1.6 × 1.6 mm square opening surrounds the nominal
+1.5 × 1.5 mm reference actuator with 0.05 mm clearance per side and 0.30 mm
+nominal axial clearance at the blind end. This is a print-fit starting point;
+grip/retention is not established by positive CAD clearance. The user selected
+outside-in insertion without an internal retaining flange. The socket may need
+fit adjustment after printing. Long stem edges have R0.65 fillets; the exposed
+tip has R0.35 fillets.
+
+`Power slider slot sketch` in Frame is fully constrained: rounded 6.1 × 4.1 mm,
+R0.95, center X32.60 / Z4.095 mm; `Power slider slot` pockets 14 mm toward +Y.
+The switch's [C&K JS-series drawing, page 4](https://www.ckswitches.com/media/1422/js.pdf)
+specifies 2 mm travel for JS102011SAQN. The reference shows the actuator at
+X33.60; the other position is provisionally X31.60. Checked button positions
+at 0, -0.5, -1, -1.5 and -2 mm along X: no frame intersection and 0.30 mm
+running clearance. Button/frame remain valid single solids. No nominal button
+intersection with controller, upper board, plate, bezel or bottom; the faceted
+switch reference also has no intersecting faces with the button socket.
+Actual switch seating, travel direction, print tolerances and outside-in
+assembly/retention need a physical test. This is not a force or wear analysis.
+
+Cosmetic slider update: `Button face` adds a 10 × 6 mm R1 rounded face centered
+at X33.60/Z4.095, padded from Y8.30 to 10.50 mm; exposed perimeter fillet R0.35.
+Frame's `Button channel` is 12.6 × 6.6 mm R1.3, centered X32.60/Z4.095,
+recessed from the outside to Y8.00. Face overlaps the inner slot in both switch
+positions, screening direct views into the case, while leaving 0.30 mm running
+clearance across the sampled full 2 mm travel. This external face still passes
+through its larger channel from outside; no internal retaining flange added.
+All four additional sketches are fully constrained, button/frame valid single
+solids, and the frame remains clear of both boards, plate, bezel and bottom.
 
 - Controller PCB: **58.00 × 35.00 mm**, **R1 mm corners**, nominal **1.6 mm** thick, including the battery support area.
 - Three controller mounting holes: **H1–H3, 2.2 mm holes for M2 screws**. Screw length, head clearance and standoffs are not selected.
