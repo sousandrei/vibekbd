@@ -174,3 +174,19 @@ The root repository tracks `hardware/` and `docs/`. The former inner `kbd/` dire
 The old `hardware/.history/` repository and `hardware/backups/` snapshots were deleted at the user's request after Git initialization. Git tracks the current design and future commits; earlier uncommitted design stages are no longer retained. Future safety snapshots and the separate `KiCAD-MCP-Server/` checkout remain ignored. Do not add them as embedded repositories or submodules. Generated fabrication review exports are ignored and were removed from the working tree; regenerate them for final review and deliberately archive approved manufacturing releases.
 
 After the directory move, both boards passed CLI DRC with zone refill and schematic parity: zero configured violations, unconnected items and parity issues. Reports: controller (local report) and switchboard (local report). All 213 files in the hardware directory were verified byte-for-byte unchanged by the move; the fabrication output hashes matched their manifest at that check, before the generated exports were removed during cleanup.
+
+## Enclosure versions — 2026-11-16
+
+`case/case.FCStd` is the preserved v1 printing candidate. The independent v2
+work document is `case/v2/case-v2.FCStd` (FreeCAD label `Case v2`). It was
+copied from the current saved v1, including embedded references and editable
+history. Work on v2 without saving over v1.
+
+V2's active `Bottom Case Body` is `MachinedBottomBody`; its current tip is
+`FootEdgeBreak`. New `MachinedTopBody` has tip `ShellTapDrills`.
+The printed `RearInsertBody` has tip `InsertFaceEdgeBreak`.
+`Case dimensions` is the independent parameter sheet.
+The previous frame/bottom/top bodies are hidden in `V1 construction` while
+the Q1-inspired two-shell rework proceeds. The existing plate and electronics
+retain their original positions. See DESIGN.md for completed stages and
+remaining work; the active v2 assembly is still intermediate.

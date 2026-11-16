@@ -718,6 +718,344 @@ Both J1 cable exits now face their respective **lower board edges (+Y in KiCad)*
 
 Reserve a clear straight insertion path to each connector, room for the latch to open and a relaxed cable bend throughout the floating plate's travel. The cable may be plugged in before lowering the assembly into the case, but the installed cable must not contact a sharp board/case edge or be pinched by bosses. Closed-height models do not validate finger/tool access or latch opening. No supplier-approved service envelope or bend radius for a selected cable is available yet, so these are unresolved mechanical allowances, not manufactured guarantees.
 
+
+### Case v2 — Q1-style two-shell layout, 2026-11-16
+
+The existing enclosure is retained as the user's v1 printing candidate at
+`case/case.FCStd`; print/assembly validation is still pending. Independent
+v2 work is in `case/v2/case-v2.FCStd`, document label `Case v2`. The current
+saved v1 (including user changes since `e3cab2e`) was copied without modifying
+it. All references are embedded; no document links back to v1 were found.
+
+Selected v2 architecture, based on the user's supplied Q1 section/exploded views:
+
+- Two machined parts: an integrated Bottom Case (floor, walls, PCB posts,
+  lower gasket rim) and a deeper Top Case that captures upper gaskets over
+  four switch-plate tabs. No separate frame/bottom plate in the finished v2.
+- Vertical inner/outer walls for the machining baseline; 7° taper is no
+  longer required. Exterior styling can be revisited after the fit works.
+- Printed rear insert at the existing USB and power-switch locations; the
+  power slider stays a separate printed part. Controller placement is
+  unchanged. A plastic port insert does not guarantee BLE performance.
+- Preserve key pitch, switch holes and current board heights initially.
+  Enlarge the plate tabs outward onto the new rim. Lower gasket contact
+  plane Z18.36, plate Z19.86..21.36, upper gasket top Z22.86. The inherited
+  2 mm free PORON / 1.5 mm installed thickness is still a design assumption.
+- Case-joint silicone pads are a separate interface from the plate gaskets.
+  Their material/seats/compression, shell fastening and closure stops remain
+  to be designed. V1 screw lengths and insert pockets do not approve v2.
+
+**Step 1 completed — integrated bottom bowl:**
+
+A new `Bottom Case` / `Bottom Case Body` has native editable sketches, Pad
+and Pocket features. `Case dimensions` is an independent parameter sheet.
+The old frame, bottom plate and renamed v1 Top Case are retained, hidden,
+in `V1 construction` as source/reference for the staged rework.
+
+| Initial bottom-shell dimension | Value |
+| --- | --- |
+| Exterior footprint | 79.55 × 60.50 mm, unchanged from v1 |
+| Outside plan corner radius | 4 mm |
+| Wall thickness | 5.7 mm, initial gasket-rim allowance |
+| Inside opening | 68.15 × 49.10 mm, R3 corners |
+| Floor bottom / floor top | Z-5.5 / Z-3 mm (2.5 mm floor) |
+| Upper rim / overall height | Z18.36 / 23.86 mm |
+| Controller posts | Ø6.5 × 3 mm, tops at Z0 |
+| Controller post centres | (3.2,-1.75), (34.8,-8.85), (3.2,-30.15) mm |
+| Controller screw pilot pockets | Ø1.6 × 4 mm, entered from Z0 |
+| Rear insert through-opening | 33 × 10 mm, R2.5, X8.5..41.5, Z-0.5..9.5 |
+
+The pilot pockets represent provisional M2×0.4 tapped metal mounts, replacing
+v1's heat-set pockets in this new body. Threads, tap allowance/tool process
+and final mounting hardware still require manufacturing review. The rear
+opening is the initial envelope for the printed insert, not its finished
+retention seat; it cuts through the rear wall from Y4.5 outwards.
+
+All five new sketches are fully constrained. Forced recompute leaves the
+new bottom body valid with one solid. No nominal intersections with the
+controller, switchboard, existing plate or printed button were found. The
+bottom bowl is an intermediate assembly rather than a completed gasket mount.
+
+**Step 2 completed — plate tabs and rim gaskets:**
+
+The four existing 6 mm-wide plate tabs now reach 8.75 mm beyond the board
+edge instead of 4 mm. Existing fully constrained sketches and native patterns
+were edited; no duplicate plate or detached tabs were introduced. End-tab
+pattern length is 46.85 mm; side-tab pattern length is 65.90 mm. Plate bounds
+are X-8.75..65.90, Y-46.85..8.75, Z19.86..21.36. Key pitch, switch holes,
+plate thickness, electronics and button placements are unchanged.
+
+All eight gasket references remain 6 × 2.5 mm, with 2 mm free thickness /
+1.5 mm installed height. Paired gasket footprint positions are:
+
+| Pair | XY lower-left | Footprint |
+| --- | --- | --- |
+| Top | (25.575, 6.00) | 6 × 2.5 mm |
+| Bottom | (25.575, -46.60) | 6 × 2.5 mm |
+| Left | (-8.50, -22.05) | 2.5 × 6 mm |
+| Right | (63.15, -22.05) | 2.5 × 6 mm |
+
+Lower pads remain Z18.36..19.86, upper pads Z21.36..22.86. Each lower pad
+has its full 15 mm² support on the solid bottom rim; all eight have their
+full footprint covered by the plate. Lower pads are 0.5 mm outboard of the
+cavity boundary and 0.25 mm inboard of the tab outer ends. These are CAD
+clearances, not gasket retention seats or physical compression validation.
+The independent `Case dimensions` sheet controls TabReach and
+GasketInnerOffset; pad positions and tab patterns use expressions.
+
+After forced recompute, plate is valid with one solid and both tab sketches
+remain fully constrained. No plate/board/button/bowl collisions or gasket
+solid overlaps were found at this stage.
+
+**Step 3 completed — gasket seats, Top Case and hard closure:**
+
+Four shallow lower seats and four matching upper seats are native multi-loop
+Pockets with fully constrained sketches. Seat depth is 0.3 mm. Their plan
+profiles are 6.8 × 3.6 mm (or rotated), with R1 corners; clearance around the
+6 × 2.5 mm foam is 0.4 mm at the ends/outside and 0.7 mm on the cavity side.
+Lower seats deliberately open 0.2 mm into the cavity rather than leaving a
+thin inner retaining lip. These shallow seats require a small finishing tool
+for their R1 corners; the main cavity retains R3 corners for larger tools.
+Seat locations follow the gasket placement expressions.
+
+The bottom rim is raised from Z18.36 to **Z18.66**, with pockets down to the
+unchanged lower gasket contact plane **Z18.36**. `Case dimensions` links rim
+height to pocket depth. Plate and all eight gasket placements are unchanged.
+The lower pads remain fully supported (15 mm² each), with no foam/shell overlap.
+
+The new native `Top Case` / `Top Case Body` (`MachinedTopBody`) spans
+Z18.66..27.86, keeping the 79.55 × 60.50 R4 footprint. Its underside cavity
+is 75.25 × 56.20 R3, X-9.05..66.20, Y-47.15..9.05, roof at **Z22.56**.
+This gives 0.3 mm minimum plate/tab clearance; the plate is not tightly
+captured in a rigid groove. The key opening is 58.15 × 39.10 with **R2.5
+internal corners**, replacing v1's sharp opening. Upper gasket pockets cut
+upward from Z22.56 to the unchanged upper contact plane **Z22.86**.
+All four upper pads retain their full 15 mm² top-shell seat contact.
+
+The continuous outer skirt foot contacts the bottom rim at **Z18.66** as
+an integral hard closure stop. Its approximately 577.72 mm² bearing footprint
+is fully supported. At nominal closure, contact planes remain 4.5 mm apart:
+1.5 mm plate + two 1.5 mm installed gaskets, preserving the provisional 25%
+compression of each 2 mm free pad. No separate stop pillars were introduced.
+This baseline has direct metal contact; secondary silicone case-joint pads
+from the Q1 reference remain unimplemented and would need dedicated reliefs
+while preserving controlled stop heights.
+
+Both new shell tips recompute valid with one solid, with zero mutual volume
+intersection at the contacting seam. No shell overlap with the plate, boards,
+printed button or gaskets was found. All six switch references clear the Top
+Case; all six keycap references clear at rest and with a provisional 4 mm
+downward translation (smallest rest clearance about 0.355 mm). These checks
+use reference models, not purchased hardware or verified gasket motion.
+
+**Step 4 completed — printed rear insert and exposed edge breaks:**
+
+`Rear Insert` / `Rear Insert Body` is a native editable printed part, coloured
+darker than the machined shells. The metal rear opening was enlarged only in
+height to **33 × 12 mm R2.5**, X8.5..41.5, Z-1.5..10.5; USB, controller and
+button placements remain unchanged. This gives adequate modeled plastic
+around the cable entrance rather than leaving a thin upper strip.
+
+The panel is 32.6 × 11.6 mm R2.3, X8.7..41.3, Z-1.3..10.3, Y5.5..11.2:
+nominal 0.2 mm per-side clearance in the metal opening and a flush outer face.
+Its inside flange is 43 × 14 mm R3.5, X3.5..46.5, Z-2.5..11.5, Y3.5..5.5.
+A printed USB guide extends inward to Y3.22564, 0.3 mm beyond the current
+connector front. Port details retain the established positions and stepped
+entrance: 9.54 × 3.81 R1.6 throat, 12 × 7 R1.5 passage, 14 × 9 R2 outer
+entrance, centered X16.5438/Z4.581. Actual cable seating remains unverified.
+The separate printed button is unchanged; the insert now contains its
+6.1 × 4.1 R0.95 slider slot and 12.6 × 6.6 R1.3 outer guide.
+
+Two provisional inside-access M2×4 screws retain the flange, axes X6 and
+X44, Z4.5, pointing +Y. Flange holes are Ø2.4 through 2 mm; metal pilot
+pockets are Ø1.6 × 3.5 from Y5.5, intended for M2×0.4 tapped holes. Nominal
+engagement is 2 mm. Install the insert before the controller; head reference
+envelopes clear the current controller. Physical tap process, printed flange
+strength, driver access during assembly and fastener choice remain to test.
+These are two additional v2 screws, separate from the three controller
+mounts; the main shell screws are not yet designed. No orders were placed.
+
+Native Chamfers break the main exposed edges while retaining a crisp form:
+0.3 mm around the Top Case's top outer/key-opening edges and Bottom Case's
+underside; 0.15 mm on both outer seam edges; 0.2 mm on the metal rear opening;
+0.25 mm on the insert's front perimeter and port lips. The hard-stop contact
+plane is unchanged. Exact planar bearing area after seam chamfers is
+536.80 mm², fully supported by the bottom rim. Contact planes and intended
+gasket compression remain unchanged. These are modeled edge breaks, not a
+blanket safety certification; other manufactured edges need normal deburring.
+
+All three current shell/insert tips recompute valid as one solid each. Insert
+has no volume overlap with either shell, plate or boards. Button was checked
+at five positions over its 2 mm travel: zero insert/case overlap, 0.30 mm
+minimum guide clearance. No gasket/shell overlaps were introduced. Nine
+insert sketches are fully constrained. No improved BLE performance is claimed
+from this insert alone; electronics/antenna position remains unchanged.
+
+**Step 5 completed — four underside shell screws:**
+
+Four M2×6 button-head references are in `Reference Parts → Fasteners`.
+Axes are (-7.50,7.50), (64.65,7.50), (-7.50,-45.60), (64.65,-45.60) mm,
+pointing vertically upward. The Top Case cavity corner radius is enlarged
+from R3 to **R10**, retaining more metal at the corners for tapped mounts
+without isolated bosses. Main cavity extents and plate/gasket datums remain
+unchanged. Plate, board, cap and gasket collision checks still pass.
+
+Bottom Case has four Ø2.4 clearance holes and **Ø4 × 21.16 mm** underside
+head-access wells, with flat seats at **Z15.66** and 3 mm of head-bearing
+material below the joint at Z18.66. Well mouths have 0.2 mm chamfers. Top
+Case has four **Ø1.6 × 5 mm** blind pilot pockets entered upward at the joint,
+intended for tapped M2×0.4 threads. Thread geometry is not modeled. M2×6
+shafts end at Z21.66: nominal 3 mm engagement and 2 mm space to the pilot
+bottom at Z23.66, leaving 4.2 mm material to the case top. Tap process and
+full usable thread depth still need shop confirmation.
+
+Head reference envelope is Ø3.5 × 1.3 mm, Z14.36..15.66. Source specification:
+[Accu SHB-M2-6-A2](https://www.accu.co.uk/torx-button-screws/596260-SHB-M2-6-A2)
+(M2×0.4, 6 mm under-head length, T6). Its specified minimum drive depth is
+0.8 mm. CAD screws are simplified unthreaded references with a circular
+socket placeholder, not exact manufacturer Torx geometry. No availability
+or purchase commitment is implied.
+
+All four heads and shaft portions below the joint clear the Bottom Case.
+A straight Ø3 mm driver-shaft envelope clears each well up to the head
+underside. The head is about 19.86 mm above the underside surface, so allow
+at least approximately **21 mm of slim driver reach**, including drive
+engagement, before a larger bit shoulder/holder. A physical driver is not
+selected/verified. Deep well drilling, flat seating and tool reach require
+manufacturing review; this does not prove a complete CNC toolpath.
+
+Three new hole sketches are fully constrained; both shells remain valid
+single solids after forced recompute. Shells do not intersect the plate,
+boards, button, insert or gaskets. All four screw references clear these
+components. Six keycaps clear the Top Case at rest and at provisional 4 mm
+travel. Gasket planes and hard-stop height remain unchanged. The usable
+joint bearing area excludes the intentional screw clearance openings.
+
+V2 provisional fastener summary (separate from the v1 heat-set BOM):
+
+| Use | Quantity | Screw | Metal attachment |
+| --- | --- | --- | --- |
+| Controller posts | 3 | M2×4 button head | M2 tapped posts |
+| Rear insert flange | 2 | M2×4 button head | M2 tapped rear wall |
+| Main shell | 4 | M2×6 button head, T6 reference | M2 tapped Top Case corners |
+
+Nine screws total, no heat-set inserts in the machined shells. Existing v1
+purchase quantities do not automatically describe v2. Physical fit, tapping,
+fastener engagement/clamping and torque remain unvalidated.
+
+**Step 6 completed — case-joint isolation, feet and CNC-axis review:**
+
+This stage supersedes the direct-metal closure and horizontal insert mounts
+in the earlier steps. Top Case now starts at Z19.06, leaving a **0.40 mm
+metal-to-metal gap** above the Bottom Case rim at Z18.66. Top and bottom
+plate-gasket contact planes remain Z22.86 and Z18.36; the plate, keycaps,
+boards, USB and power switch were not moved. Top cavity radius is now R20
+so the joint pads/spacers have accessible, solid corner backing.
+
+Four **nylon spacing washers, OD5 × ID2.7 × 0.5 mm**, are centered on the
+shell screw axes. They sit in Ø5.4 × 0.1 mm locating pockets, bottom Z18.56,
+top Z19.06. Each washer has its full 13.91 mm² annular area supported by both
+shells. They form nonmetallic compression stops; measure delivered thickness
+before metal machining. They are not spring elements, and screw preload and
+nylon creep still need a physical check. Screws remain a mechanical path
+between the halves; this is not complete vibration isolation.
+
+Four additional **5 × 2.5 mm PORON pads**, cut from the existing selected
+2 mm sheet, provide the soft case-joint interface. Their lower-left XY
+positions are (-3.5,7), (55.65,7), (-3.5,-47.6), (55.65,-47.6). Each is in
+a 5.8 × 3.3 R1 pocket 1.1 mm deep: seat floor Z17.56, installed top Z19.06.
+Installed thickness is 1.5 mm (provisional 25% compression); all four have
+full 12.5 mm² contact against both halves. The existing eight plate pads
+are unchanged. This uses PORON rather than adding a separate silicone sheet.
+Actual sheet grade and compression-force curve remain unconfirmed; do not
+interpret the CAD percentage as an acoustically/mechanically validated value.
+
+The 0.4 mm joint gap reduces main M2×6 screw engagement from 3.0 to **2.6 mm**.
+Pilot pockets now end at Z24.06 (2.4 mm beyond nominal screw tips), leaving
+3.8 mm above the drilling end. Head wells and straight driver approaches
+remain unchanged and clear. No part of the metal shell faces contacts the
+other shell at nominal closure; printed insert does not bridge the gap.
+
+**Feet and added purchasing BOM** (nothing ordered):
+
+| Item | Quantity per case | Selected specification / source |
+| --- | --- | --- |
+| Rubber-like feet | 4 | [3M Bumpon SJ5302, RS Sweden](https://se.rs-online.com/web/p/anti-halkskydd/1794811), self-adhesive polyurethane, Ø7.94 × about 2.2 mm |
+| Joint spacing washers | 4 | [Accu HPW-2.7-5-0.5-N](https://www.accu.co.uk/metric-flat-washers/465915-HPW-2-7-5-0-5-N), nylon 6.6/polyamide, ID2.7 × OD5 × 0.5 mm; order exact thickness, not an unspecified M2 washer |
+| Additional joint foam | 4 pieces | 5 × 2.5 × 2 mm free thickness, cut from the existing [MaxCustom 90 × 130 × 2 mm PORON sheet](https://www.maxgaming.se/sv/silencing-foam/case-foam-poron-9x13x02cm) |
+
+3M's [SJ5302 specification](https://www.3mlietuva.lt/3M/lt_LT/p/d/v000180779/)
+identifies a self-adhesive urethane bumper intended for feet, with high skid
+resistance. Its defined dimensions/material make it a suitable design
+reference; this is not a measured comparison against the user's unspecified
+kitchen bumpers. [KåO Sweden](https://www.kao.nu/3m-bumpon-sj5302-79-x-22-mm-144stark/?language=sv)
+is another supplier, listing a 144-piece sheet. Confirm pack quantities,
+shipping and stock before ordering. Buy spare feet/washers for fit checks.
+No additional PORON sheet is required by the small pad cutting area alone;
+allow for the bottom liner and cutting waste when laying out the sheet.
+
+Four Ø8.4 × 0.3 mm foot recesses are centered at (0,0), (57.15,0),
+(0,-38.1), (57.15,-38.1). Seats are Z-5.20; the simplified dome references
+extend to Z-7.40, about 1.9 mm below the shell. They clear all screw wells.
+Foot recess and new floor-hole mouths have 0.1 mm edge breaks. Dome references
+are envelopes, not exact supplier CAD or adhesive performance validation.
+
+**Insert mounting corrected for CNC access:** the former blind horizontal
+holes in the inside rear wall were removed. The printed insert now has two
+floor feet, 1.5 mm thick, with upward-open Ø4 driver clearances and Ø2.4
+mounting holes. Two M2×4 screws point down at **(7.75,2.25)** and **(44,2.25)**,
+into Ø1.6 through pilots in the 2.5 mm metal floor (tap M2×0.4). Seat Z-1.5,
+nominal screw tips Z-5.5, flush with the underside; check actual screw/printed
+foot thickness so tips do not protrude. The left foot is shaped clear of the
+nearby PCB post. Head and straight Ø3 mm driver envelopes clear the insert
+and shell. Install/tighten these screws before the controller, because the
+board will occupy the driver's later path. The fastener BOM remains nine
+screws: controller 3 × M2×4, insert 2 × M2×4, main shell 4 × M2×6.
+
+**Current CNC-axis screening:** 47 representative cylindrical tool-plus-shank
+approaches were checked against the individual final metal shells; all were
+clear within the modeled geometry. Components are absent during machining.
+
+| Operation | Access | Probe / reach assumption |
+| --- | --- | --- |
+| Bottom cavity floor and perimeter samples | Above, +Z tool body | Ø4 cutter, 25 mm cutting/neck length, Ø6 shank |
+| Top cavity roof/perimeter samples | Underside, -Z tool body | Ø4 cutter, 8 mm cutting length, Ø6 shank |
+| Plate-gasket seats, upper/lower | Open face of each half | Ø1.5 finishing tool for R1 corners; 2–3 mm cutting length, Ø3 shank |
+| Joint foam seats | Above | Ø1.5 tool, 2 mm cutting length, Ø3 shank |
+| Washer seats | Above | Ø4 tool, 3 mm cutting length, Ø6 shank |
+| Deep screw wells | Underneath | Ø4 tool, 24 mm working length, Ø6 shank outside the shell |
+| Top screw pilots | Underside | Ø1.6 drill, 6 mm cutting length, Ø3 shank |
+| Rear insert window, centre and corner samples | Outside rear, +Y tool body | Ø4 cutter, 8 mm cutting length, Ø6 shank |
+| Foot recesses | Underneath | Ø4 cutter, 2 mm cutting length, Ø6 shank |
+| Controller pilots / insert floor pilots | Above | Ø1.6 drill, 4–5 mm cutting length, Ø3 shank |
+
+No v1-style hidden gasket shelves remain. The rear-window operation is a
+separate side setup; the bottom requires access from both open top and
+underside. Horizontal blind insert mounting was the discovered obstruction
+and was redesigned rather than treated as cleared. These are sampled
+approach checks, not complete surface coverage, CAM simulation, holder/
+fixture design, tap runout verification, deflection analysis or shop approval.
+In particular, Ø4 wells are 21.16 mm deep: predrilling and flat-seat finishing
+need suitable reach/tooling confirmed by the machinist.
+
+After forced recompute, bottom, top, insert, plate and button tips are valid
+single solids. No shell/board/plate/insert/button intersections were found.
+Both shells remain clear of all eight plate gaskets, the four joint pads
+and spacers; spacer and foam contact areas are fully supported. Six cap
+references clear the Top Case with provisional 4 mm travel; the printed
+slider clears its full 2 mm travel. Feet do not obstruct the screw wells.
+The modeled 0.4 mm seam and nominal foam heights still need physical tests.
+
+Ready for the user's assembly-order review, then test printing. Suggested
+review sequence is: fit rear insert and button/actuator arrangement; fasten
+insert before controller; fit controller and cable; install lower plate pads,
+corner joint pads and nylon spacers; lower the preassembled floating switch
+plate/PCB and connect it; fit upper pads, close Top Case, tighten underside
+screws gently; apply feet after confirming access/fit. The user must verify
+cable service space, button engagement, retaining the loose spacers during
+closure and actual fastener fit. No test print, fabrication order or release
+was performed.
+
 ### Importing the electronics into FreeCAD
 
 Use **STEP** for the electronics reference solids. In each KiCad PCB editor choose **File → Export → STEP / GLB / BREP / …**, select STEP, and include board body and components. Substitute matching STEP models for standard WRL references where available. Tracks, copper pours and silkscreen are unnecessary for a first mechanical reference and add complexity. Use a deliberate origin and verify the result against the outline and mounting-hole coordinates above.
