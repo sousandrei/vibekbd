@@ -14,6 +14,9 @@ Status as of 2026-11-15: the controller has a **58 × 35 mm battery-support outl
 - [Fabrication and assembly notes](hardware/FABRICATION_NOTES.txt)
 - [KiCad project](hardware/controller.kicad_pro), [schematic](hardware/controller.kicad_sch), [controller PCB](hardware/controller.kicad_pcb)
 - [Switch-board project](hardware/switchboard.kicad_pro), [schematic](hardware/switchboard.kicad_sch), [PCB](hardware/switchboard.kicad_pcb) — outlined and electrically checked; assembly validation pending
+- [Case v1](case/v1/case-v1.FCStd): preserved printing candidate.
+- [Case v2](case/v2/case-v2.FCStd): machined shells with a flat isolated joint.
+- [Case v3](case/v3/case-v3.FCStd): overlapping skirt concealing the internal gasket joint.
 - `KiCAD-MCP-Server/`: local tooling checkout, separate from the keyboard design.
 
 ## Current priorities

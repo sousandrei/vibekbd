@@ -72,7 +72,7 @@ in DESIGN.md and FABRICATION_NOTES.txt rather than versioning generated reports.
 Version the editable KiCad/FreeCAD files and models actually referenced by them.
 Downloaded CAD originals and regenerated PCB STEP exports stay local under
 the ignored `case/reference/` directory; imported reference shapes are embedded
-in `case/case.FCStd`.
+in `case/v1/case-v1.FCStd`.
 
 CLI SVG exports and 3D renders can check the layout without UI control. Export/render temporary candidates separately. Keep the user's `.kicad_pcb` as the final saved board, not a plot or model preview file.
 
@@ -107,7 +107,7 @@ Do not propagate board-specific pad/window changes back to global libraries. If 
 
 ## FreeCAD key assembly preview — 2026-11-15
 
-The live `case/case.FCStd` includes six switch references and six uniform
+The live `case/v1/case-v1.FCStd` includes six switch references and six uniform
 DSA 1u keycap references under `Reference Parts` → `Switches` and `Keycaps`.
 The editable enclosure has separate `Switch Plate`, `Bezel`, `Frame`, and
 `Bottom Plate` parts; its current dimensions and checks are in
@@ -117,7 +117,7 @@ unvalidated. The steps below describe populating the assembly references.
 
 Keycap source: [anhthang/dsa-keycap](https://github.com/anhthang/dsa-keycap),
 commit `efc08d0a025057ede925347e8b07d85971778f2b`, file `DSA 1u.step`.
-The keycap geometry is embedded in `case/case.FCStd`; its attribution is retained
+The keycap geometry is embedded in `case/v1/case-v1.FCStd`; its attribution is retained
 in `case/LICENSES.txt`. Downloaded STEP originals and source metadata under
 `case/reference/keycaps/` are local, ignored files used only for re-importing.
 It is a community reference model, not a dimensional guarantee for a purchased cap.
@@ -177,7 +177,7 @@ After the directory move, both boards passed CLI DRC with zone refill and schema
 
 ## Enclosure versions — 2026-11-16
 
-`case/case.FCStd` is the preserved v1 printing candidate. The independent v2
+`case/v1/case-v1.FCStd` is the preserved v1 printing candidate. The independent v2
 work document is `case/v2/case-v2.FCStd` (FreeCAD label `Case v2`). It was
 copied from the current saved v1, including embedded references and editable
 history. Work on v2 without saving over v1.
@@ -186,7 +186,17 @@ V2's active `Bottom Case Body` is `MachinedBottomBody`; its current tip is
 `FootEdgeBreak`. New `MachinedTopBody` has tip `ShellTapDrills`.
 The printed `RearInsertBody` has tip `InsertFaceEdgeBreak`.
 `Case dimensions` is the independent parameter sheet.
-The previous frame/bottom/top bodies are hidden in `V1 construction` while
-the Q1-inspired two-shell rework proceeds. The existing plate and electronics
-retain their original positions. See DESIGN.md for completed stages and
-remaining work; the active v2 assembly is still intermediate.
+The obsolete `V1 construction` group and its 121 unused objects have been
+removed from v2; active geometry is unchanged by that cleanup. The existing
+plate and electronics retain their positions.
+
+`case/v3/case-v3.FCStd` is the independent overlapping-joint iteration,
+document label `Case v3`, copied from cleaned v2. Its bottom tip is
+`ShoulderEdgeBreak`, top tip `SkirtEdgeBreak`. New shoulder/skirt dimensions
+are in `Case dimensions`. There are no external document links. Keep v2 as
+the flat-joint checkpoint; do not save v3 over v2 or v1. See DESIGN.md for
+current clearances, completed stages and remaining validation.
+
+V1 was moved byte-for-byte from the former `case/case.FCStd` location to
+`case/v1/case-v1.FCStd`; all three enclosure versions now have their own
+folders. The shared `case/LICENSES.txt` still covers embedded reference models.

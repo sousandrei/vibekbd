@@ -506,7 +506,7 @@ solid, no reference-part overlaps, bottom clearance retained at 0.30 mm.
 Aesthetic change only; shelf machining access remains unresolved.
 
 CASE V2 PREPARATION - 2026-11-16
-V1 case/case.FCStd preserved as user printing candidate; not print-validated.
+V1 case/v1/case-v1.FCStd preserved as user printing candidate; not print-validated.
 Independent editable copy: case/v2/case-v2.FCStd. Bezel renamed Top Case;
 bottom plate renamed Bottom Case. Frame retained as source for redistribution.
 Geometry remains v1 at this preparation stage. Planned two-shell split places
@@ -622,3 +622,20 @@ not yet verified; no order. The TWO extra underside holes are still insert
 floor mounts at(7.75,2.25)/(44,2.25), not main shell screws. Tips nominal flush.
 Valid bodies; no nominal assembly collisions, relocated cutter/driver paths
 clear. No manufacture/test print performed.
+
+CASE V2 CLEANUP / V3 OVERLAPPING JOINT - 2026-11-16
+Removed121 unused V1 construction objects from v2 after checking dependencies;
+active body volumes unchanged. Saved v2. Independent copy case/v3/case-v3.FCStd
+now explores overlapping skirt over a recessed bottom shoulder.
+Top skirt1.2 thick, extends from19.06 to16.16; overlap2.5 below rim18.66.
+Bottom shoulder set back1.5, ledge15.96, radial clearance0.3, axial lip
+clearance0.2. Shoulder corners R2.5, skirt insideR2.8; outerR4 retained.
+Shoulder edge breaks0.1, skirt lower edges0.15; obsolete top seam chamfer
+removed. Internal case gap remains0.4, plate stack and ports unchanged.
+Exterior retains a fine lower-lip seam; not zero-clearance/seamless.
+Native sketches fully constrained; five valid single bodies, shell overlap0,
+minimum metal separation0.2. All reference components/gaskets clear; secondary
+foam contact12.5 mm2 per face; cap travel4 reference check passes; drivers
+clear. Sample shoulder/top-cavity cutter approaches clear. No complete CAM,
+fixture/holder or coating-tolerance proof. Test1.2 skirt and clearances before
+manufacturing. V1 separate file untouched; no test print/order/release.

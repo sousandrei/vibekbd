@@ -722,7 +722,7 @@ Reserve a clear straight insertion path to each connector, room for the latch to
 ### Case v2 — Q1-style two-shell layout, 2026-11-16
 
 The existing enclosure is retained as the user's v1 printing candidate at
-`case/case.FCStd`; print/assembly validation is still pending. Independent
+`case/v1/case-v1.FCStd`; print/assembly validation is still pending. Independent
 v2 work is in `case/v2/case-v2.FCStd`, document label `Case v2`. The current
 saved v1 (including user changes since `e3cab2e`) was copied without modifying
 it. All references are embedded; no document links back to v1 were found.
@@ -1094,6 +1094,74 @@ stock/pack size for the black version has not been confirmed; verify the
 exact colour/SKU before ordering. No purchase was made. The foot references
 are now shown opaque and labelled with the preferred black part.
 
+### Case v3 — overlapping, concealed joint, 2026-11-16
+
+V2 cleanup: the user requested removal of `V1 construction` from the v2
+FreeCAD file. Its 121 unused objects (old top, frame, floor and owned history/
+origins) had no active dependents and were removed. All five active body
+volumes remained unchanged and their tips recomputed valid. V2 was saved at
+`case/v2/case-v2.FCStd`, then independently copied to
+**`case/v3/case-v3.FCStd`**, document label `Case v3`. No links back to another
+FreeCAD document were found. V1's separate source file remains untouched.
+The v2 flat isolated joint is retained as its own comparison checkpoint.
+
+V3 explores the user's supplied overlapping-shell concept. The Top Case has
+an outer skirt that passes down around a recessed shoulder on the Bottom
+Case, concealing the internal gasket gap without relying on metal contact.
+The exterior footprint, plate/PCB/port placements, feet-over-screw arrangement,
+fasteners and gasket compression are inherited from the final v2 checkpoint.
+
+| Joint feature | V3 initial dimension |
+| --- | --- |
+| Internal case-joint gap | 0.40 mm, Z18.66..19.06, unchanged |
+| Top skirt overlap below the lower rim | 2.50 mm |
+| Skirt thickness | 1.20 mm |
+| Side clearance between skirt and shoulder | 0.30 mm per side |
+| Top skirt lower end | Z16.16 |
+| Bottom shoulder ledge | Z15.96 |
+| Lower-lip axial clearance | 0.20 mm |
+| Bottom shoulder setback | 1.50 mm = skirt thickness + side clearance |
+| Shoulder plan profile | 76.55 × 57.50 R2.5, X-9.70..66.85, Y-47.80..9.70 |
+| Skirt inner profile | 77.15 × 58.10 R2.8, X-10.00..67.15, Y-48.10..10.00 |
+
+Native `Recessed joint shoulder` Pocket removes the exterior top band down
+2.7 mm from the lower rim. Native `Overlapping skirt` Pad extends the top
+shell down by 2.9 mm from its original lower face. Both sketches have two
+fully constrained rounded loops, with dimensions linked to `Case dimensions`.
+`Shoulder edge breaks` uses 0.1 mm and `Skirt edge breaks` 0.15 mm. The old
+Top Case seam chamfer was removed so it does not leave a second groove at
+the now-hidden internal joint.
+
+This hides the wide gasket joint; it does **not** make a zero-clearance,
+seamless housing. A fine separation/shadow line remains at the skirt's lower
+edge, including the edge breaks. Only the Bottom Case's upper band is
+recessed in this iteration; the lower body and feet retain the original
+footprint. The skirt is not a compression stop: nylon spacers still control
+the internal 0.4 mm joint and the plate-gasket stack remains unchanged.
+
+After forced recompute all five active bodies are valid single solids.
+Metal shell volume overlap is zero; minimum separation is 0.20 mm at the
+lower lip. No collisions with the plate, controller, switchboard, button,
+printed rear insert, gaskets or nylon spacers were found. The four secondary
+foam pads retain full 12.5 mm² contact on each side; six keycap references
+clear provisional 4 mm downward travel. Straight driver access remains clear
+at all four screw wells. The original 0.3 mm plate/tab cavity clearance is
+unchanged; side/lip tolerances and the 1.2 mm skirt need prototype validation.
+
+Sampled Ø4 cutter approaches to the exterior shoulder from above and to the
+top cavity from below are clear. The bottom shoulder is accessible from the
+open top; the top skirt cavity opens wider toward its underside, avoiding a
+new hidden shelf. This is a geometric access screen, not a complete CAM/
+fixture/tool-holder review. Final finishing, coating allowance and shop
+acceptance remain unverified. No test print or manufacturing release.
+
+Both v2 cleanup and the v3 iteration are saved. Their FreeCAD tabs were
+closed after completing the work, as authorized by the user. The user
+accepted the current v3 geometry as a checkpoint before further exploration
+of the visible lower-edge seam. No additional seam geometry was changed
+for this checkpoint. V1 was moved byte-for-byte from `case/case.FCStd` to
+`case/v1/case-v1.FCStd` so all three versions have separate folders.
+
 ### Importing the electronics into FreeCAD
 
 Use **STEP** for the electronics reference solids. In each KiCad PCB editor choose **File → Export → STEP / GLB / BREP / …**, select STEP, and include board body and components. Substitute matching STEP models for standard WRL references where available. Tracks, copper pours and silkscreen are unnecessary for a first mechanical reference and add complexity. Use a deliberate origin and verify the result against the outline and mounting-hole coordinates above.
@@ -1111,7 +1179,7 @@ For a reproducible export using the board-local XY origins (run from the reposit
 
 Current CAD references are **`case/reference/controller.step` and `case/reference/switchboard.step`**, refreshed from both current saved boards on 2026-11-15. **STEP only is retained for CAD; the two redundant PCB STL files were removed at the user's request.** The sourced switch STEP/provenance and existing case document/backup were preserved. This folder is ignored by Git because PCB references can be regenerated. Use STEP for FreeCAD modeling, and STL only when a mesh is needed. To regenerate STL, use the same command with `export stl` and a `.stl` output extension. Exported XY bounds match the saved profiles; STEP file structure contains PCB/component solids and the STL files contain nonempty triangle geometry. These checks do not establish complete model dimensions or successful import into the existing FreeCAD document. Save any current editor changes before exporting. Inspect the export log for missing/invalid component models and measure the resulting STEP; a successful command alone does not establish complete components or correct clearances.
 
-Open the existing `case/case.FCStd` in FreeCAD and use **File → Import** to add each STEP to that document. Preserve the existing case work. Group each PCB and its components together so the complete board can be moved as one reference assembly; keep the case/plate as separate editable CAD geometry. Import the two boards separately and set their assembly placements explicitly; their arbitrary KiCad sheet coordinates do not define their stacked positions. Derive plate centers and mounting bosses from the documented datums or imported geometry, then check component collision, cable service space and floating travel. Re-export/reimport when PCB geometry changes; plain STEP import is a snapshot, not an automatic KiCad link. A dedicated KiCad StepUp integration is optional and is not required for this workflow.
+Open the existing `case/v1/case-v1.FCStd` in FreeCAD and use **File → Import** to add each STEP to that document. Preserve the existing case work. Group each PCB and its components together so the complete board can be moved as one reference assembly; keep the case/plate as separate editable CAD geometry. Import the two boards separately and set their assembly placements explicitly; their arbitrary KiCad sheet coordinates do not define their stacked positions. Derive plate centers and mounting bosses from the documented datums or imported geometry, then check component collision, cable service space and floating travel. Re-export/reimport when PCB geometry changes; plain STEP import is a snapshot, not an automatic KiCad link. A dedicated KiCad StepUp integration is optional and is not required for this workflow.
 
 Model limits: the current XIAO STEP is an older Sense/XIAO placeholder, **not a dimensionally verified Plus model**. The C&K switch STEP was converted from a faceted model. The local socket STEP describes the hot-swap socket, **not the mechanical switch, plate or keycap**. Include accurate selected switch/keycap models before defining vertical clearances. The supplier FFC drawing is in `docs/datasheets/`, and its land pattern is now on both boards. The FFC STEP is a project-generated closed-envelope placeholder, not supplier CAD or an open-latch model. Standard component models depend on the installed KiCad 10 3D library; controller models additionally reference personal files documented in [WORKFLOW.md](WORKFLOW.md#models). Check every missing or substituted model.
 
