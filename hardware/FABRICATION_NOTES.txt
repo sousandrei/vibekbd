@@ -450,3 +450,31 @@ stepped appearance over continuous taper, which was removed. Integral tunnel
 outer 14.4 x 9.4 R2.7, Y3.22564..7.30. Upper recess wall about 1.54 mm.
 Valid single frame solid, no nominal reference-part overlaps; button clearance
 0.30 mm retained. Actual metal plug/housing seating still needs fit test.
+
+ENCLOSURE FASTENERS AND SMOOTH ACCESS CHANNELS - 2026-11-16
+One PETG keyboard uses 11 M2x4 button-head screws, M2x0.4 thread:
+3 controller + 4 bottom-to-frame + 4 frame-to-bezel. Buy about 20 with spares.
+Prefer T6 heads diameter 3.5 x height 1.3 mm; no flanged/countersunk substitutes
+without rechecking geometry. Inserts: 11 CNC Kitchen M2x3, length 3.0 mm,
+max OD 3.6 mm (3 controller + 4 frame + 4 bezel). Allow 20 for tests/spares
+or one linked 100-pack. Mounting bores diameter 3.2 x depth 4 mm; test PETG fit.
+No nuts/washers in nominal assembly. T6 driver and compatible M2 heat-set tip
+needed if absent. Product references are in DESIGN.md; nothing purchased.
+
+Four smooth bezel screw channels at (-8.10,-3.00), (65.25,-3.00),
+(-8.10,-35.10), (65.25,-35.10). First tool mirrored across X28.575 and
+repeated -Y32.10. Surface blends follow the 7-degree walls: broad blend
+11 mm wide / max 2.8 mm setback, inner channel 4 mm wide / max 1.3 mm extra.
+Lower depth fades monotonically over 14 mm, Z4.5..18.5; full depth to Z19.5,
+upper fade ends Z21.5. Stored BREP surface contains RebuildData; regenerate
+it after upstream wall edits. User example sketches/cuts removed.
+Native four-circle head Pocket: diameter 3.9 x depth 1.5 from seat Z20.96.
+Upper shaft holes diameter 2.4 through remaining 1.5 mm head-bearing bridges.
+All four nominal M2x4 head/shaft envelopes clear frame, bezel and bottom.
+Bottom head recesses diameter 3.9 x depth 4 mm leave 1.5 mm above each seat.
+Thread engagement: controller about 2.4 mm, bottom 2.2 mm, bezel 2.1 mm at
+0.40 mm joint gap. Blind-tip clearance: bottom 1.8 mm, bezel 1.9 mm.
+Frame valid single solid; no board/plate/bottom/bezel/button intersections.
+Carrier clearance 0.30 mm, eight gasket references intact. No fasteners for
+floating plate or power slider. Physical driver access, print fit, strength
+and assembly remain untested; resolve joint stops/compression before release.

@@ -104,32 +104,50 @@ constrained sketch contains two 4.55 × 7.60 mm rectangles, padded from Z=5.50
 to 22.46 mm and repeated along Y. The left rectangle spans X=-8.90..-4.35 mm;
 the right spans X=61.50..66.05 mm. They preserve the outer case envelope.
 
-Four **Ø5 mm exterior access recesses** extend upward from the underside
-(Z=-5.50) to the head seats at **Z=14.50 mm**. On the 7° walls these form
-elongated recesses open to the exterior and bottom edge. Four Ø2.4 mm shaft
-holes extend from each seat to Z=22.46 mm. The bores, pockets, patterns and
-reinforcements are editable native features with simple labels. Verified direct
-exterior access at head height, valid single solids, 0.40 mm frame/bezel and
-0.30 mm frame/bottom clearances, and no board/plate intersections. Both 7° drafts and
-the 79.55 × 60.50 mm outer envelope are retained. The bottom plate, its four
-frame mounts, controller mounts and hardware references are unchanged.
+**All four upper screw access channels are modeled.** The user's original
+example sketches and cuts were removed at their request. Active construction
+starts directly from `USB outer recess`: `Smooth screw channels` contains
+four purpose-built surface blends, followed by native `Bezel screw head
+clearances`. Positions are (-8.10,-3.00), (65.25,-3.00), (-8.10,-35.10) and
+(65.25,-35.10) mm. The first tool is mirrored across X28.575 and repeated
+-32.10 mm along Y; there is no dependency on the removed user examples.
 
-**M2 × 12 mm button-head screws** are the provisional upper-fastener reference:
-at the Z=14.5 mm head seat their tips reach Z=26.5 mm, passing through the full
-3 mm insert and stopping 0.36 mm before the modeled blind-bore end. A Ø3.5 ×
-1.3 mm head envelope and Ø2 mm shaft envelope clear the modeled parts. Actual
-fastener procurement, driver fit, printed tolerances and strength remain
-prototype checks. All six keycap references clear the 5 mm bezel both at rest
+Each channel follows the actual 7° wall and is centered on its screw axis.
+Its 11 mm broad blend contributes up to 2.8 mm normal setback; the 4 mm-wide inner channel contributes another 1.3 mm.
+These are combined in one continuous surface, rather than intersecting a
+long straight cylinder with a separate wall depression. Lower depth increases
+monotonically from zero at Z4.5 to maximum at Z18.5 over a **14 mm fade**,
+then remains full to Z19.5 and fades to zero at Z21.5. Boundary first and
+second derivatives match the plane; no separate lower bore can reopen the
+channel. Read-only dimensions and `RebuildData` are stored on the feature.
+The surface is a stored BREP result and requires regeneration after upstream
+wall edits; the separate screw-head Pocket remains native/editable.
+
+The head clearance is Ø3.9 × 1.5 mm, entered downward from seat Z20.96,
+at each of the four positions; it clears a Ø3.5 × 1.3 mm button head with 0.2 mm
+radial/axial allowance. Nominal M2×4 head and shaft have zero intersection
+with the frame, bezel or bottom at all four locations. Frame is a valid single
+solid, with no board, plate, bottom, bezel or button overlaps. Physical tool access, print fit and
+strength remain untested. Frame/carrier clearance remains 0.30 mm and all eight
+plate-gasket references remain intact.
+
+M2×4 remains the upper screw target: Z20.96 seat gives 2.10 mm nominal bezel
+insert engagement and 1.90 mm blind-tip clearance at the 0.40 mm joint gap.
+Bottom and controller M2×4 mounts remain modeled; all eleven screws use the
+same length in the prototype BOM.
+
+All six keycap references clear the 5 mm bezel both at rest
 and with a provisional 4 mm downward translation; this is a reference-model
 clearance check, not validation of purchased keycaps or switch travel.
 
 The bottom plate has four Ø5 mm corner ears at (-3.45, 3.45), (60.60, 3.45),
 (-3.45, -41.55), and (60.60, -41.55) mm. These have Ø2.4 mm clearance holes
-and Ø3.9 × 3 mm underside head recesses, leaving 2.5 mm above each head seat.
+and Ø3.9 × 4 mm underside head recesses, leaving 1.5 mm above each head seat
+at Z-1.50. M2×4 tips reach Z2.50, engaging 2.20 mm of the frame inserts.
 The frame has Ø5.6 mm lower reliefs from Z=-5.5 to +0.3 mm and four Ø6.5 mm
 insert bosses from Z=0.3 to 5.3 mm, with Ø3.2 × 4 mm bores entered from below.
 These lower frame mounts and all controller mounts were preserved when the
-bezel mount pattern was changed. Final screw selection, locating
+bezel mount pattern was changed. Physical screw-fit validation, locating
 shoulders and controlled case-joint gasket compression remain
 unfinished. Do not treat the current geometry as a complete fastening or
 printable assembly release.
@@ -326,6 +344,52 @@ The user accepts a wire-pad fallback if the internal castellations cannot be fab
 This fallback is **accepted but not implemented**. The user explicitly chose on 2026-11-14 to **keep the castellations pending JLCPCB confirmation**, so the saved controller retains the castellated window; do not substitute wire pads without a new decision. Removing castellations would remove the documented Economic-PCBA special-feature restriction, but would not itself approve the redesigned board or its assembly. Keep the existing direct-solder geometry until deliberately revising and validating it.
 
 ### Personal purchases and order readiness
+
+#### Enclosure screws and inserts — 2026-11-16
+
+Purchasing BOM for one PETG prototype, based on the saved FreeCAD mounting
+geometry. **Not purchased; physical fit and final case-joint compression are
+not yet validated.** All threads are metric M2 × 0.4; screw length is measured
+under the head. All three mounting sets use **one screw size: M2 × 4 mm**.
+The nominal upper head/shaft envelopes clear at all four access positions;
+physical print, assembly and driver-access checks remain pending.
+
+| Use | Specification / purchasing reference | Used per keyboard | Suggested buy quantity |
+| --- | --- | ---: | ---: |
+| Controller, bottom plate and bezel | [M2 × 4 mm button head, A2 stainless, T6; Accu SHB-M2-4-A2](https://www.accu.co.uk/torx-button-screws/596258-SHB-M2-4-A2) | **11**: controller 3 + bottom 4 + bezel 4 | 20 |
+| All three mounting sets | [CNC Kitchen M2 × 3 mm heat-set brass inserts, TC-M2x3,0](https://cnckitchen.store/products/heat-set-insert-m2-x-3-100-pieces); [Swedish storefront: 3DJake](https://www.3djake.se/cnc-kitchen/gaenginsats-m2-standard) | **11**: controller 3 + frame 4 + bezel 4 | At least 20 including test/spares; linked product is a 100-pack |
+
+Screw references specify button heads approximately **Ø3.5 × 1.3 mm**, based
+on ISO 7380-1. These fit the current Ø3.9 bottom and upper head clearances. Do not silently substitute flanged button heads, countersunk
+heads, taller pan heads or a generic assortment with unspecified head sizes.
+Accu links are dimensional/purchasing references, not a lowest-delivered-price
+selection for Sweden; equivalents with matching thread, length and head
+dimensions can be sourced locally. No current price or delivery is reserved.
+
+Insert geometry must match **3.0 mm length / 3.6 mm maximum outside diameter**,
+with Ø3.2 × 4 mm blind mounting holes per the [CNC Kitchen design
+guidelines](https://cnckitchen.com/s/CNCKitchen_Heat-Set-Insert-Dimensions-and-Design-Guidelines.pdf).
+M2 thread alone does not make a different insert interchangeable. Print an
+insert-fit coupon before installing in the case; allow spares for that test.
+No nuts or washers are included in the nominal assembly. If not already owned,
+allow for a T6 precision driver and an M2-compatible heat-set installation tip
+for the soldering iron; verify iron/tip compatibility before purchasing tools.
+
+Nominal length checks, without washers and with inserts seated flush:
+
+- Controller M2×4: 1.6 mm PCB leaves about 2.4 mm thread engagement (2.49 mm
+  with the 1.51 mm imported PCB); the 4 mm blind hole has ample tip clearance.
+- Bottom M2×4: head seat Z-1.5, tip Z2.5; insert Z0.3..3.3 gives 2.2 mm
+  engagement; blind bore ends Z4.3, giving 1.8 mm nominal tip clearance.
+- Bezel M2×4: head seat Z20.96, tip Z24.96; insert Z22.86..25.86 gives
+  2.1 mm engagement at the modeled 0.40 mm seam. Blind bore ends Z26.86,
+  giving 1.9 mm nominal tip clearance. This replaces the earlier M2×12
+  selection and removes its close blind-tip clearance. Joint stops/pads and
+  gasket compression still need resolution before final assembly.
+
+The floating switch plate and the outside-in power slider use **no additional
+screws or inserts** in the current design. Reassess hardware for a later
+aluminum/wood version rather than assuming heat-set inserts carry over.
 
 #### Prototype gasket and bottom foam — 2026-11-16
 
