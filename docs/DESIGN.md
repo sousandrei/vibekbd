@@ -134,6 +134,46 @@ the boards, plate, bezel, bottom, button or eight gaskets. All four Ø2 mm
 driver and nominal screw-head envelopes still clear. This rounds the
 internal geometry; machining access and setups require further review.
 
+Bottom-screw corner bosses are also blended into the frame: native
+`Bottom screw boss blends` adds R1 at all eight boss/wall junctions;
+`Soft bottom boss edges` rounds the exposed upper rims with R0.5.
+The four Ø3.2 × 4 mm insert bores remain clear, frame stays a valid single
+solid, and the bottom-plate clearance remains 0.30 mm. No nominal board,
+plate, bezel, bottom or button intersections were found. This is an aesthetic
+rounding pass, not resolution of the shelf undercuts identified below.
+
+CNC access screening — 2026-11-16 (bezel and frame only; bottom plate,
+plate, button and gasket references excluded as machining targets):
+
+- Frame shelf tops: Ø3/Ø4 mm cylindrical tools clear representative front
+  and middle positions from above. Probes use 8 mm cutting length, followed
+  by a Ø6 mm shank. This is sampled clearance, not full surface coverage.
+- Shelf undersides: the same tools hit the lower walls/shank envelope from
+  below. Even a Ø0.02 mm visibility probe beneath each shelf near its root
+  hits the inner tapered wall. This confirms a vertical-access undercut at
+  all four shelf roots. A long constant-Ø2 mm tool clears the tested front
+  position but still collides at middle/root positions; merely extending
+  flute length or reducing diameter does not resolve the complete underside.
+- Bezel key opening has four sharp through-corners at (-0.5,0.5),
+  (-0.5,-38.6), (57.65,0.5), (57.65,-38.6), in assembly XY. These need
+  internal radii/reliefs with keycap clearance rechecked. Its 5 mm thickness
+  and through-opening permit opposite-face approaches in principle;
+  workholding, complete toolpaths and hole approaches have not been proved.
+- Rear USB centre approach: Ø3 mm cutter with 8 mm cutting length and Ø6 mm
+  shank clears from Y3.22574 outward; Ø4 mm clips the 3.81 mm-high throat
+  (0.0775 mm³ nominal intersection). This validates one centre approach,
+  not the entire opening. Button slot R0.95 and support roots R1 remain
+  small-radius finishing requirements; cutter choice/reach needs shop review.
+- Tool-holder envelope, fixturing, feeds, deflection, complete surface
+  accessibility, and five-axis/special undercut-tool options were not tested.
+  No machining-ready claim. No geometry changed during screening.
+
+Next design choice: eliminate the undershelf undercuts, or move the shelf
+function to a separate printed/removable carrier while machining the frame
+and bezel. Simply making the inner walls vertical requires checking bottom
+wall thickness and all board/boss clearances before adopting it. The outer
+7° appearance need not be changed as a starting assumption.
+
 M2×4 remains the upper screw target: Z20.96 seat gives 2.10 mm nominal bezel
 insert engagement and 1.90 mm blind-tip clearance at the 0.40 mm joint gap.
 Bottom and controller M2×4 mounts remain modeled; all eleven screws use the

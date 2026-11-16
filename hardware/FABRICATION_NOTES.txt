@@ -487,3 +487,20 @@ support roots R1, projecting corners R0.6. Flat gasket seat elevations
 and full 15 mm2 lower-pad support retained. Valid frame; no board, plate,
 bezel, bottom, button or gasket overlaps. Four driver/head envelopes clear.
 Cutter access beneath shelves and machining setups still require review.
+
+CNC ACCESS SCREEN - 2026-11-16 (FRAME AND BEZEL ONLY)
+Frame 7-degree inner taper obscures all four shelf roots from below, even
+for near-point vertical probes. Long slim cutters do not resolve the whole
+underside. Shelf front/middle positions clear tested top approaches with
+3/4 mm tools; not a complete toolpath check. Bezel key opening has four
+sharp internal through-corners: add radii/reliefs and recheck keycaps.
+USB centre rear approach clears 3 mm tool with 8 mm flute / 6 mm shank;
+4 mm tool clips throat. Small R0.95 button / R1 support roots need finishing
+review. Bottom plate is outside CNC scope. No holder/fixture/full CAM test.
+Resolve undercuts before machining release; no geometry changed by screen.
+
+BOTTOM SCREW BOSS BLENDS - 2026-11-16
+Native R1 blends at eight boss/wall junctions; R0.5 on exposed upper rims.
+Four diameter 3.2 x depth 4 insert bores unchanged/clear. Valid single frame
+solid, no reference-part overlaps, bottom clearance retained at 0.30 mm.
+Aesthetic change only; shelf machining access remains unresolved.
