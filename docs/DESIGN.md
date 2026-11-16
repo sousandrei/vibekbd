@@ -104,32 +104,24 @@ constrained sketch contains two 4.55 × 7.60 mm rectangles, padded from Z=5.50
 to 22.46 mm and repeated along Y. The left rectangle spans X=-8.90..-4.35 mm;
 the right spans X=61.50..66.05 mm. They preserve the outer case envelope.
 
-**All four upper screw access channels are modeled.** The user's original
-example sketches and cuts were removed at their request. Active construction
-starts directly from `USB outer recess`: `Smooth screw channels` contains
-four purpose-built surface blends, followed by native `Bezel screw head
-clearances`. Positions are (-8.10,-3.00), (65.25,-3.00), (-8.10,-35.10) and
-(65.25,-35.10) mm. The first tool is mirrored across X28.575 and repeated
--32.10 mm along Y; there is no dependency on the removed user examples.
+**All four upper screws now use open vertical side slots.** The native
+`Open bezel slots` Pocket uses a four-profile `Bezel slot sketch`: each slot
+is 4.4 mm wide, with R0.6 inner corners, extending downward from the head
+seat at Z20.96 through the underside. Inner walls are X-6.15 on the left
+and X63.30 on the right. Screw axes remain (-8.10,-3.00), (65.25,-3.00),
+(-8.10,-35.10) and (65.25,-35.10) mm. Native `Soft bezel slot edges` rounds
+the eight exterior mouth edges with R0.5. The 1.5 mm head-bearing bridges
+and all four native screw shaft holes/head clearances remain intact.
 
-Each channel follows the actual 7° wall and is centered on its screw axis.
-Its 11 mm broad blend contributes up to 2.8 mm normal setback; the 4 mm-wide inner channel contributes another 1.3 mm.
-These are combined in one continuous surface, rather than intersecting a
-long straight cylinder with a separate wall depression. Lower depth increases
-monotonically from zero at Z4.5 to maximum at Z18.5 over a **14 mm fade**,
-then remains full to Z19.5 and fades to zero at Z21.5. Boundary first and
-second derivatives match the plane; no separate lower bore can reopen the
-channel. Read-only dimensions and `RebuildData` are stored on the feature.
-The surface is a stored BREP result and requires regeneration after upstream
-wall edits; the separate screw-head Pocket remains native/editable.
-
-The head clearance is Ø3.9 × 1.5 mm, entered downward from seat Z20.96,
-at each of the four positions; it clears a Ø3.5 × 1.3 mm button head with 0.2 mm
-radial/axial allowance. Nominal M2×4 head and shaft have zero intersection
-with the frame, bezel or bottom at all four locations. Frame is a valid single
-solid, with no board, plate, bottom, bezel or button overlaps. Physical tool access, print fit and
-strength remain untested. Frame/carrier clearance remains 0.30 mm and all eight
-plate-gasket references remain intact.
+All previous smooth surface, compact pocket, ramp and narrow driver-bore
+experiments were removed. Construction is now native and editable; there
+is no stored BREP surface requiring manual regeneration. The frame is a
+valid single solid after forced recompute. At every mount, nominal Ø2 mm
+straight driver shafts and Ø3.5 × 1.3 mm button heads have zero frame
+intersection. No frame intersections with the bezel, bottom, plate,
+controller, switchboard or power button were found. Physical tool access,
+head insertion, print fit and strength remain untested. Screw heads are
+recessed but visible through the side slots.
 
 M2×4 remains the upper screw target: Z20.96 seat gives 2.10 mm nominal bezel
 insert engagement and 1.90 mm blind-tip clearance at the 0.40 mm joint gap.

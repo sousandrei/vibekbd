@@ -461,13 +461,15 @@ or one linked 100-pack. Mounting bores diameter 3.2 x depth 4 mm; test PETG fit.
 No nuts/washers in nominal assembly. T6 driver and compatible M2 heat-set tip
 needed if absent. Product references are in DESIGN.md; nothing purchased.
 
-Four smooth bezel screw channels at (-8.10,-3.00), (65.25,-3.00),
-(-8.10,-35.10), (65.25,-35.10). First tool mirrored across X28.575 and
-repeated -Y32.10. Surface blends follow the 7-degree walls: broad blend
-11 mm wide / max 2.8 mm setback, inner channel 4 mm wide / max 1.3 mm extra.
-Lower depth fades monotonically over 14 mm, Z4.5..18.5; full depth to Z19.5,
-upper fade ends Z21.5. Stored BREP surface contains RebuildData; regenerate
-it after upstream wall edits. User example sketches/cuts removed.
+Four open vertical bezel screw slots at (-8.10,-3.00), (65.25,-3.00),
+(-8.10,-35.10), (65.25,-35.10). Native four-profile Pocket, width 4.4 mm,
+inner corner radius 0.6, from Z20.96 through underside. Back walls X-6.15
+and X63.30. Native Fillet radius 0.5 on all eight exterior mouth edges.
+Preserves 1.5 mm head-bearing bridges. All smooth surface, compact recess,
+ramp and narrow bore experiments removed. No stored BREP channel remains.
+Nominal diameter 2 straight driver shafts and diameter 3.5 x 1.3 heads
+clear frame at all four screws. Heads recessed but visible from side.
+Physical tool fit, insertion, print fit and strength untested.
 Native four-circle head Pocket: diameter 3.9 x depth 1.5 from seat Z20.96.
 Upper shaft holes diameter 2.4 through remaining 1.5 mm head-bearing bridges.
 All four nominal M2x4 head/shaft envelopes clear frame, bezel and bottom.
