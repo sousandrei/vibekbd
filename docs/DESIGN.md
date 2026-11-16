@@ -1162,6 +1162,139 @@ of the visible lower-edge seam. No additional seam geometry was changed
 for this checkpoint. V1 was moved byte-for-byte from `case/case.FCStd` to
 `case/v1/case-v1.FCStd` so all three versions have separate folders.
 
+#### V3 refinement — recessed visible lower wall
+
+Following the accepted overlapping-joint checkpoint, the user requested a
+more deliberate overhang so the remaining side-profile gap reads as a
+shadow line. `Recessed lower wall` is a native annular Pocket removing
+**0.8 mm from the lower shell's exterior perimeter** through its full height.
+It leaves the existing more deeply recessed upper shoulder intact. The
+Top Case keeps the 79.55 × 60.50 mm footprint; the lower exterior is now
+**77.95 × 58.90 mm R3.2**, X-10.40..67.55, Y-48.50..10.40. The small axial
+clearance remains behind the overhang, rather than between aligned faces.
+This remains a separated joint, not a physically seamless/zero-gap housing.
+
+Supporting changes keep the smaller lower shell practical:
+
+- Four shell screw, foot and nylon spacer centres are now **(-5.60,5.60),
+  (62.75,5.60), (-5.60,-43.70), (62.75,-43.70)** mm. Foot recesses remain
+  Ø8.4 × 0.3, covering the Ø4 screw wells. Screw lengths and Z datums are
+  unchanged. Their inward move keeps the recesses within the new exterior.
+- Bottom cavity plan radius increases to **R7**, retaining approximately
+  1 mm of metal beside the moved screw wells; straight opening dimensions
+  remain 68.15 × 49.10 mm. Nominal straight wall thickness is now 4.9 mm.
+- Secondary foam pads and pockets shift another 0.3 mm inward along X:
+  pad origins (-2.9,7), (55.05,7), (-2.9,-47.6), (55.05,-47.6). Top cavity
+  radius increases to **R21** for full corner backing. Pad sizes, thicknesses,
+  all plate gasket positions, plate height and nominal compression are unchanged.
+- Printed insert panel depth shortens from 5.7 to **4.9 mm**, ending at
+  **Y10.40** to remain flush with the recessed rear wall. The controller,
+  USB throat centre, switch and button placements are unchanged; button face
+  at Y10.50 is now approximately 0.1 mm proud. Slider travel still clears.
+- New edge breaks are 0.2 mm at the lower underside, 0.1 mm at the recessed
+  ledge and 0.2 mm at the new rear-opening mouth. Existing top skirt edge
+  breaks remain. New ring sketch is fully constrained and driven by
+  `LowerWallSetback` in `Case dimensions`.
+
+Forced recompute leaves all five active bodies valid single solids. No
+shell/plate/board/insert/button overlaps were found. Shell metal separation
+remains at least 0.20 mm; internal joint gap is still 0.40 mm. All secondary
+foam pads retain full 12.5 mm² support on both faces; washers retain full
+annular contact. Feet retain their adhesive annulus around the access holes.
+All four straight driver paths clear, cap references clear provisional 4 mm
+travel, and the slider clears its 2 mm travel. No manufacturing release or
+physical fit/grip/acoustic validation is implied. V1 and v2 were not changed
+by this refinement; the earlier v3 geometry remains in Git checkpoint 8660aa0.
+
+### Case v4 — upright walls with an inclined upper deck, 2026-11-16
+
+Independent file: **`case/v4/case-v4.FCStd`**, label `Case v4`, copied from
+the refined v3. The first v4 study tilted the whole case and used an angled
+underside. The user preferred upright outer walls, so that first study is
+superseded (a local safety copy is retained under hardware/backups).
+
+**Current v4 layout:**
+
+- Outer walls are upright, base is level; the former global 4° case lean,
+  1° lower-wall taper and added underside wedge were removed.
+- Top surface, plate, switchboard, switches/keycaps and gasket interfaces
+  incline **4° rear-high**. `Angled upper assembly` is an App::Part with this
+  pose, using a local pivot (0,-43.5,19.86). The root `Keyboard assembly`
+  placement is identity; it no longer tilts every component.
+- Controller, printed rear insert, power button and USB positions stay level
+  at their existing v3 coordinates. The existing FFC now connects level and
+  angled boards; cable length, bend and assembly access need physical review.
+- Outer plan corners remain R6 and the nominal broad top chamfer 1.2 mm.
+  V3's recessed lower wall and overlapping skirt remain, with no nominal
+  metal-face collision. This is still a separated joint with a shadow line.
+- Same SJ5402 foot references, size and height; their mount faces are level
+  at Z-5.2 and lowest points Z-7.4. No taller rear feet.
+
+**Shell construction:** upper shell/interface geometry is transformed by a
+vertical affine shear that inclines horizontal faces while keeping vertical
+wall generators vertical. For the reference coordinates:
+
+`x' = x; y' = y; z' = 19.86 + (z - 19.86)/cos(4°) + tan(4°)*(y + 43.5)`
+
+The vertical scaling preserves the normal distance between parallel gasket
+contact planes. The actual plate/board/gasket reference assembly uses a true
+rigid 4° rotation, preserving part dimensions. Upper gasket pockets were
+recut with their rigidly transformed native profiles to eliminate small
+corner interferences between the two constructions. All eight plate pads
+have their full 15 mm² seat contact; all four case-joint foam pads have full
+12.5 mm² contact on each face, and nylon spacers have full annular contact.
+
+Bottom shell retains the native level floor/posts and lower geometry below
+Z10. The transformed upper wall region starts above Z8 and joins through the
+overlap. Its rear opening is filled before transformation, then recut at the
+original level port location. The new upper opening edges have 0.15 mm breaks;
+the retained lower opening edges keep their previous breaks. The separate
+printed insert returns to its native upright `Insert face edge breaks` tip;
+its prior tapered finishing feature was removed. No third case component
+or hidden support part was introduced.
+
+**Main shell screws:** axes remain vertical at (-5.4,5.4), (62.55,5.4),
+(-5.4,-43.5), (62.55,-43.5). Counterbores are recut **Ø4.2** with horizontal
+head seats, so ordinary flat-bearing button heads do not sit on a 4° ramp.
+Rear seat Z19.2090 / front seat Z15.7896 gives well depths about 24.71 /
+21.29 mm from the level underside. Existing M2×6 screws give about **2.73 mm
+nominal engagement**. Vertical top pilots are recut Ø1.6, 5.2 mm above the
+local joint entry, leaving about 2.47 mm beyond nominal screw tips. Tap/runout
+and torque still require shop validation. Foot adhesive support is now
+35.66 mm² each (about 72.0% of the reference mount face) around the enlarged
+well openings. Feet must still be removed/replaced for shell service.
+
+The level base restores the two through-tapped rear-insert floor holes; the
+insert feet and M2×4 screws retain their prior positions and nominal flush
+underside tips. The previous wedge's blind-floor interpretation no longer
+applies. These are distinct from the four main shell screw wells under feet.
+
+**Checks:** all five active body tips recompute valid as single solids. No
+shell collisions with the plate, boards, insert, button, gaskets or spacers
+were found. Minimum metal separation remains about 0.2 mm. Six cap references
+clear at rest and with provisional 4 mm travel along the tilted switch axis;
+button clears its full 2 mm slide. All four feet land level with supported
+adhesive annuli; all four heads/straight Ø3 mm driver approaches clear. The
+controller placement has no rotation; switchboard/plate have the shared
+4° pose. These are reference-CAD checks, not physical fit validation.
+
+**Editability/manufacturing limits:** `Upright bottom case` (internal name
+`AngledBottomFinish`) and `Upright top case` (`UprightTopFinish`) are stored
+BREP results, with the baseline native history retained. Bottom feature
+`RebuildData` records the shear matrix, split regions, port construction and
+per-corner seats. They do not rebuild automatically after angle/upstream
+changes. Regenerate both shell finishes and deck pose together. Spreadsheet
+angle cells remain labelled reference-only; the former taper reference is 0°.
+
+This revision needs a fresh complete machining review. Upright walls and
+vertical screws remove the whole-body lean, but inclined contact planes,
+local gasket pocket geometry, long rear counterbores, tap entry/runout and
+fixturing still need shop/CAM confirmation. Earlier v2/v3 sampled checks do
+not approve this new geometry. Do not release for machining from this study.
+
+V4 is saved and open for review; v3 geometry remains its checkpoint. No commit,
+physical test print, order or manufacturing release was performed.
+
 ### Importing the electronics into FreeCAD
 
 Use **STEP** for the electronics reference solids. In each KiCad PCB editor choose **File → Export → STEP / GLB / BREP / …**, select STEP, and include board body and components. Substitute matching STEP models for standard WRL references where available. Tracks, copper pours and silkscreen are unnecessary for a first mechanical reference and add complexity. Use a deliberate origin and verify the result against the outline and mounting-hole coordinates above.

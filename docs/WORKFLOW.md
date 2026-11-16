@@ -192,7 +192,7 @@ plate and electronics retain their positions.
 
 `case/v3/case-v3.FCStd` is the independent overlapping-joint iteration,
 document label `Case v3`, copied from cleaned v2. Its bottom tip is
-`ShoulderEdgeBreak`, top tip `SkirtEdgeBreak`. New shoulder/skirt dimensions
+`InsetRearEdgeBreak`, top tip `SkirtEdgeBreak`. New shoulder/skirt dimensions
 are in `Case dimensions`. There are no external document links. Keep v2 as
 the flat-joint checkpoint; do not save v3 over v2 or v1. See DESIGN.md for
 current clearances, completed stages and remaining validation.
@@ -200,3 +200,13 @@ current clearances, completed stages and remaining validation.
 V1 was moved byte-for-byte from the former `case/case.FCStd` location to
 `case/v1/case-v1.FCStd`; all three enclosure versions now have their own
 folders. The shared `case/LICENSES.txt` still covers embedded reference models.
+
+V4 study: `case/v4/case-v4.FCStd`, label `Case v4`. Root `KeyboardAssembly`
+is now level/identity. `AngledDeck` carries the 4-degree plate/switchboard,
+switches/keycaps and gasket/spacer groups; controller/insert/button stay level.
+Bottom tip `AngledBottomFinish` is labelled Upright bottom case, top tip is
+`UprightTopFinish`, insert tip `InsertFaceEdgeBreak`. The former global tilt,
+underside wedge and tapered-insert feature are superseded. Shell finishes
+are stored BREP results and require coordinated regeneration with deck pose
+when angle/upstream geometry changes. See DESIGN.md for current datums,
+vertical screw seats, manufacturing limitations and validation.

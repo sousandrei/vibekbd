@@ -639,3 +639,48 @@ foam contact12.5 mm2 per face; cap travel4 reference check passes; drivers
 clear. Sample shoulder/top-cavity cutter approaches clear. No complete CAM,
 fixture/holder or coating-tolerance proof. Test1.2 skirt and clearances before
 manufacturing. V1 separate file untouched; no test print/order/release.
+
+V3 RECESSED LOWER WALL REFINEMENT - 2026-11-16
+Lower exterior inset0.8 beneath top skirt: lower77.95 x58.90 R3.2 vs top
+79.55 x60.50 R4. Clearance tucked under overhang; still a separated joint.
+Main screw/foot/spacer centres now(-5.6,5.6),(62.75,5.6),(-5.6,-43.7),
+(62.75,-43.7). Bottom inner radius7 for well-side material; top cavityR21.
+Joint pad origins(-2.9,7),(55.05,7),(-2.9,-47.6),(55.05,-47.6).
+Plate gasket stack/board/USB/switch positions unchanged. Printed panel now
+4.9 thick, outsideY10.4 flush with rear wall; button face0.1 proud nominal.
+Edge breaks underside0.2, ledge0.1, rear opening0.2. Five valid bodies,
+no nominal assembly collisions; minimum metal gap0.2/internal joint0.4.
+Foam/spacer support and driver/cap/button reference checks pass. Physical
+fit, coating, acoustic and full manufacturing review still required.
+
+V4 ANGLED BODY / STYLING STUDY - 2026-11-16
+Separate file case/v4/case-v4.FCStd. Rear-high4deg, lower taper1deg inward,
+outer cornerR6, top chamfer1.2. Bottom cavityR8. Local screw/foot/spacer centres
+(-5.4,5.4),(62.55,5.4),(-5.4,-43.5),(62.55,-43.5). Same purchased feet type,
+size and height: all mounted desk-normal and level. No taller rear feet.
+Integrated floor wedge, flat world undersideZ-5.8; all foot mount facesZ-5.5,
+lowestZ-7.7. Existing internals move together, preserving gasket interfaces.
+Stored BREP bottom/insert finishes require regeneration after upstream edits;
+angle spreadsheet cells are references, not a complete parametric rebuild.
+Rear screw wells now25.23 deep, front21.81; confirm long tooling/driver reach
+and separate tilted internal/desk machining orientations. Insert floor pilots
+now blind1.6 x3.5 from localZ-3; M2x4 screws unchanged. No underside openings.
+Five valid bodies, no nominal assembly collisions; cap4mm/slider2mm travel
+reference checks pass; feet level and supported. Manufacturing/adhesion/
+physical typing feel unvalidated. No printing, order or release performed.
+
+V4 REVISED - UPRIGHT WALLS / ANGLED DECK - 2026-11-16
+Supersedes whole-body tilt/wedge/taper study above. Root assembly level.
+Controller/printed rear insert/button/USB stay level at existing locations.
+Plate/switchboard/switches/caps/gaskets incline4deg around(0,-43.5,19.86).
+Outer walls vertical, top surface/interfaces sloped. OuterR6/chamfer1.2 kept.
+Level original floor/feet; all same foot mountZ-5.2/bottomZ-7.4. Two insert
+through-floor tapped mounts return; old wedge blind-hole interpretation ends.
+Stored BREP shells use vertical shear for upper interfaces while preserving
+upright walls; lower floor/posts retained. Regenerate with deck angle changes.
+Main holes vertical, wells4.2 with level head seats rear19.209/front15.7896.
+M2x6 nominal engagement2.73; wells24.71/21.29 deep. Top pilots1.6 x5.2 above
+local joint entry. Full foam/spacer support; feet adhesive35.66 mm2 each.
+Five valid bodies, no nominal collisions. Cap4mm along switch axis/button2mm
+reference checks pass; controller remains unrotated. Needs new CAM/tool/
+fixture/tap and cable-bend/physical assembly review. No release or test print.

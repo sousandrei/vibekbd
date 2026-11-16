@@ -17,6 +17,7 @@ Status as of 2026-11-15: the controller has a **58 × 35 mm battery-support outl
 - [Case v1](case/v1/case-v1.FCStd): preserved printing candidate.
 - [Case v2](case/v2/case-v2.FCStd): machined shells with a flat isolated joint.
 - [Case v3](case/v3/case-v3.FCStd): overlapping skirt concealing the internal gasket joint.
+- [Case v4](case/v4/case-v4.FCStd): angled body and exterior styling study, with the same feet.
 - `KiCAD-MCP-Server/`: local tooling checkout, separate from the keyboard design.
 
 ## Current priorities
