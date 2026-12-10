@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PCB = ROOT / "pcb"
 CLI = os.environ.get("KICAD_CLI", "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli")
 FFC = "FFC_XUNPU_FPC-0.5FX-10PWBH10_1x10_P0.5mm_BottomContact"
-# Procurement selections reviewed in docs/DESIGN.md. No substitutions inferred
+# Procurement selections reviewed in docs/FABRICATION.md. No substitutions inferred
 # from generic schematic values. Tuple: comment, LCSC code, exact footprint.
 PARTS = {
     "controller": {

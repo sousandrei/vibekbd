@@ -1,27 +1,16 @@
-# Printed enclosure
+# Printed case
 
-[case.FCStd](case.FCStd) is the only active enclosure source. It descends from
-the former V5 printed design; future edits use Git revisions rather than new
-version folders. PET-CF printing is the current target. A machining variant
-will be developed separately when needed.
+[case.FCStd](case.FCStd) is the active PET-CF enclosure source. Normal edits
+stay in this file and use Git history. A machining design is not currently active.
 
 ## Export
 
-Save the FreeCAD document, then run from the repository root:
+Save the model, then run `task case:export` from the repository root.
+The installed FreeCAD command-line interpreter opens a temporary copy,
+recomputes native features and validates each part without saving the source.
+Set `FREECAD_CMD` if the executable is not discovered automatically.
 
-```sh
-task case:export
-# Equivalent:
-python3 scripts/export_case.py
-```
-
-The command uses the installed FreeCAD command-line interpreter. It opens a
-temporary copy of the saved source, recomputes the native history and validates
-each part. It does not save the model, use an MCP session, or capture unsaved GUI
-edits. No additional Python packages are needed. Set `FREECAD_CMD` if FreeCAD's
-command-line executable is not discovered automatically.
-
-Output is generated under ignored `build/case/`:
+Generated files are in `build/case/`:
 
 | File | Starting print orientation |
 | --- | --- |
@@ -29,51 +18,38 @@ Output is generated under ignored `build/case/`:
 | `bottom-case.stl` | Floor down |
 | `switch-plate.stl` | Switch seating face down |
 | `power-button.stl` | Exterior face down |
-| `vibekbd-print-parts-stl.zip` | Exactly those four STLs, in millimetres |
-| `export-checks.json` | Source/output hashes, FreeCAD version and validation |
+| `vibekbd-print-parts-stl.zip` | Those four STLs, in millimetres |
+| `export-checks.json` | Source/output hashes and validation |
 
-All parts must be valid single solids and reimport as closed STL meshes.
-The exporter checks mesh volumes and ZIP contents before replacing the output
-directory. A failed export leaves the preceding package intact and returns an
-error; do not treat that older package as a new export. Unexpected user files
-in the output directory stop replacement. `--source` and `--output` overrides
-are available via `python3 scripts/export_case.py --help`.
+A successful export requires valid single solids and reimported closed meshes.
+Failure preserves the previous package; compare source hashes before using it.
+Unexpected files in the managed output directory stop replacement. Source/output
+overrides are available with `python3 scripts/export_case.py --help`.
 
-The mesh settings are 0.02 mm linear and 0.12 rad angular deflection. Printing
-orientation is a starting point: inspect bridges/supports in the slicer, and
-resolve the plate's 0.1 mm clip-rim relief with a suitable layer profile.
-FreeCAD can vary triangle ordering between runs; matching source hashes identify
-the CAD revision, while output hashes identify the exact generated files. Exports
-are checked geometrically rather than required to be byte-identical.
+Mesh deflection is 0.02 mm linear / 0.12 rad angular. Inspect supports/bridges in
+the slicer; resolve the plate's 0.1 mm clip-rim relief with a suitable layer profile.
 
-## Current prototype
+## Fit and parts
 
-- Four-degree deck, upright walls and an overlapping case joint.
-- One gasket ledge/seat seed per shell, repeated by a native MultiTransform.
-- Eight 8 × 6 × 2 mm nominal foam pieces, modelled at 1.5 mm installed height.
-- Seven M2×4 screws and seven CNC Kitchen M2×3 heat-set inserts; four feet.
-- Integrated rear port area and a separate printed power button.
+The case has a 4° deck, upright walls, an overlapping joint, integrated rear
+ports and a separate power button. Native features remain editable; each shell
+uses one ledge/seat seed repeated with a MultiTransform.
 
-Physical print/assembly fit remains to validate. The last section review found
-a **0.25 mm foam-reference overhang beyond the plate tabs**: case support is
-48 mm² per pad, but plate contact is 46 mm². That reference-position correction
-is still pending; this repository reorganization does not change geometry.
-See [design notes](../docs/DESIGN.md) and
-[assembly notes](../docs/FABRICATION.md) for the recorded dimensions and BOM.
+Use seven M2×4 screws, seven CNC Kitchen M2×3 inserts, four feet and eight
+8 × 6 × 2 mm foam pads at 1.5 mm modeled installed thickness. See the
+[parts list](../docs/FABRICATION.md#other-purchases) and
+[design dimensions](../docs/DESIGN.md#printed-case).
 
-## Reference images and models
+**Pending:** foam references overhang the plate tabs by 0.25 mm: case support
+is 48 mm² per pad, but plate contact is 46 mm². Physical print/assembly fit,
+foam feel, wire/cable access and driver engagement remain to test.
 
 [Assembly section](../docs/images/case/assembly-section.png) ·
 [Gasket section](../docs/images/case/gasket-section.png) ·
 [Screw section](../docs/images/case/screw-section.png) ·
 [Case joint](../docs/images/case/joint-section.png)
 
-Reference geometry is embedded in the FreeCAD document. Original downloads
-and regenerated PCB STEP imports remain local in ignored `case/reference/`.
-Attribution and provenance are in [SOURCES.md](SOURCES.md) and
-[LICENSES.txt](LICENSES.txt).
-
-Older designs and quotations are retained locally under ignored `case/archive/`.
-They are not active machining alternatives and are not part of a fresh clone.
-Generated STLs/ZIPs also stay out of Git; reviewed downloads can be attached to
-a GitHub Release when explicitly selected for sharing. No upload is automated.
+References are embedded in the FreeCAD document; downloaded originals are not
+needed to open it. Model provenance and redistribution limitations are in
+[SOURCES.md](SOURCES.md) and [LICENSES.txt](LICENSES.txt). Reference geometry
+is not a dimensional guarantee. Generated downloads stay out of Git.
