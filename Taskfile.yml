@@ -1,6 +1,11 @@
 version: '3'
 
 tasks:
+  case:export:
+    desc: Recompute the saved printed case and publish four checked STLs and an STL-only ZIP
+    cmds:
+      - python3 scripts/export_case.py
+
   pcb:export:
     aliases: [hardware:export]
     desc: Validate saved PCBs and prepare local JLCPCB Gerber, drill, BOM and CPL packages

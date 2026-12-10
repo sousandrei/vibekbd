@@ -1,5 +1,14 @@
 # Fabrication and assembly notes
 
+Current printed case (2026-12-10): save `case/case.FCStd`, then run
+`task case:export`. The checked four-STL package is
+`build/case/vibekbd-print-parts-stl.zip`; the adjacent manifest identifies the
+exact saved source and outputs. No STEP or reference models are included.
+Earlier case/CNC paths below are historical; old designs are ignored local
+archives. Physical print/assembly fit and the recorded foam-reference overhang
+remain validation items. See [case instructions](../case/README.md).
+
+
 PCB sources: pcb/controller/ and pcb/switchboard/. Shared footprints:
 pcb/footprints/vibekbd.pretty/ (library vibekbd); models: pcb/models/.
 Export command: task pcb:export. Generated output: build/jlcpcb/.
@@ -799,3 +808,255 @@ V4 FFC LENGTH REFERENCE - 2026-11-16
 ribbon reference is saved in case/v4/case-v4.FCStd. 10 conductors, 0.5 mm
 pitch, 0.3 mm compatible contact ends. Contact orientation, actual connector
 entry/insertion and cable bend/twist/fit remain unverified; check before buying.
+
+V4 M2x4 ADAPTATION - 2026-11-17 (SUPERSEDES MIXED LENGTH BOM)
+I selected PDKKFF black carbon-steel M2x4 hex-socket button/lens heads,
+Amazon B0FVT11R5L, 60 screws. Nine used: controller3 + insert2 + shell4.
+Included nuts/steel head washers unused; nylon joint spacers retained.
+ShortScrewSeats raises four diameter4.2 well head seats by1.26845:
+rear Z20.47747/front Z17.05805, wells25.98/22.56 from underside.
+Nominal top thread engagement2.00; about1.5 material at centerline,
+reducing to about1.35 at the inclined seat edge.
+Full2 mm raise rejected because remaining material would be about0.9.
+Top pilots and all mating/outer geometry unchanged. Reference head3.5x1.3;
+verify actual supplied head/hex/coating. Hex driver needs about26 slim reach.
+Physical strength/torque, heatset conversion and CAM/fixture review pending.
+
+V4 FFC AVAILABLE-LENGTH SELECTION - 2026-11-17
+I can buy30 or50 mm. Select50 mm provisionally;30 likely too short.
+Estimated compact route30 exposed + assumed3 insertion perend =36 total.
+Earlier40 estimate superseded as unavailable.50 gives about14 extra slack.
+Reference rebuilt with smoother width orientation,50 total/44 exposed.
+Still a visual reference: actual insertion, minimum bend radius, twist,
+latch/service motion and physical fit need checking. Nothing ordered.
+
+
+CASE V5 - PET-CF / PURCHASED CNC KITCHEN M2x3 INSERTS - 2026-11-24
+Separate case/v5/case-v5.FCStd; V4 unchanged. Nine purchased-type M2x3
+inserts used: controller3, top4, panel2. Quantity bought not recorded.
+Nominal insert L3/OD3.6; mounting hole3.2, blind depth4, entry lead0.2.
+Controller holes Z0..-4 leave1.5 floor; M2x4 engagement2.4.
+Top flat mouth0.15 above inclined local entry; M2x4 engagement1.85.
+Panel lugs6.5 at(7.75,5.25),(44,5.25), Z-3..1.5; holes from bottom4 deep.
+Install panel inserts upward from underside BEFORE fitting panel to case.
+Bottom receives lugs with0.3 radial clearance; old floor tapped holes filled.
+Panel screws now upward from underside: clearance2.4/head recess4.2x0.5,
+seatZ-5, engagement2, headsZ-6.3 above feetZ-7.4 by1.1. All screws M2x4.
+Two panel heads remain visible underneath; other four access wells under feet.
+No external shape, PCB/plate/port/gasket/foot geometry change.
+Valid single solids and zero tested nominal body/screw collisions; checked
+1.3 insert-wall allowance. Physical fit, installation and strength unverified.
+
+Suggested assembly: fit inserts with matching M2 heat
+installation tip and cool before screws. Install controller inserts from above,
+top inserts from underside into the small flat mouth recesses, and rear-panel
+inserts from below with panel removed. Fit button/panel, fasten panel from
+underside before installing controller; then controller/cable, gaskets/spacers,
+floating plate/board and Top Case. Tighten gently; install feet after checking
+all screw access. Preserve underside battery-wire/liner clearance.
+
+build/print/v5/vibekbd-v5-print-parts-stl.zip contains five finished parts
+only, all STEP/STL, mm. No test/coupon export. Top/panel/button
+are oriented with broad exterior faces toward the bed; inspect slicing and
+support requirements. Four-mm insert bores are NOT screw clearance holes.
+Do not reuse the V4 fit-only ZIP as the insert-ready printed case.
+
+Selected material PET-CF; exact filament grade/profile not specified.
+No shrink/annealing correction or heat-installation temperature assumed.
+
+
+V5 PET-CF PRINT REFINEMENT - 2026-11-24 (CURRENT)
+Four main well housings OD7.2 around4.2 bores; nominal radial wall1.5.
+Controller-post and well-housing roots filleted0.8. Existing head seats and
+approximately1.35 minimum bearing ledges unchanged to retain M2x4 engagement.
+Added reinforcement clears joint pad/spacer envelopes by0.2 without removing
+original support faces. Tested nominal gasket/joint overlaps zero.
+Rear lug roofs increased0.5 ->1.5 (topsZ2.5, holes stopZ1); root blends0.6
+and base lead chamfers0.15. Five USB/slider pocket tools recut after blending.
+Receiving pockets7.1 toZ2.8 then45deg cone toZ6.35, clearance0.3 unchanged.
+Top inner-skirt entry ramp extended about0.5 vertically; bottom opening and
+outer silhouette unchanged. All screws M2x4, same9 heatsets and placements.
+Active tips PrintStructuralBottom, PrintAssemblyTop, PrintPanelLugs.
+Revised parts valid single solids; tested nominal body/PCB/plate/button,
+port/gasket/joint/screw intersections zero. Full1.5 bore roof disks retained.
+Five STEP/STL pairs regenerated and validated, no test coupon.
+Layer adhesion, actual support needs, heat installation, pull-out/torque and
+PET-CF printer/filament fit remain physical validation items.
+
+
+SWITCHBOARD V2 CABLE VARIANT — 2026-11-27
+
+Separate source project: pcb/switchboard-v2/switchboard-v2.kicad_pro.
+J1 remains XUNPU FPC-0.5FX-10PWBH10 / C5343257 on the underside at
+(125.490,87.850), 180 degrees. Its physical pin/net assignments are reversed
+relative to the original switchboard. Use a 10-conductor, 0.5 mm pitch,
+nominal 0.3 mm contact-end SAME-FACE (Type A) FFC with this revision.
+The original switchboard requires an OPPOSITE-FACE (Type B) FFC.
+See the v2 J1 mapping table in DESIGN.md. With the controller connected to
+v2 through the same-face cable, controller pin 9 must reach v2 pin 2 (3V3),
+and controller pin 8 must reach v2 pin 3 (ROW0). Check ground and the remaining
+signals before power. Factory component population and bottom-side assembly
+remain the same. Review revised copper, drills and assembly files for this
+variant before any fabrication release. The existing task pcb:export still
+packages the original boards. Prototype operation and cable fit are pending.
+
+
+V5 PHYSICAL PRINT FIT - 2026-11-27
+Current case/v5/case-v5.FCStd replaces the original V5 at my request on
+2026-11-29; the corrected design replaces the original. PET-CF.
+BOM foam reference MaxCustom/MaxGaming90x130x2 PORON; actual grade/thickness
+not independently confirmed. Eight primary pads now6x4x2 free, four joint
+pads stay5x2.5x2. Open notches6.3 wide, R0.3, with0.15 side/end allowance.
+No inner border, raised holders or rigid guides. Floor backing only.
+Lower floor18.16 / land18.66 (0.5 deep); upper floor22.86 / land22.56
+(0.3 deep) in4deg frame. Plate1.7 from19.66..21.36; nominal installed foam
+1.5 on BOTH sides (25% compression). Foam stands proud of the recesses.
+Retention/feel/plate twisting require fit test.
+Switch holes14 and PCB/switch/keycap positions unchanged. Verify MX clips
+latch at the thicker printed plate; no PCB thickness change.
+Rear wall/panel now integrated into bottom; old panel mounts/holes removed.
+Seven M2x4 screws + seven purchased-type CNC Kitchen M2x3 heatsets:3 controller
+and4 top. Two former rear mounting screws/heatsets are no longer used.
+USB and slider profiles+0.1 per side(+0.2 overall), centers unchanged.
+Outer port mouths have0.15 lead bevels; button/socket geometry unchanged.
+Native source panel remains hidden construction only, excluded from exports.
+Four STEP/STL part pairs in build/print/v5/, no panel/coupon export.
+Install inserts, mount controller, fit external-insertion button, connect
+floating plate/PCB, fit primary/joint foam and nylon spacers, close Top Case,
+tighten underside screws gently and apply feet. Check button motion and
+underside battery-wire clearance. Foam adhesive backing remains unconfirmed.
+All changed parts valid single solids; tested nominal body/board/plate/button/
+foam/joint/screw/port intersections zero; pad supports24 mm2 each. Physical
+assembly, gasket compression and clip retention remain prototype checks.
+
+The integrated rear exterior has one flush analytic face; obsolete panel
+boundary slivers are filled. Functional internal port guides remain.
+
+
+V5 top-seat cleanup, 2026-11-29: each top indentation is one 6.3 × 7.15 mm
+R0.3 profile with a single flat floor, 0.3 mm deep. The total profile length
+includes 3 mm inward clearance beyond the foam. Old overlapping outlines
+are filled before recutting. Foam cut size and compression remain unchanged.
+Use the refreshed V5 top STEP/STL in the four-part ZIP.
+
+
+V5 button fit, 2026-11-29: actuator socket1.8 mm square ×1.8 deep
+(0.15 nominal clearance per side around1.5 actuator). Case slot6.5×4.5 R1.15;
+track13×7 R1.5, floorY7.9,0.15 mouth bevel. Minimum modeled case clearance
+0.4 mm throughout five sampled2 mm travel positions. Both physical fits
+need rechecking in PET-CF; socket grip/retention is not guaranteed by CAD.
+Other interfaces retain their separate fit allowances. A0.2 mm layer height
+specifies vertical layer spacing, not dimensional accuracy for holes/fits.
+
+
+Version consolidation, 2026-11-29: I requested replacing the broken original
+V5 with the corrected print design. Current
+CAD is `case/v5/case-v5.FCStd`; current four-part package is
+`build/print/v5/vibekbd-v5-print-parts-stl.zip`. Earlier V5 dimensions
+above are historical where superseded by the fit corrections.
+
+
+V5 MX plate correction,2026-11-29:1.6 mm switch-hole rims,1.7 mm web/tabs.
+One1 mm underside relief band around each14 mm hole removes0.1 mm.
+Gasket thickness/positions unchanged. Print plate seating face down; use
+0.1 mm layers or a verified equivalent to resolve the small step. Measure
+finished clip thickness and hole size before forcing switches. Cherry's
+mounting drawing is1.5 ±0.1 mm; the purchased switch SKU is unconfirmed.
+
+
+V5 gasket capture and supported ledges —2026-12-06 (CURRENT)
+Use the revised top, bottom and plate together. Cut eight8×6×2 mm primary
+pads; secondary four5×2.5×2 mm joint pads unchanged. Existing sheet is enough;
+no new material/hardware selected. Nominal primary installed thickness1.5 mm
+each,25% geometric compression. Plate tabs10 mm wide ×1.7 thick; clip rims1.6.
+Lower slots3 mm deep; upper seats1.2 mm deep. Slot10.6 wide gives0.3 side
+clearance. Bottom supports extend inward and have sloped ribs to the wall;
+top inward tips have backing ramps for the inverted print orientation.
+No flat hanging underside on these additions. Check slicer port support and
+plate0.1 mm rim relief separately; plate seating face down.
+Install inserts/controller as before. Place lower pads, lower the preassembled
+switch plate/PCB into the four slots, connect the FFC without trapping it,
+fit upper pads and existing case-joint foam/spacers, then close the top and
+fit the four shell screws. Tabs are located by the slots; primary foam is
+not a full perimeter sheet. Confirm gentle motion, no rattle/twist, button
+travel, cable/battery-wire clearance and switch latching before applying feet.
+Printed fit, foam firmness/settling and service access remain physical checks.
+Current ZIP contains exactly four STL files; no review/section docs, STEP or
+coupon. Power button/hardware unchanged. CAD/mesh checks are recorded locally.
+
+
+V5 solid-joint assembly —2026-12-06 (superseded by continuous rim below)
+Top/bottom contact on solid corner lands and both walls of every plate slot.
+Do not fit the four secondary case-joint foam pieces or nylon washers; their
+recesses are filled and references removed. Use eight primary8×6×2 foam
+pads only, still1.5 installed each. Tabs12 wide, slots12.6 wide; lower seat
+3.5 deep, upper1.2. Sloped support ribs retained/widened. Seven M2×4 screws,
+seven CNC Kitchen M2×3 heatsets and four feet unchanged.
+Reprint updated top/bottom/plate together; power button unchanged. Install
+inserts/controller, lower primary pads, plate/PCB and cable, upper primary
+pads, then the top. Tighten the four shell screws gently onto the solid
+lands; the floating plate should not be rigidly squeezed by the plastic.
+Check motion/twist/foam feel and actual cable/button/battery access. Current
+STL ZIP contains four files only. Slicer/support and physical fit need review.
+
+
+V5 continuous flat joint —2026-12-06 (CURRENT)
+Both rims now meet on one plane at localZ20.51 around the opening; old
+joint-foam/washer cuts and their sketches are deleted. Four recessed slots
+are2.35 mm deep on each half. Tabs12/slots12.6; eight primary8×6×2 mm pads,
+1.5 mm installed each. No secondary joint pads/spacers. Sloped ribs retained.
+Four shell screw seats and top insert interfaces are1.45354 mm higher in
+worldZ, keeping M2×4 engagement. Seven screws/inserts total, feet/button
+unchanged. Reprint both shells together; current plate remains compatible.
+Assemble lower pads, plate/PCB/cable, upper pads and top, then gently tighten
+to the continuous rim. Verify actual motion/foam grip and driver access.
+Current four-STL ZIP is regenerated and checked; no manufacturing release.
+
+
+V5 simplified construction —2026-12-06 (CURRENT)
+The original blank/cavity parameters now set the20.51 joint plane directly.
+There are no downstream rim-height-raising pads. Continuous contact is about
+923.7 mm²; eight8×6×2 primary pads still install at1.5 each around1.7 mm tabs.
+Tabs12/slots12.6,1.6 clip rims; no secondary joint pads/nylon spacers. The
+single combined slot/root-clearance cut replaces overlapping pocket cuts.
+Current top/bottom/plate/button exports pass solid/closed-mesh checks and
+replace the four-STL ZIP. Seven M2×4 screws/seven CNC Kitchen M2×3 inserts
+remain selected. Prior assembly/slicer checks still apply; physical fit pending.
+
+
+V5 full-history cleanup —2026-12-06 (CURRENT)
+The native plate now starts with its final 12 mm tabs and 1.7 mm thickness, with
+1.6 mm clip rims cut once. Controller insert holes start at 3.2 mm. Obsolete panel
+cuts, old head wells and correction stages are removed. All four final geometries
+compare unchanged; previous fit, assembly, foam and hardware instructions apply.
+Saved V5 and regenerated four-STL ZIP pass solid/closed-mesh checks. Physical
+print/foam/driver fit remains unverified by this history-only cleanup.
+
+
+V5 native shell rebuild —2026-12-06 (CURRENT)
+Both printed shells now have native sketch/loft/pad/pocket/fillet/chamfer histories;
+there are no stored upright bases or support-slope solids. Geometry and assembly
+instructions above remain applicable. The only final bottom change is a regular
+0.15 mm port entrance chamfer replacing the old curved edge tool (about 0.013 mm
+maximum measured section difference). Functional ports, gasket fit and hardware
+are unchanged; top/plate/button compare unchanged. Native solid/recompute and
+board/plate/foam clearance checks pass; refreshed exports are checked separately.
+No external regeneration script is needed. Physical fit remains to validate.
+
+
+V5 gasket history —2026-12-07: one seed ledge/seat per shell now generates all
+four positions through a native MultiTransform. Geometry and print/assembly/BOM
+requirements are unchanged; this is a construction-history cleanup only.
+
+
+V5 top lip —2026-12-07: removed the small one-sided backing protrusion inside the
+key opening. Foam-seat, plate-clearance and hardware dimensions are unchanged.
+The top seed now comprises the ledge and seat, without the extra backing ramp.
+Use the refreshed top STL; the other three printed part geometries are unchanged.
+
+
+V5 ledge inner edge —2026-12-07: top ledge reach is reduced0.5 mm by editing the
+existing seed sketch; the same MultiTransform still makes all four. Primary
+foam reference centres move0.5 mm radially outward on both halves. Pad sizes,
+compression and48 mm² support remain unchanged. Other printed part geometries
+are unchanged. Use the refreshed top STL; no extra cleanup feature or part.

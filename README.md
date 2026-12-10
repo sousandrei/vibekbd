@@ -14,10 +14,8 @@ Status as of 2026-11-16: the controller has a **58 × 35 mm battery-support outl
 - [Fabrication and assembly notes](docs/FABRICATION.md)
 - [KiCad project](pcb/controller/controller.kicad_pro), [schematic](pcb/controller/controller.kicad_sch), [controller PCB](pcb/controller/controller.kicad_pcb)
 - [Switch-board project](pcb/switchboard/switchboard.kicad_pro), [schematic](pcb/switchboard/switchboard.kicad_sch), [PCB](pcb/switchboard/switchboard.kicad_pcb) — outlined and electrically checked; assembly validation pending
-- [Case v1](case/v1/case-v1.FCStd): preserved printing candidate.
-- [Case v2](case/v2/case-v2.FCStd): machined shells with a flat isolated joint.
-- [Case v3](case/v3/case-v3.FCStd): overlapping skirt concealing the internal gasket joint.
-- [Case v4](case/v4/case-v4.FCStd): angled body and exterior styling study, with the same feet.
+- [Printed enclosure](case/README.md), [FreeCAD source](case/case.FCStd) — the single active case design, descended from the former V5 PET-CF prototype. Older designs are archived locally and ignored; a future machined variant will be developed separately.
+- Run `task case:export` for four validated STLs and `build/case/vibekbd-print-parts-stl.zip`. Generated packages stay out of Git.
 - `KiCAD-MCP-Server/`: local tooling checkout, separate from the keyboard design.
 
 ## Current priorities
@@ -37,11 +35,11 @@ pcb/controller/    Controller KiCad project, schematic and PCB
 pcb/switchboard/   Switchboard KiCad project, schematic and PCB
 pcb/footprints/    Shared project-local vibekbd.pretty library
 pcb/models/        Component models actually referenced by the PCBs
-case/              Existing enclosure CAD and references; managed separately
+case/              Active printed enclosure source, instructions and attribution
 scripts/           Project automation, including export_jlc.py
 docs/              Design, workflow, fabrication, ordering and datasheets
 firmware/          ZMK configuration and isolated Docker build scripts
-build/             Generated JLCPCB packages and checks (ignored)
+build/             Generated case and JLCPCB packages/checks (ignored)
 .cache/            Temporary recovery snapshots (ignored)
 Taskfile.yml       Firmware build/flash and PCB export commands
 ```
@@ -52,7 +50,7 @@ Run `task pcb:export` to validate both saved boards and publish `controller-gerb
 
 Generated outputs, recovery snapshots and KiCad editor state are ignored by Git. Keep only a recent recovery snapshot; prune old local history after accepting the current state. The installed `KiCAD-MCP-Server/` and `freecad-mcp/` checkouts remain in place and ignored to preserve active tool connections. KiCad 10 standard libraries and the controller's personal 3D models are external dependencies documented in [the workflow](docs/WORKFLOW.md).
 
-The PCB reorganization leaves `case/` unchanged, including its version folders, references and quotation files. Enclosure cleanup is a separate task.
+The enclosure has one active source, `case/case.FCStd`. Earlier versions and CNC quotations are retained locally under ignored `case/archive/`; reference downloads stay in ignored `case/reference/`. Save the source before exporting. A machining-specific design is deferred.
 
 The repository is local; no remote, upload or manufacturing release is implied. Commit hardware source and documentation together when a design decision changes.
 

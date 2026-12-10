@@ -31,6 +31,7 @@ __pycache__/
 # Local CAD imports/downloads and regenerated PCB STEP exports.
 # Used reference geometry is embedded in case.FCStd.
 /case/reference/
+/case/archive/
 
 # Regenerated CNC quotation STEP/PDF packages
 /case/*/quote/

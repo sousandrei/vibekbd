@@ -1,5 +1,35 @@
 # KiCad and MCP workflow
 
+## Printed-case export
+
+The active source is [case/case.FCStd](../case/case.FCStd). Save it in FreeCAD,
+then run `task case:export` (or `python3 scripts/export_case.py`). The exporter
+uses installed FreeCAD's command-line interpreter; set `FREECAD_CMD` for another
+installation. No MCP session or additional Python environment is required.
+It works from a temporary copy, recomputes all four native bodies, validates
+solids/closed mesh readbacks and checks ZIP membership/CRC. It records source
+and output SHA-256 hashes, detects source changes during export and only then
+replaces the managed output directory. Output: ignored `build/case/`, with four
+STLs, `vibekbd-print-parts-stl.zip`, and `export-checks.json`. The ZIP contains
+only the four STLs, in millimetres and the recorded starting print orientations.
+A failed export returns an error and preserves the previous package. It does
+not save CAD, use unsaved GUI edits, upload files or release for manufacture.
+User/system FreeCAD preferences are isolated in the temporary export job.
+
+GitHub preparation on 2026-12-10 removed the obsolete enclosure CAD blobs from
+`main` history while retaining all 24 commits and their non-CAD source content.
+The current printed model is introduced at the canonical path above. Ignored
+local recovery bundles and application-owned checkpoint refs are retained for
+recovery; those are not the public branch history. Publish the selected branch,
+not an all-refs mirror. No remote or upload was configured by the cleanup.
+
+Older designs/quotes are ignored under `case/archive/`; raw reference imports
+remain ignored under `case/reference/`. A few selected review images are in
+`docs/images/case/`. Dated case/export paths in the log below are historical.
+Run `python3 -m unittest discover -s scripts/tests` for publication-safety tests;
+run the real export for FreeCAD/mesh validation.
+
+
 ## Local environment
 
 The design currently runs in KiCad 10.0.8 on macOS Apple Silicon. The board editor has live IPC enabled. Prefer MCP for edits; guide me through UI work.
@@ -257,20 +287,31 @@ V1 was moved byte-for-byte from the former `case/case.FCStd` location to
 `case/v1/case-v1.FCStd`; all three enclosure versions now have their own
 folders. The shared `case/LICENSES.txt` still covers embedded reference models.
 
-V4 study: `case/v4/case-v4.FCStd`, label `Case v4`. Root `KeyboardAssembly`
-is now level/identity. `AngledDeck` carries the 4-degree plate/switchboard,
-switches/keycaps and gasket/spacer groups; controller/insert/button stay level.
-Bottom tip `AngledBottomFinish` is labelled Upright bottom case, top tip is
-`UprightTopFinish`, insert tip `InsertFaceEdgeBreak`. The former global tilt,
-underside wedge and tapered-insert feature are superseded. Shell finishes
-are stored BREP results and require coordinated regeneration with deck pose
-when angle/upstream geometry changes. See DESIGN.md for current datums,
-vertical screw seats, manufacturing limitations and validation.
+V4: `case/v4/case-v4.FCStd`, label `Case v4`. Root `KeyboardAssembly`
+is level/identity. As of 2026-11-19 its tree contains Reference Parts,
+Switch Plate, Top Case, Bottom Case, Rear Insert and Power Button. The
+former shared `AngledDeck` container and overlapping logical groups were
+removed. Reference Parts is an identity App::Part containing both PCBs,
+Switches, Keycaps, FFC, Plate Gaskets, Case Joint Pads and Spacers,
+Fasteners and Feet. Every reference has one physical parent.
+
+The switchboard and Switch Plate retain their world poses directly;
+Switches, Keycaps and the two gasket/spacer containers retain the previous
+4-degree deck transform. Controller, fasteners, feet and FFC remain level
+or world-positioned as before. All 45 affected placements were unchanged
+by the cleanup. Each reference can now be toggled without a hidden shared
+angled parent suppressing it. Switch Plate remains a designed component.
+
+Bottom tip is `ShortScrewSeats` (M2x4 screw seats), based on
+`AngledBottomFinish`; top tip is `UprightTopFinish`, insert tip
+`InsertFaceEdgeBreak`. Stored BREP finishes require coordinated regeneration
+with the plate/reference poses when angle/upstream geometry changes. See
+DESIGN.md for datums, screw seats and manufacturing/validation limits.
 
 ### V4 CNC estimate exports
 
 Local generated package: `case/v4/quote/` (ignored). Export only
-`AngledBottomFinish` and `UprightTopFinish` as separate STEP solids,
+`ShortScrewSeats` (finished bottom) and `UprightTopFinish` as separate STEP solids,
 with same-named PDF thread-location sheets. The full assembly, printed
 insert/button and plate are outside this CNC quote scope. Current sheets
 request five bottom and four top M2x0.4 threads, with provisional full-thread
@@ -278,3 +319,172 @@ depths explicitly subject to shop review. STEP re-import checks validate
 single-solid topology and envelopes; they do not validate tool/fixture access.
 Upload each part separately for a quantity-one 6061 estimate; compare finish
 options before making a purchasing decision. No external upload is automated.
+
+### Initial V5 printed case (superseded by the fit corrections below)
+
+`case/v5/case-v5.FCStd` is an independent PET-CF candidate using purchased-type
+CNC Kitchen M2x3 inserts. Current body tips: PrintStructuralBottom,
+PrintAssemblyTop, MultiTransform001 (plate), ButtonFaceFillet and
+PrintPanelLugs. Earlier printed-mount features remain as source history. Stored finishing shapes keep source links / RebuildData;
+regenerate after upstream edits. Reference insert envelopes are not printable
+parts. V4 remains the machined candidate.
+
+Generated STEP/STL and validation metadata belong in ignored build/print/v5/.
+Export only the five designed body tips; no optional test coupon. Remove assembly placement before orienting copies for print,
+normalize each copy near zero and use mm. Current export rotations about X:
+top176deg, bottom0, plate0, button-90, panel-90. Source assembly is unchanged
+by export. Validate every STEP as one solid and every STL as closed before
+packaging. Physical assembly,
+heat installation and strength checks are still pending.
+
+### V5 fit-adjusted print case
+
+Current print candidate: `case/v5/case-v5.FCStd`. Tips FitBottomCase,
+FitTopCase, FitSwitchPlate and ButtonFaceFillet. Rear panel is integrated;
+its old source tree is under hidden Construction, excluded from export.
+Seven screw/insert references remain. Foam references are6x4 with1.5 mm
+installed height on both sides from2 nominal free. Plain open seats0.5 mm
+lower/0.3 mm upper deep; no raised guide geometry. Row38–47 values and RebuildData are
+references for regenerating the stored final shapes, not live shape drivers.
+Export only four active bodies to ignored build/print/v5/; rotations about X:
+top176, bottom0, plate0, button-90. Normalize exported copies near zero and
+check one valid solid per STEP / closed mesh per STL. No coupon or rear panel.
+Progress screenshots are in ignored build/print/comparison/v5-*.png.
+
+
+V5 refinement: final tips retain their IDs. Open foam notches use 6.3 mm
+width and 0.15 mm edge allowance; floors local Z18.16 / Z22.86. Foam
+references install at 1.5 mm each. Spreadsheet rows38–47 and final-tip
+RebuildData record the revised dimensions. The rear exterior was rebuilt
+as an analytic plane and unified, with old panel-edge slivers filled.
+Regenerate four-part exports after any change; do not reuse the previous
+6.8 × 4.8 mm enclosed-pocket package.
+
+
+V5 top seats, 2026-11-29: FitTopCase restores the old pocket footprints and
+recuts four single 6.3 × 7.15 mm R0.3 profiles. Underside and recess-floor
+surfaces are analytic planes unified after the cut, avoiding the old spline/
+plane divider and combined outline. Final-tip RebuildData records this.
+
+
+V5 button allowance, 2026-11-29: ButtonSocketSketch constraints8/9 are1.8 mm;
+constraints10/11 are32.7/3.195 mm, preserving the socket center. Native
+ButtonFaceFillet recomputes successfully. FitBottomCase RebuildData records
+the enlarged slot/track andY7.9 track floor. Export the updated native button
+and stored bottom finish; other print parts remain unchanged.
+
+
+Version consolidation, 2026-11-29: I requested replacing the broken original
+V5 with the corrected print design. Current
+CAD is `case/v5/case-v5.FCStd`; current four-part package is
+`build/print/v5/vibekbd-v5-print-parts-stl.zip`. Earlier V5 dimensions
+above are historical where superseded by the fit corrections.
+
+
+V5 MX rims,2026-11-29: FitSwitchPlate stores six16 mm square underside
+reliefs,0.1 mm deep, leaving1.6 mm switch-hole walls with1.7 mm gasket tabs.
+SpreadsheetB48 records clip-rim thickness; RebuildData records source drawing.
+Plate export now rotates180° X (seating face down), superseding0° flat export.
+
+
+### V5 captured gasket tabs —2026-12-06
+
+Active tips: CapturedGasketBottom (MachinedBottomBody), CapturedGasketTop
+(MachinedTopBody), CapturedGasketPlate (Body), ButtonFaceFillet (PowerButtonBody).
+Previous finishes remain hidden and linked via SourceFinish. Final RebuildData
+records broadened tabs/seats, plate-outline clearance and sloped gussets.
+Foam references remain under Plate Gaskets, now8×6 with1.5 installed height.
+Spreadsheet B38 lower depth3, B47 upper depth1.2; rows49–53 record pad length,
+tab width/clearance and lip heights. No PCB/reference poses changed.
+Export rotations remain top176, bottom0, plate180, button-90° aboutX;
+normalize copies only. Validate single-solid STEP/closed STL, package only
+four STLs in build/print/v5/vibekbd-v5-print-parts-stl.zip. Temporary
+review/section documents are closed; screenshots are ignored local artifacts.
+
+
+### V5 solid shell joint —2026-12-06
+
+Active tips SolidJointBottom, SolidJointTop, WideTabPlate, ButtonFaceFillet.
+Prior CapturedGasket finishes remain hidden source history. CaseJointParts
+and its eight foam/spacer references are removed. B21 contact gap0; old
+spacer/pad seat referencesB22/B23 zero. Tab widthB50=12; lower lipB52=21.66;
+lower depthB38=3.5. RebuildData records solid lands and recut2.4 screw passages.
+Export rotations remain176/0/180/-90° X for top/bottom/plate/button. Only the
+four STLs enter the ZIP; no secondary joint pads/spacers in assembly.
+
+
+### V5 continuous rim construction —2026-12-06
+
+Obsolete joint-pad/washer sketch/Pocket operations are deleted. FootSeats
+rebases to ShellRecessEdgeBreak; native histories recompute. Print sources
+regenerate their restored native geometry through the existing deck transform.
+FlatBottomSource/FlatTopSource feed real BottomJointProfile→BottomJointRim and
+TopJointProfile→TopJointRim Pads. Native ledge/recess/root-clearance sketches
+and Pockets follow, then native head/insert pocket features. Active tips:
+Flat_Shell_Clearances / Flat_Front_Insert_Bores / WideTabPlate / ButtonFaceFillet.
+Joint planeB54=20.51; lower/upper recessB38/B47=2.35; lip referencesB52/B53=20.51.
+B55 records1.45354 worldZ hardware shift. Four shell screws/top inserts move
+as references with the new pockets; PCB/plate poses unchanged. Export rotations
+and STL-only package remain unchanged. Temporary review docs are closed.
+
+
+### V5 compact native history —2026-12-06 (superseded by native shell rebuild below)
+
+RimHeightB8=20.51 drives the original blank/cavity heights; top cavity bounds
+link to BottomCavitySketch. Obsolete gasket/seam/CNC pilot operations and their
+superseded post-checkpoint finishes are removed. After InsetLedgeEdgeBreak,
+bottom geometry is PrintedBase→Ledges→LedgeSlopes→PlateSlots→RearHeadSeats→
+FrontHeadSeats, with four descriptive sketches. Top finishes at
+FrontInsertSeats. The upright print conversion is stored with NativeSource/
+RebuildData; regenerate it after native template edits. Subsequent ledge/slot/
+hardware operations are native Pads/Pockets except the grouped support slopes.
+Source/check/export conventions and four-STL-only ZIP are unchanged.
+
+
+Full-history audit: obsolete rear-panel cuts/edge breaks, original CNC head wells,
+the no-op ScrewPassages and unused rear-panel construction are removed. Original
+controller bores are 3.2 mm. Plate tip FinalClipThickness follows native final-tab
+Pad, switch-hole Pocket and clip-relief Pocket; old thickness/tab revision stages
+are removed. ButtonFace follows ButtonCorners directly without the buried tip
+fillet. Before/after boolean differences are zero for all four finished solids.
+Recompute and save before export; export-checks.json records these comparisons
+and the saved-source hash. Four closed STL meshes only belong in the print ZIP.
+
+
+### V5 native shell history —2026-12-06 (CURRENT)
+
+Both shells now rebuild using native FreeCAD sketches, ruled lofts, pads, pockets,
+fillets and chamfers. Stored upright-base/support-slope solids and their obsolete
+source templates are deleted. No Python proxy, external module or conversion
+regeneration is required. Edit named profiles, feature lengths and inclined
+support datum planes, then recompute. Ruled deck profiles use analytic ellipse
+arcs to keep exterior walls upright at the 4° deck angle. Tree order follows the
+BaseFeature chain. A normal saved-document reload/recompute verifies persistence.
+
+Active final tips stay FrontHeadSeats / FrontInsertSeats; plate FinalClipThickness
+and button ButtonFaceFillet are unchanged. Compare against the live recovery
+snapshot after edits. Current top/plate/button shapes are unchanged; only the
+bottom port entrance edge breaks differ by about 0.013 mm in measured sections.
+Check solids, invalid states, shell/board/plate/foam intersections and export
+readbacks. Export-checks.json records the native chains and saved-source hash.
+Package exactly four oriented STLs; STEP/check metadata stay outside the ZIP.
+
+
+V5 gasket-pattern editing —2026-12-07: edit the single gasket ledge/seat seed in
+each shell. Four gasket ledges is a native MultiTransform with two PolarPatterns:
+Side placement (90°, two instances) and Opposite pair (180°, two instances).
+Do not add independent copies. The offset side axis accounts for the rectangular
+layout; both axes are normal to the 4° deck. Datum axes are unattached construction
+references. Recompute and reload checks pass; finished geometry is unchanged.
+
+
+V5 top lip cleanup —2026-12-07: TopGasketBacking1 and its sketch/datum are removed.
+TopGasketPattern originals are TopLedgeSeed and TopSeatSeed. The final top loses
+only the measured 1.769070 mm³ protrusion; seat and hardware geometry stay intact.
+
+
+V5 ledge inner-edge correction —2026-12-07: edit TopLedgeSeedOutline, not each
+instance. Inner radial edge is now Y1.0 in the rear seed; all four positions
+still derive from the existing MultiTransform. No operation was added. Foam
+references shift0.5 mm outward to retain full48 mm² support. Recompute/reload
+and solid checks pass; export metadata records the actual source-profile edit.

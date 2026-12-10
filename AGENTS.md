@@ -6,7 +6,7 @@ This is a hardware project for a six-key wireless mechanical macropad: XIAO nRF5
 
 The active hardware projects are `pcb/controller/controller.kicad_pro` and `pcb/switchboard/switchboard.kicad_pro`, each with matching `.kicad_sch` and `.kicad_pcb` files. Shared PCB footprints are project-local in `pcb/footprints/vibekbd.pretty/` (`vibekbd`); preserve their enlarged socket annular rings and matching schematic assignments. `KiCAD-MCP-Server/` is a tooling checkout, not the hardware source. Do not modify its implementation merely to accomplish routine board edits. Do not edit archived snapshots under `.cache/backups/`.
 
-PCB automation is `scripts/export_jlc.py` (`task pcb:export`, legacy alias `task hardware:export`); generated packages belong in ignored `build/jlcpcb/`. Keep `case/` as the separate enclosure workspace; the PCB reorganization did not move or edit it.
+PCB automation is `scripts/export_jlc.py` (`task pcb:export`, legacy alias `task hardware:export`); generated packages belong in ignored `build/jlcpcb/`. Keep `case/` as the separate enclosure workspace. Its only active enclosure source is `case/case.FCStd`, targeting 3D printing. Older versions and quotations are local-only under ignored `case/archive/`; do not promote them as active machining designs. `task case:export` runs `scripts/export_case.py` using installed FreeCAD and publishes checked, generated files under ignored `build/case/`. Save the model first; exports must not save or modify its source.
 
 ## Working with the user
 
