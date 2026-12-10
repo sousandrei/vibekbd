@@ -1,10 +1,24 @@
+#include <physical_layouts.dtsi>
 #include <dt-bindings/gpio/gpio.h>
 #include <dt-bindings/zmk/matrix_transform.h>
 
 / {
     chosen {
         zmk,kscan = &kscan0;
-        zmk,matrix-transform = &vibekbd_transform;
+        zmk,physical-layout = &vibekbd_layout;
+    };
+
+    vibekbd_layout: physical_layout {
+        compatible = "zmk,physical-layout";
+        display-name = "vibekbd 3x2";
+        transform = <&vibekbd_transform>;
+        kscan = <&kscan0>;
+        keys = <&key_physical_attrs 100 100   0   0 0 0 0>,
+               <&key_physical_attrs 100 100 100   0 0 0 0>,
+               <&key_physical_attrs 100 100 200   0 0 0 0>,
+               <&key_physical_attrs 100 100   0 100 0 0 0>,
+               <&key_physical_attrs 100 100 100 100 0 0 0>,
+               <&key_physical_attrs 100 100 200 100 0 0 0>;
     };
 
     kscan0: kscan {

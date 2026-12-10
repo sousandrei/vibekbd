@@ -1,4 +1,5 @@
 name: vibekbd
 build:
+  cmake: .
   settings:
     board_root: .

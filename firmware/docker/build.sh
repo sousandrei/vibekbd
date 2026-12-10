@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd /workspace
+build_dir=build/vibekbd
 if [[ ! -d .west ]]; then
     west init -l config
 fi
@@ -16,9 +17,16 @@ if [[ ! -f .manifest.sha256 ]] || \
 fi
 # Each task uses a fresh container, so register Zephyr in this container too.
 west zephyr-export
-west build -p always -s zmk/app -d build/vibekbd -b xiao_ble//zmk -- \
-    -DZMK_CONFIG=/workspace/config -DZMK_EXTRA_MODULES=/vibekbd -DSHIELD=vibekbd
+# Reuse the generated build when its dependencies have the same pinned revisions.
+if [[ -f "$build_dir/.manifest.sha256" && -f "$build_dir/CMakeCache.txt" &&
+      -f "$build_dir/build.ninja" && "$(cat "$build_dir/.manifest.sha256")" == "$manifest_hash" ]]; then
+    west build -d "$build_dir"
+else
+    west build -p always -s zmk/app -d "$build_dir" -b xiao_ble//zmk -S studio-rpc-usb-uart -- \
+        -DZMK_CONFIG=/workspace/config -DZMK_EXTRA_MODULES=/vibekbd -DSHIELD=vibekbd
+    printf '%s\n' "$manifest_hash" > "$build_dir/.manifest.sha256"
+fi
 mkdir -p artifacts
-cp build/vibekbd/zephyr/zmk.uf2 artifacts/vibekbd-v1.uf2
-cp build/vibekbd/zephyr/zmk.elf artifacts/vibekbd-v1.elf
+cp "$build_dir/zephyr/zmk.uf2" artifacts/vibekbd-v1.uf2
+cp "$build_dir/zephyr/zmk.elf" artifacts/vibekbd-v1.elf
 sha256sum artifacts/vibekbd-v1.uf2 > artifacts/SHA256SUMS
