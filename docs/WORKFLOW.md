@@ -41,25 +41,31 @@ The design currently runs in KiCad 10.0.8 on macOS Apple Silicon. The board edit
 | Switchboard project | `/Users/sousa/workspace/andrei/kbd/pcb/switchboard` |
 | Shared footprint library | `/Users/sousa/workspace/andrei/kbd/pcb/footprints/vibekbd.pretty` |
 | Local PCB models | `/Users/sousa/workspace/andrei/kbd/pcb/models` |
-| MCP server checkout | `/Users/sousa/workspace/andrei/kbd/KiCAD-MCP-Server` |
-| Bun | `/opt/homebrew/bin/bun` |
-| Existing Python environment | `/Users/sousa/workspace/andrei/kbd/KiCAD-MCP-Server/.venv/bin/python` |
+| Shared MCP root | `/Users/sousa/workspace/andrei/MCPs` |
+| KiCad MCP binary | `/Users/sousa/workspace/andrei/MCPs/copperpour/copperpour` |
+| FreeCAD MCP checkout | `/Users/sousa/workspace/andrei/MCPs/freecad-mcp` |
+| KiCad bundled Python | `/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3` |
 | KiCad CLI | `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli` |
 | Personal 3D models | `/Users/sousa/Library/KiCAD/3dmodels` |
 
-The MCP environment was created using `uv` with KiCad's bundled Python/system packages. It includes `kipy`, `pcbnew`, `sexpdata`, PyMuPDF and Pillow. Reuse it; do not install globally. Additional dependencies need my approval.
+The desktop MCP configuration is machine-specific and lives in
+`/Users/sousa/.codex/config.toml`. Inspect it rather than replacing it wholesale.
+The `kicad` entry now launches [Copperpour](https://github.com/Copperpour/Copperpour)
+v0.16.1, using the official Apple Silicon standalone binary with `--client codex`.
+It discovers KiCad's CLI and live IPC socket automatically. No KiCad plugin UI
+installation or additional Python environment is required for this MCP server.
+Restart the desktop app after changing MCP configuration.
 
-The registered local server uses Bun with `dist/index.js`, working directory at the server checkout, and these environment values:
+The `freecad` entry uses `/opt/homebrew/bin/uv --directory
+/Users/sousa/workspace/andrei/MCPs/freecad-mcp run --no-sync freecad-mcp
+--host 127.0.0.1`. Its existing isolated environment moved with the checkout;
+entry-point and editable-install paths were updated without installing packages.
+The FreeCAD addon remains separately installed in FreeCAD's user data directory.
+Open FreeCAD and start its MCP addon RPC server for live tools.
 
-```text
-KICAD_PYTHON=/Users/sousa/workspace/andrei/kbd/KiCAD-MCP-Server/.venv/bin/python
-PYTHONPATH=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/lib/python3.9/site-packages
-KICAD_AUTO_LAUNCH=false
-KICAD_MCP_TOOLBOXES=core
-LOG_LEVEL=warn
-```
-
-The server was initially configured for the desktop client and successfully used after restart. Treat client configuration as machine-specific; inspect it rather than replacing it wholesale.
+The former `KiCAD-MCP-Server` checkout and its virtual environment were removed.
+PCB exports use only the standard library and KiCad's bundled `pcbnew` module.
+Do not install dependencies globally; additional installations need approval.
 
 ## Editing the active board
 
@@ -69,18 +75,15 @@ The server was initially configured for the desktop client and successfully used
 4. Apply changes through MCP. If a needed operation is missing, use KiCad's IPC API and explain the fallback. No UI clicking is needed for routine routing.
 5. Refill copper zones, save the live board, and validate the saved result. Do not overwrite externally changed files blindly.
 
-Some server toolboxes are loaded dynamically. The client may not expose their newly loaded tools until reconnecting. An MCP SDK client using the existing local Bun installation has been used to call those tools. This is still MCP; do not install another server to work around tool visibility.
+Copperpour loads toolsets dynamically using `list_toolboxes` and `load_toolset`.
+The client may need to reconnect before newly loaded tools become available.
+Prefer its live IPC operations, with KiCad running and its API enabled. A missing
+IPC socket is not permission to edit the saved file over unsaved live changes.
 
-Direct IPC is available from the existing environment:
-
-```python
-from kipy import KiCad
-board = KiCad().get_board()
-live_pcb_text = board.get_as_string()
-# Inspect first; make targeted edits with undo commits where possible.
-# board.refill_zones()
-# board.save()
-```
+For a missing operation, prefer KiCad's official IPC API. The removed server's
+`kipy` environment is no longer available; do not assume its old Python examples
+or paths work. KiCad's bundled `pcbnew` is available for validated offline
+exports, but it does not connect to the live editor.
 
 A local socket permission failure may require execution permission from the host. Do not interpret a permission failure as a reason to change KiCad settings or discard the live board.
 
@@ -91,8 +94,12 @@ For offline `pcbnew` work, avoid removing tracks with the problematic SWIG `boar
 ### JLCPCB package export
 
 Run `task pcb:export` from the repository root after saving the hardware
-projects. It uses the existing `KiCAD-MCP-Server/.venv` with KiCad's `pcbnew`
-module and the installed KiCad CLI; no dependencies are installed. The script
+projects. It uses KiCad's bundled Python with its `pcbnew` module and the
+installed KiCad CLI; no MCP checkout, virtual environment or dependency
+installation is needed. The default interpreter is
+`/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3`.
+For another installation, set `KICAD_PYTHON` to a Python interpreter that can
+import the matching KiCad `pcbnew` module; `KICAD_CLI` can override the CLI path. The script
 is [scripts/export_jlc.py](../scripts/export_jlc.py), with exact reviewed
 factory part mappings and explicit manual-install exclusions. A changed
 population, footprint, board size or failed electrical check stops the export.
@@ -227,6 +234,24 @@ Subsequent enclosure work added the separate frame/bottom, mounting features
 and descriptive tree labels; the current CAD state is documented in DESIGN.md.
 FreeCAD internal object IDs were retained when labels were simplified.
 
+## PCB revision policy and history review — 2026-12-10
+
+Use one active project each at `pcb/controller/` and `pcb/switchboard/`.
+The current switchboard is the same-face FFC revision formerly called v2;
+its original counterpart is in ignored `pcb/archive/switchboard-v1/`.
+Archive names record deliberate major checkpoints; do not generate numbered
+copies for ordinary edits. Update canonical files and commit normally.
+`task pcb:export` never selects archives and verifies the expected J1 nets.
+
+Before the new cleanup commits, all 25 commits on `main` had conventional
+subjects. The reachable history contained no generated firmware, editor history,
+backup directories or tooling checkouts. Its largest PCB asset was the genuine
+Kailh STEP (552,289 bytes); historical PCB text files were below 300 KB. The
+largest overall blob was the current, intentional FreeCAD source (4,420,373
+bytes). No additional PCB history rewrite was warranted. Local Codex checkpoint
+refs/objects are not part of a normal push of `main`; their size must not be
+confused with the public branch history. Nothing was pushed.
+
 ## Repository organization and recovery — 2026-11-16
 
 Editable PCB sources are in `pcb/controller/` and `pcb/switchboard/`.
@@ -252,8 +277,11 @@ prune obsolete local snapshots after accepting the current state.
 
 `case/` and all its files, including references, versions, automatic backups
 and quotation packages, were left untouched for separate enclosure cleanup.
-The installed `KiCAD-MCP-Server/` and `freecad-mcp/` checkouts remain at their
-configured paths, ignored by Git, so active MCP connections keep working.
+At that point the MCP checkouts remained in the repository. They were later
+moved/replaced as described above: FreeCAD MCP now lives in the shared MCP root,
+Copperpour replaces the old KiCad server, and neither needs a project ignore
+entry. The old KiCad environment was removed after migrating PCB exports to
+KiCad's bundled Python.
 Firmware source and its dependency/build cache are unchanged.
 
 After the move, both boards passed configured DRC, connectivity, schematic

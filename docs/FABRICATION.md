@@ -1,5 +1,17 @@
 # Fabrication and assembly notes
 
+CURRENT ACTIVE SWITCHBOARD - 2026-12-10
+Only pcb/controller/ and pcb/switchboard/ are active. The switchboard is the
+same-face (Type A) FFC revision, formerly developed in switchboard-v2/.
+Original manufactured V1 is local-only in ignored pcb/archive/switchboard-v1/.
+Current switchboard J1: 1 GND, 2 3V3, 3 ROW0, 4 ROW1, 5/6 unused,
+7 SR_DATA, 8 SR_CLK, 9 SR_LATCH, 10 GND. Controller interface unchanged;
+cable connects controller pin N to switchboard pin 11-N. Use this mapping
+for current orders; older pin-to-pin notes below describe V1.
+Current switchboard: 165 segments, 27 vias; 39 PTH / 18 NPTH drill hits.
+Component placement/outline remain unchanged. No case files were changed.
+
+
 Current printed case (2026-12-10): save `case/case.FCStd`, then run
 `task case:export`. The checked four-STL package is
 `build/case/vibekbd-print-parts-stl.zip`; the adjacent manifest identifies the
@@ -38,6 +50,13 @@ Ordinary non-plated rounded cutout: X137.67..142.67, Y82.4..86.272823,
 5 x 3.872823 mm, R0.5. Minimum solder-land copper to window is 0.6 mm.
 No copper or drill intersects its edge. Actual module contact centers remain
 (139.172512,83.272823) and (141.172512,83.272823), exposed in the window.
+
+Hand-solder access clarification - 2026-11-27: underside U1 pad 27 is an
+additional GND contact and may remain UNSOLDERED. Solder the accessible side
+GND pad 13 properly; it provides the module-to-carrier ground connection.
+Pad 27 needs no access hole or rework. Unused SWD/EN pads 24-26 also do not
+need soldering for normal operation. This is an assembly clarification only;
+the PCB geometry and net assignments are unchanged.
 
 Assembly: tack module side pads, then join the two module underside battery
 contacts to their corresponding bottom lands with short insulated wires.

@@ -4,9 +4,17 @@
 
 This is a hardware project for a six-key wireless mechanical macropad: XIAO nRF52840 Plus, ZMK, two PCBs, aluminum case. Read `README.md`, `docs/DESIGN.md`, and `docs/FABRICATION.md` before design changes. `docs/WORKFLOW.md` records the local tools and validation procedure.
 
-The active hardware projects are `pcb/controller/controller.kicad_pro` and `pcb/switchboard/switchboard.kicad_pro`, each with matching `.kicad_sch` and `.kicad_pcb` files. Shared PCB footprints are project-local in `pcb/footprints/vibekbd.pretty/` (`vibekbd`); preserve their enlarged socket annular rings and matching schematic assignments. `KiCAD-MCP-Server/` is a tooling checkout, not the hardware source. Do not modify its implementation merely to accomplish routine board edits. Do not edit archived snapshots under `.cache/backups/`.
+The active hardware projects are `pcb/controller/controller.kicad_pro` and `pcb/switchboard/switchboard.kicad_pro`, each with matching `.kicad_sch` and `.kicad_pcb` files. Shared PCB footprints are project-local in `pcb/footprints/vibekbd.pretty/` (`vibekbd`); preserve their enlarged socket annular rings and matching schematic assignments. MCP installations live outside the repository in `/Users/sousa/workspace/andrei/MCPs`: Copperpour for KiCad and `freecad-mcp` for FreeCAD. Do not modify their implementations merely to accomplish routine design edits. Do not edit archived snapshots under `.cache/backups/`.
 
 PCB automation is `scripts/export_jlc.py` (`task pcb:export`, legacy alias `task hardware:export`); generated packages belong in ignored `build/jlcpcb/`. Keep `case/` as the separate enclosure workspace. Its only active enclosure source is `case/case.FCStd`, targeting 3D printing. Older versions and quotations are local-only under ignored `case/archive/`; do not promote them as active machining designs. `task case:export` runs `scripts/export_case.py` using installed FreeCAD and publishes checked, generated files under ignored `build/case/`. Save the model first; exports must not save or modify its source.
+
+Keep exactly one active controller and switchboard project at the canonical
+paths above. Current switchboard is the same-face (Type A) cable revision,
+formerly called switchboard-v2; the original is local-only in ignored
+`pcb/archive/switchboard-v1/`. Normal iterations use Git, not new version
+folders. Make a version-named archive only when I explicitly request a major
+checkpoint. The exporter must validate the current J1 mapping, not silently
+select a historical board. Do not restore or automatically export archives.
 
 ## Working with the user
 
@@ -14,7 +22,7 @@ PCB automation is `scripts/export_jlc.py` (`task pcb:export`, legacy alias `task
 - Prefer the installed KiCad MCP tools. For UI operations, guide the user so they learn; do not click through the UI on their behalf unless explicitly asked.
 - If MCP lacks an operation, explain the limitation and prefer KiCad's live IPC API. Use offline editing only when it can be reconciled safely with the live board.
 - Continue authorized, reversible work without repeatedly asking for confirmation. Ask when an unresolved choice changes scope or needs information the project does not contain.
-- Do not install software or dependencies without user approval. Use `uv` and an isolated environment for approved Python dependencies; the existing MCP environment is `KiCAD-MCP-Server/.venv`.
+- Do not install software or dependencies without user approval. Use `uv` and an isolated environment for approved Python dependencies; FreeCAD MCP has its own environment under `/Users/sousa/workspace/andrei/MCPs/freecad-mcp/.venv`. Copperpour is a standalone binary. PCB exports use KiCad’s bundled Python directly and require no separate environment.
 - Do not send support tickets/messages, upload design files externally, place orders, or release for manufacture without explicit authorization. The user plans to handle JLCPCB support if needed.
 
 ## Preserve the live design

@@ -1,10 +1,7 @@
-# Separate local tooling checkout (not part of the hardware repository)
-/KiCAD-MCP-Server/
-/freecad-mcp/
-
 # Generated output and local recovery data
 /build/
 /.cache/
+/pcb/archive/
 *-backups/
 
 # KiCad local/editor state and recovery files
@@ -32,6 +29,9 @@ __pycache__/
 # Used reference geometry is embedded in case.FCStd.
 /case/reference/
 /case/archive/
+
+# Local editor history (the Git history is the shared source of revisions).
+.history/
 
 # Regenerated CNC quotation STEP/PDF packages
 /case/*/quote/

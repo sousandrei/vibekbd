@@ -45,6 +45,15 @@ OMIT = {
 BOARDS = {"controller": (123.6, 102.0, 58.0, 35.0, "top"),
           "switchboard": (96.915, 92.8, 57.15, 38.1, "bottom")}
 
+# Current switchboard compensates for the measured same-face cable reversal.
+# Refuse an obsolete pinout rather than silently exporting a different revision.
+J1_NETS = {
+    "controller": {"1": "GND", "2": "SR_LATCH", "3": "SR_CLK", "4": "SR_DATA",
+                   "5": "ROW3", "6": "ROW2", "7": "ROW1", "8": "ROW0", "9": "3V3", "10": "GND"},
+    "switchboard": {"1": "GND", "2": "3V3", "3": "ROW0", "4": "ROW1",
+                    "7": "SR_DATA", "8": "SR_CLK", "9": "SR_LATCH", "10": "GND"},
+}
+
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -102,6 +111,9 @@ def main():
                for f in board.GetFootprints() for p in f.Pads()):
             raise RuntimeError(f"Unexpected castellated feature on {name}; review manufacturing options")
         fps = {f.GetReference(): f for f in board.GetFootprints()}
+        interface = {p.GetNumber(): p.GetNetname().lstrip("/") for p in fps["J1"].Pads()}
+        if any(interface.get(pin) != net for pin, net in J1_NETS[name].items()):
+            raise RuntimeError(f"Unexpected {name} J1 pinout; check active revision and cable compatibility")
         if set(fps) != set(PARTS[name]) | OMIT[name]:
             raise RuntimeError(f"Review changed component population on {name}: {set(fps)}")
         for ref, (_, _, expected) in PARTS[name].items():
@@ -218,7 +230,7 @@ def main():
             if "METRIC" not in text or "M30" not in text:
                 raise RuntimeError(f"Incomplete/nonmetric drill file: {p}")
             drill_hits[p.name] = sum(line.startswith("X") for line in text.splitlines())
-        expected_drills = (22, 5) if name == "controller" else (31, 18)
+        expected_drills = (22, 5) if name == "controller" else (39, 18)
         if (drill_hits[name + "-PTH.drl"], drill_hits[name + "-NPTH.drl"]) != expected_drills:
             raise RuntimeError(f"Drill count changed on {name}; review manufacturing features")
         if name == "controller":
@@ -252,6 +264,8 @@ def main():
             "manual_install_pads_removed_from_stencil": removed_paste_pads,
             "drill_hits": drill_hits, "closed_profile_contours": contours,
             "factory_stencil_flashes": sum(paste_counts.values()),
+            "j1_pinout": interface,
+            "cable": "same-face FFC; controller pin N to switchboard pin 11-N",
         }
 
     if original_hashes != {str(p.relative_to(ROOT)): sha(p) for p in sources}:

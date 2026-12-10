@@ -10,7 +10,7 @@ tasks:
     aliases: [hardware:export]
     desc: Validate saved PCBs and prepare local JLCPCB Gerber, drill, BOM and CPL packages
     cmds:
-      - KiCAD-MCP-Server/.venv/bin/python scripts/export_jlc.py
+      - '"${KICAD_PYTHON:-/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3}" scripts/export_jlc.py'
 
   default:
     cmds:

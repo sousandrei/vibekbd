@@ -25,6 +25,19 @@ remains under `.cache/backups/`; older snapshot paths below are historical
 records, not retained files. `case/`, firmware and active MCP tooling were
 left unchanged. Case-folder reorganization is a separate task.
 
+## Active PCB revisions — 2026-12-10
+
+There is one active source per board: `pcb/controller/` and `pcb/switchboard/`.
+The latter now contains the same-face (Type A) FFC correction previously called
+switchboard-v2. Controller J1 pin N connects to switchboard pin 11−N; notably
+3V3 is controller pin 9 → switchboard pin 2. See the mapping table in the
+same-face revision section below and `ORDERING.md`. Earlier original-board
+pin-N-to-pin-N tables describe manufactured V1 and its opposite-face cable.
+The original project is preserved locally in ignored `pcb/archive/switchboard-v1/`.
+Further iterations use Git; make a version-named archive only when I request
+another major checkpoint. `task pcb:export` selects only the canonical files
+and checks the expected connector nets before publishing upload packages.
+
 ## Goal and scope
 
 Build a compact, premium-feeling wireless mechanical macropad with six keys, onboard USB charging, a physical power switch, an aluminum case and a floating switch assembly. Keep the controller-to-switch interface usable for future larger keyboards without adding a second microcontroller.
@@ -328,7 +341,7 @@ J2 is now **Molex PicoBlade 53261-0271 / 532610271**, right-angle SMT, 1.25 mm p
 
 SW1 is a true latching slide switch: **pin 2 common = BAT_POS; pin 1 = BAT_SWITCHED; pin 3 unused**. U1 pad 28 receives BAT_SWITCHED; U1 pad 29 is GND. Do not replace it with a momentary button without adding a suitable power-control circuit.
 
-U1 ground pad 13, underside ground pad 27 and battery ground pad 29 are connected to GND. SWDIO, SWDCLK and EN are unused in the current carrier schematic. No-connect marks are intentional.
+U1 ground pad 13, underside ground pad 27 and battery ground pad 29 are connected to GND. For hand assembly, **pad 27 may remain unsoldered**: the accessible side GND pad 13 provides the module-to-carrier ground connection. This hidden duplicate ground contact needs no access-hole modification. SWDIO, SWDCLK and EN are unused in the current carrier schematic and need no soldering for normal operation. No-connect marks are intentional. Hand-solder access clarified on 2026-11-27 after the PCBs arrived; no electrical/geometry change.
 
 ## Board project names
 
@@ -740,7 +753,7 @@ the consolidated v4 BOM above.
 
 For personal soldering, buy **one Seeed Studio XIAO nRF52840 Plus, non-Sense**, and **six genuine Kailh MX hot-swap sockets**, CPG151101S11 / compatible genuine -16 variant. A pack of ten sockets provides spares. The battery will plug directly into the implemented Molex J2; I replaced the direct castellated battery contacts with two short insulated wires; add hookup wire to the hand-soldering purchases.
 
-The six mechanical switches and 1u keycaps are push-fit final assembly. The selected EEMB LP401730 battery and 10-conductor 0.5 mm FFC cable are manual installation. My latest estimated FFC length is **40 mm**. I checked fit and contact orientation in another chat; use that verified orientation when selecting the exact purchase SKU. Finish the battery lead/polarity checks before connection.
+The six mechanical switches and 1u keycaps are push-fit final assembly. The selected EEMB LP401730 battery and 10-conductor 0.5 mm FFC cable are manual installation. My selected provisional FFC purchase length is **50 mm**; the earlier 40 mm estimate is superseded because only 30/50 mm are available. I checked fit and contact orientation in another chat; use that verified orientation when selecting the exact purchase SKU. Finish the battery lead/polarity checks before connection.
 
 **Current PCB files are prepared for review.** Both boards now use ordinary
 fabrication features with no carrier castellations. Review the current Gerbers,
@@ -873,9 +886,9 @@ These are scenarios, not measured predictions. No LED lighting/display is curren
 
 The [firmware configuration and instructions](../firmware/README.md) preserve the saved PCB interface: D7 latch, D8 clock, D10 serial data, D0/D1 rows and QA/QB/QC columns. The matrix uses `col2row`, active-high 595 outputs and active-high row inputs with pull-downs, matching the row-connected diode cathodes. The 595 uses ZMK's built-in SPI GPIO driver at 200 kHz. Matrix initialization is delayed until priority 80, after the shift register driver. Spare rows and outputs are unused.
 
-The first keymap types 1–6; holding key 6 exposes Bluetooth profile selection and pairing clear. USB and BLE are enabled. Battery reporting and deep sleep are disabled for initial bring-up, with no change to hardware charging. The selected upstream target is `xiao_ble//zmk`; Plus hardware/bootloader compatibility still needs physical testing. An isolated official Docker toolchain and Taskfile prepare/build the firmware without host compiler or Python-package installation. The Docker build passed (204,412 bytes flash, 52,596 bytes RAM) and produced a validated nRF52840 UF2 container; details and the upstream KSCAN deprecation warning are recorded in the firmware documentation; no firmware has been flashed or validated on hardware.
+The current keymap uses Q, W, E on the top row and A, S, Fn on the bottom row. Fn+Q/W/E select Bluetooth profiles 0/1/2, Fn+A clears the selected pairing, and Fn+S restores USB preference with Bluetooth fallback and unlocks Studio. USB and BLE are enabled. Battery reporting is now enabled; deep sleep remains disabled pending power/wake testing, with no change to hardware charging. The selected upstream target is `xiao_ble//zmk`; The prototype has since been flashed successfully and the user confirmed key operation; Studio and power behavior still need live testing. An isolated official Docker toolchain and Taskfile prepare/build the firmware without host compiler or Python-package installation. The initial Docker build passed (204,412 bytes flash, 52,596 bytes RAM) and produced a validated nRF52840 UF2 container; details and the upstream KSCAN deprecation warning are recorded in the firmware documentation; the initial report predates the successful prototype flashes.
 
-Output selection uses ZMK's default USB preference with Bluetooth fallback; the manual output-toggle binding was removed. Bluetooth stays enabled during USB operation for automatic fallback. The physical OFF switch disconnects the battery, so USB-powered operation remains possible and battery charging requires ON.
+Output selection uses ZMK's default USB preference. Keystrokes go over USB when USB HID is ready and fall back to the active Bluetooth profile when it is connected. Bluetooth stays enabled during USB operation for automatic fallback. The physical OFF switch disconnects the battery, so USB-powered operation remains possible and battery charging requires ON.
 
 ## CAD handoff: PCB geometry and assembly references
 
@@ -1758,6 +1771,28 @@ STEP files re-import as valid single solids; all five STL files are closed.
 This is a CAD/mesh check, not strength, support/slicing or physical fit validation.
 
 
+## Switchboard v2 same-face FFC revision — 2026-11-27
+
+This correction is now the sole active [switchboard project](../pcb/switchboard/switchboard.kicad_pro), promoted on 2026-12-10 from the former `pcb/switchboard-v2/` development folder. The original is archived locally as `pcb/archive/switchboard-v1/` and ignored by Git. It was copied from the live switchboard, including its current routing, after a recovery snapshot. J1 retains its underside placement, connector part, orientation and cable-entry direction. Its physical signal order is reversed in the schematic and PCB to work with the measured same-face (Type A) cable, which connects controller pin N to switchboard pin 11−N. The controller and firmware interface retain their existing assignments.
+
+| Switchboard v2 J1 pin | Net | Controller J1 pin through same-face cable |
+| --- | --- | --- |
+| 1 | GND | 10 |
+| 2 | 3V3 | 9 |
+| 3 | ROW0 | 8 |
+| 4 | ROW1 | 7 |
+| 5 | Unused | 6 |
+| 6 | Unused | 5 |
+| 7 | SR_DATA | 4 |
+| 8 | SR_CLK | 3 |
+| 9 | SR_LATCH | 2 |
+| 10 | GND | 1 |
+
+The original switchboard uses the opposite-face (Type B) cable with pin N to pin N. The v2 revision uses a same-face (Type A) cable. Verify the actual cable's mapping and power/ground continuity before powering either assembly. The prototype's observed ROW0 connection to controller J1 pin 3 with the original same-face cable establishes the reversal. Earlier power and key tests performed with that cable do not establish valid switchboard operation. Potential effects of the incorrect supply/signal mapping remain unverified.
+
+J1 fanout and its three serial-control routes are rerouted for v2. Board outline, switch/socket/diode placement, footprints, models, and ground-zone settings are retained. Assembly fit, cable clearance, scanning and Bluetooth operation still require physical validation. The export task now selects the unchanged controller and this corrected canonical switchboard, and rejects an obsolete J1 mapping. Ordinary iterations stay in these files; version-named local archives are made only when I explicitly request a major checkpoint.
+
+
 ### Case v5 — physical print-fit corrections, 2026-11-27
 
 I found the foam recesses too small, the floating plate able to twist and the
@@ -1914,6 +1949,25 @@ language variants of datasheets. No downloadable manufacturer-authenticated
 STEP/STL was located. Third-party CAD is not labeled as official. The embedded
 Gateron reference is retained; Cherry's manufacturer mounting drawing is used
 for interface dimensions. No replacement model or PCB change was made.
+
+
+## Studio and stable Bluetooth names — 2026-12-04
+
+The user confirmed that the flashed prototype now produces keypresses. Firmware adds ZMK Studio RPC over USB, a six-key physical layout and Fn+S to restore USB preference and unlock Studio; Fn+Q/W/E select profiles 0/1/2 and Fn+A clears only the selected bond. Studio locking stays enabled. Studio's saved keymap supersedes compiled bindings until Restore Stock Settings is used.
+
+Bluetooth names use `vibekbd XXXXXXXX`, with the suffix derived at boot from the low 32 bits of the controller's factory DEVICEID via Zephyr HWINFO. A settings commit hook runs after Bluetooth restores its settings, replacing any persisted generic name. This allows one cached firmware image for all keyboards and keeps names stable across reflashes; the short suffix is not mathematically collision-free. USB descriptors and electrical interfaces remain unchanged. See [firmware instructions](../firmware/README.md#zmk-studio-and-bluetooth-identity) for re-pairing both sides and Studio access. The updated build passed (228,888 bytes flash, 63,726 bytes RAM), and its 458,240-byte nRF52840 UF2 passed the flash helper validation. The three flash helper tests pass. The UF2 was flashed to the connected XIAO; it rebooted as a USB keyboard with two serial ports. A read-only Studio core.get_device_info request on `/dev/cu.usbmodem2104` succeeded and returned factory ID `69DAD6DF14BE065D` (expected Bluetooth name `vibekbd 14BE065D`). Browser editing/unlock and the advertised Bluetooth name remain user validation items. A second build reported `ninja: no work to do`.
+
+
+## Battery path review and percentage reporting — 2026-12-04
+
+Read-only review of the saved controller schematic netlist and PCB pads confirms J2.1 → BAT_POS → SW1.2, SW1.1 → BAT_SWITCHED → U1.28, and J2.2 → GND → U1.13/27/29. SW1.3 is intentionally unconnected. Configured PCB DRC, unconnected-item and schematic parity checks report **0/0/0**. KiCad was not running, so this review used the saved sources, without editing the board. The actual pack connector polarity, two module-underside battery wires and solder continuity still require physical confirmation. Both battery operation and charging require SW1 ON; USB operation does not.
+
+Firmware enables battery reporting through the existing XIAO sensor (P0.31/AIN7 with P0.14 active-low open-drain enable) and Bluetooth Battery Service. It uses the pinned board's upstream 1 MΩ/510 kΩ divider model. The official Plus PDF currently lists 499 kΩ for the lower leg; the exact physical module revision and voltage calibration remain unverified. Reported percentage is a voltage estimate; charging can affect it. No PCB/interface or charger configuration changed. Deep sleep remains disabled. See [firmware instructions](../firmware/README.md#battery-power-and-percentage).
+
+Battery-reporting build passed: **232,492 bytes flash, 65,390 bytes RAM**. The **465,408-byte UF2** passed application/family validation; resolved configuration enables the battery divider, ADC, Battery Service and a 60-second report interval. The update was flashed to the connected XIAO. It rebooted as a USB HID keyboard and its Studio core.get_device_info handshake passed; actual percentage, physical keypresses after this flash and battery-only operation remain unverified. Battery-only testing was deferred at the user’s request.
+
+
+Bluetooth name verification after the battery-reporting flash: macOS Settings visibly lists nearby `vibekbd v1`. A read-only CoreBluetooth scan simultaneously reported advertised local name `vibekbd 14BE065D` and cached peripheral name `vibekbd v1`. This confirms the runtime firmware name is correct and the Mac retains a stale display name even in the nearby/unpaired list. No pairing or Mac Bluetooth settings were changed. USB keyboard enumeration and the Studio device-info handshake passed after this flash; battery-only testing remains deferred.
 
 
 ### V5 deeper gasket slots and printable ledges — 2026-12-06

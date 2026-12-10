@@ -3,6 +3,19 @@
 Generate with `task pcb:export`; outputs are in `build/jlcpcb/`.
 PCB sources are in `pcb/controller/` and `pcb/switchboard/`.
 
+CURRENT BOARD REVISION - 2026-12-10
+The active switchboard at pcb/switchboard/ contains the same-face (Type A)
+FFC correction, previously called switchboard-v2. The original manufactured
+opposite-face-cable design is local-only in pcb/archive/switchboard-v1/.
+The export task always selects the canonical controller and switchboard;
+archives are not exported. Controller J1 pin N maps to switchboard pin 11-N:
+  GND: controller 1/10 -> switchboard 10/1
+  3V3: controller 9 -> switchboard 2
+  ROW0/ROW1: controller 8/7 -> switchboard 3/4
+  SR_DATA/SR_CLK/SR_LATCH: controller 4/3/2 -> switchboard 7/8/9
+Use the matching same-face cable and verify continuity with power removed.
+Do not treat the original board/cable combination as interchangeable.
+
 Two separate PCB designs/orders. Quantities in the BOM/CPL are per PCB.
 Choose the PCB/assembly batch quantity in the order; it is not fixed here.
 
