@@ -652,7 +652,197 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Seeed_Studio_XIAO_Series:XIAO-nRF52840_Plus_SMD"
+		(symbol "Switch:SW_SPDT"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "SW"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SW_SPDT"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Switch, single pole double throw"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "switch single-pole double-throw spdt ON-ON"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SW_SPDT_0_1"
+				(circle
+					(center -2.032 0)
+					(radius 0.4572)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.651 0.254) (xy 1.651 2.286)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.032 2.54)
+					(radius 0.4572)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.032 -2.54)
+					(radius 0.4572)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "SW_SPDT_1_1"
+				(rectangle
+					(start -3.175 3.81)
+					(end 3.175 -3.81)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at 5.08 2.54 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -2.54 180)
+					(length 2.54)
+					(name "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "vibekbd:XIAO_nRF52840_Plus_Socketed"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -678,7 +868,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Seeed_Studio_XIAO_Series:XIAO-nRF52840-Plus-SMD"
+			(property "Footprint" "vibekbd:XIAO_nRF52840_Plus_Socketed"
 				(at -8.382 -13.97 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -711,7 +901,7 @@
 					)
 				)
 			)
-			(symbol "XIAO-nRF52840_Plus_SMD_0_1"
+			(symbol "XIAO_nRF52840_Plus_Socketed_0_1"
 				(rectangle
 					(start -15.24 11.176)
 					(end 12.7 -38.1)
@@ -724,7 +914,7 @@
 					)
 				)
 			)
-			(symbol "XIAO-nRF52840_Plus_SMD_1_0"
+			(symbol "XIAO_nRF52840_Plus_Socketed_1_0"
 				(pin passive line
 					(at -17.78 7.62 0)
 					(length 2.54)
@@ -978,241 +1168,7 @@
 					)
 				)
 			)
-			(symbol "XIAO-nRF52840_Plus_SMD_1_1"
-				(pin passive line
-					(at -17.78 -20.32 0)
-					(length 2.54)
-					(name "D11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "15"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -17.78 -24.13 0)
-					(length 2.54)
-					(name "D12"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "16"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -17.78 -27.94 0)
-					(length 2.54)
-					(name "D13"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "17"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -17.78 -31.75 0)
-					(length 2.54)
-					(name "D14"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "18"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 15.24 -35.56 180)
-					(length 2.54)
-					(name "D15"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "19"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 15.24 -31.75 180)
-					(length 2.54)
-					(name "D16"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "20"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 15.24 -27.94 180)
-					(length 2.54)
-					(name "D17"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "21"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 15.24 -24.13 180)
-					(length 2.54)
-					(name "D18"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "22"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 15.24 -20.32 180)
-					(length 2.54)
-					(name "D19"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "23"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -7.62 13.97 270)
-					(length 2.54)
-					(name "SWDIO"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "24"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -3.81 13.97 270)
-					(length 2.54)
-					(name "SWDCLK"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "25"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 13.97 270)
-					(length 2.54)
-					(name "EN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "26"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 3.81 13.97 270)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "27"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
+			(symbol "XIAO_nRF52840_Plus_Socketed_1_1"
 				(pin passive line
 					(at -3.81 -40.64 90)
 					(length 2.54)
@@ -1231,261 +1187,17 @@
 						)
 					)
 				)
-				(pin passive line
-					(at 0 -40.64 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "29"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Switch:SW_SPDT"
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "SW"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "SW_SPDT"
-				(at 0 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 -7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Switch, single pole double throw"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "switch single-pole double-throw spdt ON-ON"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "SW_SPDT_0_1"
-				(circle
-					(center -2.032 0)
-					(radius 0.4572)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.651 0.254) (xy 1.651 2.286)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 2.032 2.54)
-					(radius 0.4572)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 2.032 -2.54)
-					(radius 0.4572)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "SW_SPDT_1_1"
-				(rectangle
-					(start -3.175 3.81)
-					(end 3.175 -3.81)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(pin passive line
-					(at 5.08 2.54 180)
-					(length 2.54)
-					(name "A"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 2.54)
-					(name "B"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 -2.54 180)
-					(length 2.54)
-					(name "C"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-	)
-	(no_connect
-		(at 111.76 104.14)
-		(uuid "13e4d5f0-984c-447d-887b-75b6be884f73")
 	)
 	(no_connect
 		(at 144.78 87.63)
 		(uuid "254065dc-c8ce-46d2-931a-f36dd6ce7a33")
 	)
 	(no_connect
-		(at 144.78 111.76)
-		(uuid "2e8cf224-7f09-4d66-a447-052927ef3113")
-	)
-	(no_connect
-		(at 144.78 115.57)
-		(uuid "31175a77-6e1b-4bcf-8e88-05ab384395e4")
-	)
-	(no_connect
-		(at 121.92 66.04)
-		(uuid "37f53501-b961-4149-b57b-6adc370790f5")
-	)
-	(no_connect
-		(at 144.78 100.33)
-		(uuid "392897f3-19b8-47d7-b341-7dc3664b63a1")
-	)
-	(no_connect
-		(at 125.73 66.04)
-		(uuid "42d3f52d-ff5d-49fc-be24-3301087dd41d")
-	)
-	(no_connect
 		(at 111.76 87.63)
 		(uuid "7000425d-de92-4664-845b-4f0edb11e749")
-	)
-	(no_connect
-		(at 129.54 66.04)
-		(uuid "7567d915-d361-4678-8509-1305043b752e")
-	)
-	(no_connect
-		(at 144.78 104.14)
-		(uuid "896acdbb-7aab-4262-9bd4-d0a73fbb6f8e")
-	)
-	(no_connect
-		(at 111.76 107.95)
-		(uuid "89e3a490-20e3-4bec-b1ca-ef6ee7e2390c")
 	)
 	(no_connect
 		(at 158.75 153.67)
@@ -1496,24 +1208,12 @@
 		(uuid "c502703c-f1a8-4f73-8f51-4d8db31c09a7")
 	)
 	(no_connect
-		(at 111.76 111.76)
-		(uuid "cda794b6-b4c8-41bb-adef-568134d1932c")
-	)
-	(no_connect
 		(at 144.78 72.39)
 		(uuid "e5848522-a424-4fba-802c-5a4c7e6eb4d7")
 	)
 	(no_connect
 		(at 111.76 95.25)
 		(uuid "ebbb787b-6faa-4f5c-95dc-4582962824ea")
-	)
-	(no_connect
-		(at 144.78 107.95)
-		(uuid "f62c56ec-d356-45f8-beb8-6bb616206a87")
-	)
-	(no_connect
-		(at 111.76 100.33)
-		(uuid "fe81f4f8-c9cf-41f1-8bbf-d7a211748e0b")
 	)
 	(wire
 		(pts
@@ -1587,16 +1287,6 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 63.5) (xy 133.35 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "21a9e983-2767-4f45-80f6-891cb761c477")
-	)
-	(wire
-		(pts
 			(xy 176.53 82.55) (xy 179.07 82.55)
 		)
 		(stroke
@@ -1635,7 +1325,6 @@
 		)
 		(uuid "6921e26f-0bbc-42db-9779-092c760fe119")
 	)
-
 	(wire
 		(pts
 			(xy 144.78 76.2) (xy 147.32 76.2)
@@ -1655,16 +1344,6 @@
 			(type default)
 		)
 		(uuid "7d0c03f5-efed-4ae0-956c-d398f3cc8f61")
-	)
-	(wire
-		(pts
-			(xy 129.54 120.65) (xy 129.54 123.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "91fe009b-38e1-4e4a-8a69-433df4ca8f31")
 	)
 	(wire
 		(pts
@@ -1765,16 +1444,6 @@
 			(type default)
 		)
 		(uuid "d5db30ee-d639-45df-a94a-fe8795db15c5")
-	)
-	(label "GND"
-		(at 133.35 63.5 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "07b0103e-5142-4463-8993-d99d1d0434d9")
 	)
 	(label "ROW3"
 		(at 109.22 83.82 180)
@@ -2006,16 +1675,6 @@
 		)
 		(uuid "c8c8c8d9-b7c4-4c96-b5eb-ed5134d6d1e1")
 	)
-	(label "GND"
-		(at 129.54 123.19 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "dc3dab67-b930-4e07-a574-17d20dbf775d")
-	)
 	(label "BAT_SWITCHED"
 		(at 158.75 148.59 0)
 		(effects
@@ -2027,7 +1686,7 @@
 		(uuid "f627f3a1-1743-4e2f-a49b-3d97b64beffc")
 	)
 	(symbol
-		(lib_id "Seeed_Studio_XIAO_Series:XIAO-nRF52840_Plus_SMD")
+		(lib_id "vibekbd:XIAO_nRF52840_Plus_Socketed")
 		(at 129.54 80.01 0)
 		(unit 1)
 		(body_style 1)
@@ -2060,7 +1719,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Seeed_Studio_XIAO_Series:XIAO-nRF52840-Plus-SMD"
+		(property "Footprint" "vibekbd:XIAO_nRF52840_Plus_Socketed"
 			(at 121.158 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -2093,29 +1752,8 @@
 				)
 			)
 		)
-		(pin "23"
-			(uuid "1b834d51-02e8-4383-ae1c-c884598b9546")
-		)
-		(pin "22"
-			(uuid "6a6fd5b4-21ff-4886-b21b-25c7311508ee")
-		)
-		(pin "27"
-			(uuid "becb5a0a-30fc-45e2-92b0-4bd34f388d11")
-		)
-		(pin "29"
-			(uuid "6d0165aa-2b46-4c44-ac36-dbd6c6aef70b")
-		)
-		(pin "25"
-			(uuid "35ec6575-251e-4e41-b57f-a372fc94160d")
-		)
-		(pin "24"
-			(uuid "f9b5925f-d100-454f-924e-6cd002fd05b3")
-		)
 		(pin "28"
 			(uuid "3763fee6-c387-45b2-95d2-6bd09c824bf2")
-		)
-		(pin "26"
-			(uuid "4beb9e04-00e4-4217-8ff0-760f73b3feb9")
 		)
 		(pin "5"
 			(uuid "20b6700f-fe6b-4010-9d84-019f7b9dfde0")
@@ -2129,29 +1767,8 @@
 		(pin "13"
 			(uuid "81ba0495-f6ae-40d2-807d-150e1537fa6e")
 		)
-		(pin "17"
-			(uuid "4d30f408-aa6e-4252-b8e9-17e10bfc101b")
-		)
 		(pin "14"
 			(uuid "52a5eb41-f251-4797-962f-3aa17e17e4bf")
-		)
-		(pin "16"
-			(uuid "253aae2f-c7ed-493c-8711-04ad590365a0")
-		)
-		(pin "19"
-			(uuid "e42876ac-3349-4341-92ad-99d383668890")
-		)
-		(pin "15"
-			(uuid "6a203567-8820-41a4-a869-00d2097edd39")
-		)
-		(pin "18"
-			(uuid "b13551ff-28c8-4519-ac7d-0c8e8e528734")
-		)
-		(pin "21"
-			(uuid "e2afe7e3-02f7-45d0-9979-7df12c3a22e8")
-		)
-		(pin "20"
-			(uuid "6b7dd287-0af8-4c0a-96f8-0a899ec9912e")
 		)
 		(pin "2"
 			(uuid "981d1544-d9a1-4207-ab3d-26bf3a17c9f6")
@@ -2693,5 +2310,4 @@
 			(page "1")
 		)
 	)
-	(embedded_fonts no)
 )

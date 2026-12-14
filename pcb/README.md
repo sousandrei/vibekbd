@@ -2,7 +2,7 @@
 
 | Board | KiCad project | Factory assembly |
 | --- | --- | --- |
-| Controller | [controller/controller.kicad_pro](controller/controller.kicad_pro) | Top, 3 parts |
+| Controller V2 | [controller/controller.kicad_pro](controller/controller.kicad_pro) | Top, 3 parts |
 | Switchboard | [switchboard/switchboard.kicad_pro](switchboard/switchboard.kicad_pro) | Bottom, 9 parts |
 
 Keep normal edits in these canonical files and use Git for history.
@@ -24,11 +24,12 @@ publishing. It does not upload or order. See [JLC settings](../docs/ORDERING.md)
 ## Libraries and assembly
 
 Both project tables resolve `footprints/vibekbd.pretty/` as library `vibekbd`;
-local component models are in `models/`. Preserve the enlarged socket annular
-rings and controller U1's embedded battery-wire lands/access window. Do not
-refresh U1 from the unmodified upstream footprint.
+local component models are in `models/`. The controller also uses the local
+socketed U1 symbol in `symbols/vibekbd.kicad_sym`. Preserve the enlarged MX
+socket annular rings, the controller's U1 socket pitch and spring-contact position.
 
-The XIAO and six Kailh sockets are hand soldered; pad 27 is optional because
-side pad 13 supplies GND. Parts, assembly sequence and known limitations are in
+The controller sockets, spring contact, XIAO pins and six Kailh sockets are
+hand soldered. The XIAO plugs in and receives ground at side pin 13.
+Parts, assembly sequence and known limitations are in
 [FABRICATION.md](../docs/FABRICATION.md). Model/setup dependencies are in
 [WORKFLOW.md](../docs/WORKFLOW.md).

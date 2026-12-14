@@ -36,7 +36,8 @@ Check HASL acceptance for the 0.5 mm FFC connector. See [selected parts](FABRICA
 
 ## Final review
 
-Review the processed outline, window and plated/non-plated holes. Check every
+Review the processed outline and plated/non-plated holes, including the
+controller socket rows and BAT+ contact. Check every
 assembly placement against pads: FFC contact row/mouth/tabs, Molex polarity,
 switch orientation, SOIC pin 1 and diode cathodes. CPL uses native KiCad
 rotations and footprint origins; the FFC origin is the signal-row center, not

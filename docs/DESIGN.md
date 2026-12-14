@@ -50,10 +50,11 @@ lists a 150 mA maximum charge current. Seeed documents 50/100 mA modes, but
 actual module revision, bootloader state and charging current need checking.
 No firmware charger-current override is configured. Runtime is not measured.
 
-Carrier U1 pads 28/29 are bottom-side wire lands, not module seating contacts.
-Two short insulated wires join them to the module battery contacts through an
-unplated window. **Underside GND pad 27 may remain unsoldered**; accessible side
-GND pad 13 supplies ground. SWD/EN pads 24–26 are unused for normal operation.
+Controller V2 uses two 1×7 socket strips for the XIAO's standard 2.54 mm rows
+and one through-hole spring contact (U1.28) centered on the Plus module's
+underside BAT+ pad. Side pin U1.13 supplies ground through the socket.
+The solder-access window and battery jumpers are gone. Only the standard
+header pins and BAT+ appear on the carrier's socketed U1 symbol and footprint.
 See [assembly instructions](FABRICATION.md#assembly).
 
 ## PCB geometry and CAD reference
@@ -81,10 +82,18 @@ H3 (3.2, 31.8), relative to its origin.
 Anchors are footprint origins, not necessarily body centers. Preserve model
 transforms when importing populated STEP; verify the PCB-surface Z datum.
 
-Controller access window: local X14.070..19.070, Y15.400..19.272823,
-**5 × 3.872823, R0.5**, no plating. Bottom 1.4 × 1.6 wire lands are centered at
-(15.572512,14.000) BAT_SWITCHED and (17.572512,14.000) GND. Module contact
-centers remain at Y16.272823. Keep wires and solder clear of the case/liner.
+Controller V2 socket centers are local X8.9465 and X24.1865, at
+Y3.135 through Y18.375 on 2.54 mm pitch. The Ø2.00 mm plated BAT+ contact
+hole is centered at (15.572512, 16.272823). The board outline, mounting holes
+and the module's XY anchor are retained.
+
+The design target for the XIAO underside is **2.48 mm above the carrier top
+surface**, giving about 0.70 mm of nominal BAT+ spring compression. Measure
+the actual assembled gap and tip alignment. For the case revision, relocate
+the USB-C opening from the measured module height, provide a module seat and
+retainer that resist USB insertion and spring force, and relieve the liner
+around socket tails and the spring contact below the carrier. The current case
+was designed for the earlier controller.
 
 The separate F.Cu/B.Cu antenna exclusion is local X9.200..25.900,
 Y19.800..22.500. Preserve it and the connected bottom GND plane. This does not
@@ -112,9 +121,10 @@ pending. See [case printing/export instructions](../case/README.md).
 
 ## Validation limits
 
-Configured PCB DRC, connectivity, schematic parity and ERC pass. Prototype USB
-and Studio communication have been checked; the current corrected switchboard,
-battery-only operation/charging, wire access, foam fit and RF range still need
-physical validation. Battery reporting is a voltage estimate with unverified
+Controller V2 passes configured DRC, connectivity, schematic parity and ERC.
+The earlier prototype verified USB and Studio communication. Controller V2
+seating, spring contact, USB fit, battery-only operation/charging, the corrected
+switchboard, foam fit and RF range still need physical validation. Battery
+reporting is a voltage estimate with unverified
 module divider calibration. The XIAO model is an older placeholder, the switch
 model is faceted, and the FFC model has no opening-latch motion.

@@ -215,7 +215,7 @@ def main():
                     if neighbor in remaining:
                         remaining.remove(neighbor)
                         pending.append(neighbor)
-        if contours != (2 if name == "controller" else 1):
+        if contours != 1:
             raise RuntimeError(f"Unexpected outline/cutout count in {name}")
         xs, ys = zip(*graph)
         if (min(xs), min(ys), max(xs), max(ys)) != (0, 0, round(width * 1e6), round(height * 1e6)):
@@ -230,25 +230,26 @@ def main():
             if "METRIC" not in text or "M30" not in text:
                 raise RuntimeError(f"Incomplete/nonmetric drill file: {p}")
             drill_hits[p.name] = sum(line.startswith("X") for line in text.splitlines())
-        expected_drills = (22, 5) if name == "controller" else (39, 18)
+        expected_drills = (33, 5) if name == "controller" else (39, 18)
         if (drill_hits[name + "-PTH.drl"], drill_hits[name + "-NPTH.drl"]) != expected_drills:
             raise RuntimeError(f"Drill count changed on {name}; review manufacturing features")
         if name == "controller":
             pth = (fab / "controller-PTH.drl").read_text()
             if "C0.800" in pth or "CastelletedDrill" in pth:
                 raise RuntimeError("Obsolete castellated drill tool in controller export")
-            u1 = fps["U1"]
-            wire_pads = {p.GetNumber(): p for p in u1.Pads() if p.GetNumber() in ("28", "29")}
-            if set(wire_pads) != {"28", "29"}:
-                raise RuntimeError("Missing manual battery wire pads")
-            for number, pad in wire_pads.items():
-                if (pad.GetAttribute() != pcbnew.PAD_ATTRIB_SMD
-                        or not pad.GetLayerSet().Contains(pcbnew.B_Cu)
-                        or pad.GetLayerSet().Contains(pcbnew.F_Cu)
-                        or pad.GetDrillSize().x != 0):
-                    raise RuntimeError(f"Review manual battery wire pad {number}")
-                if pad.GetNetname() != {"28": "/BAT_SWITCHED", "29": "/GND"}[number]:
-                    raise RuntimeError(f"Incorrect battery wire net on pad {number}")
+            module_pads = {pad.GetNumber(): pad for pad in fps["U1"].Pads()}
+            socket_pins = {str(pin) for pin in range(1, 15)}
+            if set(module_pads) != socket_pins | {"28"}:
+                raise RuntimeError("Unexpected socket or battery contact population on controller U1")
+            for number, pad in module_pads.items():
+                drill_mm = 2.0 if number == "28" else 1.0
+                drill = pcbnew.FromMM(drill_mm)
+                if (pad.GetAttribute() != pcbnew.PAD_ATTRIB_PTH
+                        or pad.GetDrillSize() != pcbnew.VECTOR2I(drill, drill)
+                        or not all(pad.GetLayerSet().Contains(layer) for layer in (pcbnew.F_Cu, pcbnew.B_Cu))):
+                    raise RuntimeError(f"Unexpected plated hole on controller U1 pad {number}")
+            if module_pads["28"].GetNetname() != "/BAT_SWITCHED" or module_pads["13"].GetNetname() != "/GND":
+                raise RuntimeError("Incorrect battery contact or socket ground on controller U1")
         zip_path = folder / (name + "-gerbers.zip")
         with ZipFile(zip_path, "w", ZIP_DEFLATED) as z:
             for p in sorted(gerbers + drills):

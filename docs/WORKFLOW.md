@@ -24,8 +24,8 @@ capture unsaved GUI edits. Never reload over an editor's unsaved changes.
 For live PCB edits, inspect the open board and snapshot it before substantial
 changes. Prefer MCP/IPC and grouped undo; reconcile any offline candidate with
 live state before replacing files. Keep only a recent local recovery copy.
-Do not refresh controller U1 from the stock Seeed footprint: its pads/window
-are custom. Preserve antenna exclusion, ground connectivity and pin mappings.
+Keep controller V2 U1 assigned to the project-local socketed footprint and
+symbol. Preserve antenna exclusion, ground connectivity and pin mappings.
 
 ## Models
 
