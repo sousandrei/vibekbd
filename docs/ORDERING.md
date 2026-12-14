@@ -9,6 +9,8 @@ Each ZIP contains nine Gerbers and separate PTH/NPTH drills. For factory
 assembly, also upload the matching `<board>-bom.csv` and `<board>-cpl.csv`
 from `build/jlcpcb/assembly/`. BOM quantities are per board; choose the order
 quantity in JLC's form. Do not upload individual cached layers or reports.
+Buy the [controller V2 socket strips, round pins and BAT+ spring contact](FABRICATION.md#controller-v2-pin-buying-list)
+separately for hand assembly.
 
 The current switchboard requires the [same-face FFC mapping](DESIGN.md#board-interface),
 not the earlier manufactured board's pinout. The exporter checks this mapping.

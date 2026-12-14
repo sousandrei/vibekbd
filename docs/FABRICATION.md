@@ -14,15 +14,33 @@ Use the active [board projects](../pcb/README.md) and their matching
 | Switchboard D1–D6 | 6 | ST(Semtech) 1N4148W, SOD-123 | C81598 | Factory, bottom |
 | Switchboard C1 | 1 | YAGEO CC0805KRX7R9BB104, 100 nF, X7R, 0805 | C49678 | Factory, bottom |
 | Controller U1 | 1 | Seeed XIAO nRF52840 Plus, non-Sense | — | Plug into sockets |
-| Controller U1 sockets | 2 | Mill-Max 315-13-107-41-003000, 1×7 | — | Hand solder on carrier |
-| XIAO header pins | 14 | Mill-Max 3320-0-00-15-00-00-03-0, Ø0.508 mm | — | Hand solder on XIAO |
-| Controller U1.28 | 1 | Mill-Max 0926-1-15-20-75-14-11-0 spring contact | — | Hand solder on carrier |
+| Controller U1 sockets | 2 | Mill-Max 315-41-107-41-003000, 1×7 | — | Hand solder on carrier |
+| XIAO header pins | 14 | Mill-Max 3320-0-00-15-00-00-03-0, Ø0.508 × 6.35 mm round | — | Hand solder on XIAO |
+| Controller U1.28 | 1 | Mill-Max 0926-1-15-20-75-14-11-0 BAT+ spring contact | — | Hand solder on carrier |
 | MX1–MX6 sockets | 6 | Genuine Kailh CPG151101S11 | — | Hand solder |
 
 Factory total: **12 placements**, 3 controller top / 9 switchboard bottom.
 Recheck stock and assembly support when ordering; these are selected parts,
 not reserved inventory. Do not substitute a 5 V HCT register for the HC part.
 BT_REF1 and mounting holes are not factory components.
+
+## Controller V2 pin buying list
+
+| Buy for one build | Mill-Max part number | Supplier |
+| ---: | --- | --- |
+| 2 | `315-41-107-41-003000` low-profile 7-position socket strip, 2.54 mm pitch | [DigiKey](https://www.digikey.com/en/products/detail/mill-max-manufacturing-corp/315-41-107-41-003000/7740558) |
+| 20 | `3320-0-00-15-00-00-03-0` round solder pin, Ø0.508 × 6.35 mm | [DigiKey Sweden](https://www.digikey.se/sv/products/detail/mill-max-manufacturing-corp/3320-0-00-15-00-00-03-0/4147392) |
+| 2 | `0926-1-15-20-75-14-11-0` through-hole BAT+ spring contact | [DigiKey](https://www.digikey.ca/en/products/detail/mill-max-manufacturing-corp/0926-1-15-20-75-14-11-0/2784012) |
+
+Fit 14 round pins and one BAT+ spring contact. The suggested purchase includes
+six spare round pins and one spare spring contact. Battery ground goes through
+socket pin U1.13.
+
+The `315-41-107-41-003000` is the purchasing choice. The original
+`315-13-107-41-003000` used for the CAD model is the same series, pin count
+and geometry with different plating. Keep the `-003000` low-profile version
+for the designed stack height. The socket accepts round leads
+Ø0.381–0.559 mm. [Mill-Max socket drawings and plating codes](https://www.mill-max.com/sites/default/files/external/catalog/2018-07/029-087.pdf#page=46)
 
 ## Other purchases
 
