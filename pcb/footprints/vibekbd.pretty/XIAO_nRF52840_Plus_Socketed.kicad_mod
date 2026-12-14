@@ -823,4 +823,15 @@
 			(xyz -90 0 0)
 		)
 	)
+	(model "${KIPRJMOD}/../models/local/controller-v2-connector-hardware.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

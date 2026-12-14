@@ -1829,6 +1829,17 @@
 				(xyz -90 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/../models/local/controller-v2-connector-hardware.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "vibekbd:Molex_PicoBlade_53261-0271_1x02-1MP_P1.25mm_Horizontal_JLC"
 		(layer "F.Cu")

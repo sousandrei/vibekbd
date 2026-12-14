@@ -34,6 +34,10 @@ Project-local battery/FFC/socket models are in `pcb/models/`; provenance is in
 `pcb/models/local/XIAO-nRF52840 v15.step`, which Git ignores. On a new machine,
 extract that file from the [Seeed XIAO 3D archive](https://files.seeedstudio.com/wiki/XIAO-BLE/seeed-studio-xiao-nrf52840-3d-model.zip)
 into that folder. It is an older nRF52840 reference model for visualization.
+For the sockets, round pins and spring contact, place the
+[Mill-Max socket STEP](https://gitlab.com/lpgalaxy/zaphod-ecbrox/-/blob/8ea4a1f1a7013afff93246b0122d871d2f3214b0/pcb/3dmodels/mill-max-315-13-107-41-003000.STEP)
+in the same folder and run `scripts/make_controller_hardware_step.py` with
+FreeCAD's Python. This creates the ignored controller connector assembly.
 The switch model `SW_SPDT_CK_JS102011SAQN.step` still has a machine-specific
 path. Resolve it before relying on populated 3D views.
 
