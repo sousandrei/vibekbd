@@ -29,6 +29,7 @@ __pycache__/
 # Used reference geometry is embedded in case.FCStd.
 /case/reference/
 /case/archive/
+/pcb/models/local/
 
 # Local editor history (the Git history is the shared source of revisions).
 .history/

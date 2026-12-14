@@ -30,11 +30,12 @@ symbol. Preserve antenna exclusion, ground connectivity and pin mappings.
 ## Models
 
 Project-local battery/FFC/socket models are in `pcb/models/`; provenance is in
-[SOURCES.txt](../pcb/models/SOURCES.txt). Other components use KiCad's standard
-models. The controller still references external `XIAO-nRF52840 v15.step`
-and `SW_SPDT_CK_JS102011SAQN.step` files through machine-specific paths.
-Resolve these on a new machine before relying on 3D views. Hidden `${AMZPATH}`
-alternatives are not the selected XIAO model. Preserve model transforms.
+[SOURCES.txt](../pcb/models/SOURCES.txt). The controller's XIAO preview uses
+`pcb/models/local/XIAO-nRF52840 v15.step`, which Git ignores. On a new machine,
+extract that file from the [Seeed XIAO 3D archive](https://files.seeedstudio.com/wiki/XIAO-BLE/seeed-studio-xiao-nrf52840-3d-model.zip)
+into that folder. It is an older nRF52840 reference model for visualization.
+The switch model `SW_SPDT_CK_JS102011SAQN.step` still has a machine-specific
+path. Resolve it before relying on populated 3D views.
 
 For case modeling, import populated PCB **STEP** exports and place them in the
 assembly deliberately; STEP preserves geometry better than a display mesh.

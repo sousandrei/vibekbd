@@ -764,7 +764,7 @@
 		(uuid "de6f6802-b880-491a-a61d-aa2bfd2cb487")
 	)
 	(embedded_fonts no)
-	(model "/Users/sousa/Library/KiCAD/3dmodels/XIAO-nRF52840 v15.step"
+	(model "${KIPRJMOD}/../models/local/XIAO-nRF52840 v15.step"
 		(offset
 			(xyz -1.778 -6.096 2.861)
 		)
