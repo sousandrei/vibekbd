@@ -80,8 +80,13 @@ is planned. Printed parts and fit limits are in the [case guide](../case/README.
    it in. Confirm the power path and charging current on first battery use.
 7. Fit the controller only after the V2 case clears the raised USB port and
    underside solder tails. Check module retention and USB insertion, then
-   switch clips, button travel, screw engagement, and cable access before
-   closing. Fit feet after access checks.
+   switch clips, screw engagement and cable access. Seat the plate between
+   the four lower and four upper pads. Lower the shell over the chassis and
+   fit the button through its rear opening. Check button travel and USB fit.
+8. Install four M2×4 screws from underneath. Check the actual rounded heads
+   against the Ø4.6 × 1.6 mm recesses. The modeled Ø3.8 × 1.3 mm heads leave
+   0.3 mm beneath the feet. After testing, center each adhesive foot over a
+   screw. Remove the feet to access the screws for service.
 
 With components up and USB/switch edge at the top: **left OFF, right ON**.
 USB works with the switch OFF; battery operation and charging require ON.

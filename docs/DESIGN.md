@@ -110,7 +110,17 @@ battery stay level; the plate, switchboard and key assembly tilt 4° rear-high.
 The plate has 12 mm tabs, 14 mm switch openings, a 1.7 mm main thickness and
 1.6 mm switch-clip rims. The case uses native editable FreeCAD features.
 
-Current hardware: seven M2×4 screws, seven CNC Kitchen M2×3 inserts and four
+The upper shell has a 1.75 mm main wall and a 7.05 mm flat bezel around the
+square-cornered opening. At rest the modeled keycap skirts sit 1.0 mm below
+the flat bezel and 0.2 mm above the lower edge of the inner bevel, measured
+normal to the plate. Preserve this recess when adjusting the case height.
+The lower chassis carries the controller, USB guide,
+power button track and four separate lower gasket supports. The outer wall
+extends 0.3 mm below the floor. Both adjacent walls support each insert mount
+along its full height. The four screws have 2 mm nominal engagement through
+the chassis.
+
+The case uses seven M2×4 screws, seven CNC Kitchen M2×3 inserts and four
 feet. Eight 8 × 6 × 2 mm foam pads are modeled at 1.5 mm installed thickness.
 There are no separate case-joint foam pads or nylon spacers. A removable bottom
 liner needs relief around solder, wires and posts.

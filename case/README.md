@@ -31,9 +31,15 @@ the slicer; resolve the plate's 0.1 mm clip-rim relief with a suitable layer pro
 
 ## Fit and parts
 
-The case has a 4° deck, upright walls, an overlapping joint, integrated rear
-ports and a separate power button. Native features remain editable; each shell
-uses one ledge/seat seed repeated with a MultiTransform.
+The 4° upper shell slides over four gasket supports on the lower chassis.
+Each body uses a MultiTransform for the gasket seats. Edit the native features
+in the bodies. The dimensions sheet records reference values.
+
+Print the chassis floor down. The four screw seats share a single counterbore
+feature. Check the slicer preview at 1.6 mm above the bed, where each Ø4.6 mm
+head recess narrows to a Ø2.6 mm through-hole. The flat shoulder can sag.
+Test one corner with the actual screw and check for 2 mm of protrusion above
+the seat before a full print.
 
 Use seven M2×4 screws, seven CNC Kitchen M2×3 inserts, four feet and eight
 8 × 6 × 2 mm foam pads at 1.5 mm modeled installed thickness. See the
@@ -44,10 +50,9 @@ Use seven M2×4 screws, seven CNC Kitchen M2×3 inserts, four feet and eight
 is 48 mm² per pad, but plate contact is 46 mm². Physical print/assembly fit,
 foam feel, wire/cable access and driver engagement remain to test.
 
-[Assembly section](../docs/images/case/assembly-section.png) ·
-[Gasket section](../docs/images/case/gasket-section.png) ·
-[Screw section](../docs/images/case/screw-section.png) ·
-[Case joint](../docs/images/case/joint-section.png)
+The embedded controller and USB guide use the earlier module height. Check
+the [controller V2 fit requirements](../docs/DESIGN.md#pcb-geometry-and-cad-reference)
+before printing for the socketed board.
 
 References are embedded in the FreeCAD document; downloaded originals are not
 needed to open it. Model provenance and redistribution limitations are in
